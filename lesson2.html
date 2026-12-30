@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>บทที่ 2: ครอบครัวและชีวิตประจำวัน — ภาษามลายู ม.2</title>
+    <meta
+      name="description"
+      content="บทที่ 2 รายวิชาภาษามลายู ชั้น ม.2 เรียนรู้คำศัพท์สมาชิกในครอบครัวและประโยคบอกเล่ากิจวัตรประจำวัน"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลัก -->
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="register.js?v=5"></script>
+    <script>
+      if (window.MalayRegistration) {
+        window.MalayRegistration.requireRegistration('lesson2.html');
+      }
+    </script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html" class="active" aria-current="page">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+             <li><a href="lesson4.html">บทที่ 4</a></li>
+            <li><a href="lesson5.html">บทที่ 5</a></li>
+            <li><a href="lesson6.html">บทที่ 6</a></li>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="quiz.html" class="btn btn-outline btn-sm nav-cta">เริ่มทำแบบทดสอบ</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="lesson2.html" class="active" aria-current="page">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์</a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container-narrow">
+        <!-- แถบแสดงผู้เรียนที่ลงทะเบียน -->
+        <div class="student-ribbon" id="studentRibbon" hidden></div>
+
+        <!-- ส่วนหัวบทเรียน -->
+        <header class="lesson-header">
+          <div class="meta-line tabular-nums">
+            <span>บทที่ 2 จาก 3</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">เวลาเรียนโดยประมาณ 20 นาที</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="status-text" id="headerStatus">ยังไม่เรียน</span>
+          </div>
+
+          <h1 class="lesson-title">ครอบครัวและชีวิตประจำวัน</h1>
+          <p class="lesson-malay-title">Keluarga dan Aktiviti Harian</p>
+          <p class="lesson-lead">
+            เรียนรู้คำเรียกสมาชิกในครอบครัวตั้งแต่วัยผู้ใหญ่จนถึงน้องเล็ก
+            พร้อมกริยาและประโยคบอกเล่ากิจวัตรประจำวันที่ใช้เล่าเรื่องราวของตนเองได้อย่างเป็นธรรมชาติ
+          </p>
+        </header>
+
+        <!-- ภาพประกอบการ์ตูนบทที่ 2 -->
+        <figure class="cartoon-frame">
+          <img
+            src="images/lesson2-family.png"
+            alt="การ์ตูนครอบครัวและชีวิตประจำวัน"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'"
+          />
+          <figcaption class="cartoon-caption">ภาพประกอบบทที่ 2: ครอบครัวและชีวิตประจำวัน</figcaption>
+        </figure>
+
+        <!-- กรอบวิดีโอ YouTube อัตราส่วน 16:9 -->
+        <section class="video-block" aria-labelledby="video-title-2">
+          <h2 id="video-title-2" class="lesson-section-title">วิดีโอประกอบบทเรียน</h2>
+          <div class="video-switcher" role="group" aria-label="เลือกประเภทวิดีโอ">
+            <button
+              type="button"
+              class="video-switch-btn active"
+              data-video-id="kldsO_gE0NA"
+              data-video-title="ETV Belajar Bahasa Malaysia ตอนที่ 6 ครอบครัว EP.1"
+              data-video-label="วิดีโอสอน: รายการ ETV Belajar Bahasa Malaysia ตอนที่ 6 (ครอบครัว EP.1)"
+            >
+              วิดีโอสอน (ETV)
+            </button>
+            <button
+              type="button"
+              class="video-switch-btn"
+              data-video-id="JwObJAXFIsc"
+              data-video-title="Lagu Kanak-Kanak – Ini Keluarga Saya"
+              data-video-label="วิดีโอการ์ตูน: เพลง Ini Keluarga Saya (เรียนรู้คำศัพท์สมาชิกครอบครัวภาษามลายู)"
+            >
+              แนวการ์ตูนเพิ่มเติม
+            </button>
+          </div>
+          <div class="video-wrapper">
+            <!-- ===================================================================
+                 ตำแหน่งเปลี่ยนรหัสวิดีโอ YouTube (บทที่ 2: ครอบครัวและชีวิตประจำวัน)
+                 วิดีโอเริ่มต้น (วิดีโอสอน): ETV Belajar Bahasa Malaysia ตอนที่ 6 (kldsO_gE0NA)
+                 วิธีเปลี่ยน: คัดลอกรหัสวิดีโอหลัง v= ในลิงก์ YouTube มาวางแทนที่ "kldsO_gE0NA"
+                 =================================================================== -->
+            <iframe
+              id="lessonVideoFrame"
+              src="https://www.youtube.com/embed/kldsO_gE0NA"
+              title="ETV Belajar Bahasa Malaysia ตอนที่ 6 ครอบครัว EP.1"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <p class="video-caption">
+            <span id="lessonVideoLabel">วิดีโอสอน: รายการ ETV Belajar Bahasa Malaysia ตอนที่ 6 (ครอบครัว EP.1)</span> ·
+            <a id="lessonVideoLink" href="https://www.youtube.com/watch?v=kldsO_gE0NA" target="_blank" rel="noopener noreferrer" class="btn-text-link">เปิดดูบน YouTube</a>
+            · ตอนถัดไป:
+            <a href="https://www.youtube.com/watch?v=x_uZ1PS2OOs" target="_blank" rel="noopener noreferrer" class="btn-text-link">ETV ตอนที่ 7 (ครอบครัว EP.2)</a>
+          </p>
+        </section>
+
+        <!-- เนื้อหาสรุปอ่านง่าย -->
+        <section class="lesson-section" aria-labelledby="summary-2">
+          <h2 id="summary-2" class="lesson-section-title">สรุปหลักการสำคัญ</h2>
+          <div class="lesson-prose">
+            <p>
+              โครงสร้างประโยคบอกเล่ากิจวัตรในภาษามลายูเรียงตามลำดับ
+              <strong>ประธาน + กริยา + กรรม/สถานที่</strong> ซึ่งคล้ายกับภาษาไทยมาก จึงจดจำได้ง่าย
+              เช่น <strong>Saya pergi ke sekolah.</strong> (ฉันไปโรงเรียน)
+            </p>
+            <p>
+              คำแสดงความเป็นเจ้าของจะวางไว้ <strong>ด้านหลังคำนาม</strong> เสมอ เช่น
+              <strong>keluarga saya</strong> แปลว่า “ครอบครัวของฉัน” และ
+              <strong>abang saya</strong> แปลว่า “พี่ชายของฉัน”
+            </p>
+          </div>
+        </section>
+
+        <!-- ตารางคำศัพท์สำคัญ -->
+        <section class="lesson-section" aria-labelledby="vocab-2">
+          <h2 id="vocab-2" class="lesson-section-title">คำศัพท์สมาชิกครอบครัวและกิจวัตร</h2>
+          <div class="table-scroll">
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th style="width: 30%;">คำศัพท์มลายู</th>
+                  <th style="width: 28%;">คำอ่านภาษาไทย</th>
+                  <th style="width: 28%;">ความหมาย</th>
+                  <th style="width: 14%;">เสียงอ่าน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="word-malay">Keluarga</td>
+                  <td class="word-reading">เกอ-ลู-อาร์-กา</td>
+                  <td class="word-thai">ครอบครัว</td>
+                  <td><button type="button" class="speak-btn" data-say="Keluarga">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Bapa / Ayah</td>
+                  <td class="word-reading">บา-ปา / อา-ยะฮ์</td>
+                  <td class="word-thai">พ่อ</td>
+                  <td><button type="button" class="speak-btn" data-say="Bapa">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Ibu / Emak</td>
+                  <td class="word-reading">อี-บู / เออ-มัก</td>
+                  <td class="word-thai">แม่</td>
+                  <td><button type="button" class="speak-btn" data-say="Ibu">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Abang</td>
+                  <td class="word-reading">อา-บัง</td>
+                  <td class="word-thai">พี่ชาย</td>
+                  <td><button type="button" class="speak-btn" data-say="Abang">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Kakak</td>
+                  <td class="word-reading">กา-กัก</td>
+                  <td class="word-thai">พี่สาว</td>
+                  <td><button type="button" class="speak-btn" data-say="Kakak">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Adik</td>
+                  <td class="word-reading">อา-ดิก</td>
+                  <td class="word-thai">น้องชาย / น้องสาว</td>
+                  <td><button type="button" class="speak-btn" data-say="Adik">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Bangun tidur</td>
+                  <td class="word-reading">บา-งุน ตี-ดูร์</td>
+                  <td class="word-thai">ตื่นนอน</td>
+                  <td><button type="button" class="speak-btn" data-say="Bangun tidur">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Pergi ke sekolah</td>
+                  <td class="word-reading">เปอร์-กี เกอ เซอ-โก-ละฮ์</td>
+                  <td class="word-thai">ไปโรงเรียน</td>
+                  <td><button type="button" class="speak-btn" data-say="Pergi ke sekolah">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Belajar</td>
+                  <td class="word-reading">เบอ-ลา-จาร์</td>
+                  <td class="word-thai">เรียน / อ่านหนังสือ</td>
+                  <td><button type="button" class="speak-btn" data-say="Belajar">ฟัง</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- บทสนทนาตัวอย่าง -->
+        <section class="lesson-section" aria-labelledby="dialogue-2">
+          <h2 id="dialogue-2" class="lesson-section-title">ตัวอย่างบทสนทนา</h2>
+          <div class="dialogue-card">
+            <div class="dialogue-turn">
+              <div class="speaker-name">ซารา (Sara)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Berapa orang ahli keluarga awak?</span>
+                <span class="dialogue-read">เบอ-รา-ปา โอ-รัง อาฮ์-ลี เกอ-ลู-อาร์-กา อา-วัก?</span>
+                <span class="dialogue-th">ครอบครัวของเธอมีสมาชิกกี่คน</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">ฟาริส (Faris)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Keluarga saya ada lima orang: ayah, ibu, kakak, adik dan saya.</span>
+                <span class="dialogue-read">เกอ-ลู-อาร์-กา ซา-ยา อา-ดา ลี-มา โอ-รัง: อา-ยะฮ์ อี-บู กา-กัก อา-ดิก ดัน ซา-ยา.</span>
+                <span class="dialogue-th">ครอบครัวของผมมี 5 คน คือ พ่อ แม่ พี่สาว น้อง และผม</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">ซารา (Sara)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Apakah aktiviti awak pada waktu pagi?</span>
+                <span class="dialogue-read">อา-ปา-กะฮ์ อัก-ตี-วี-ตี อา-วัก ปา-ดา วัก-ตู ปา-กี?</span>
+                <span class="dialogue-th">ตอนเช้าเธอทำกิจกรรมอะไรบ้าง</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">ฟาริส (Faris)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Saya bangun tidur, sarapan bersama keluarga dan pergi ke sekolah.</span>
+                <span class="dialogue-read">ซา-ยา บา-งุน ตี-ดูร์ ซา-รา-ปัน เบอร์-ซา-มา เกอ-ลู-อาร์-กา ดัน เปอร์-กี เกอ เซอ-โก-ละฮ์.</span>
+                <span class="dialogue-th">ผมตื่นนอน รับประทานอาหารเช้ากับครอบครัว และไปโรงเรียน</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ข้อสังเกตไวยากรณ์ -->
+        <section class="lesson-section" aria-labelledby="note-2">
+          <div class="note-card">
+            <h2 id="note-2" class="note-label">ข้อสังเกตการใช้คำเรียกพี่น้อง</h2>
+            <ul class="note-list">
+              <li>คำว่า <strong>Abang</strong> (พี่ชาย) และ <strong>Kakak</strong> (พี่สาว) สามารถใช้เรียกคนรุ่นพี่ทั่วไปเพื่อแสดงความเคารพได้</li>
+              <li>คำว่า <strong>Adik</strong> ใช้ได้ทั้งน้องชายและน้องสาว หากต้องการระบุเพศให้เติม <strong>lelaki</strong> (ชาย) หรือ <strong>perempuan</strong> (หญิง)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ปุ่มบันทึกว่าเรียนจบบทนี้ -->
+        <section class="completion-card" aria-label="บันทึกผลการเรียน">
+          <div class="completion-info">
+            <h2 class="completion-heading">บันทึกสถานะบทเรียนที่ 2</h2>
+            <p class="completion-sub" id="completionSub">
+              เมื่อศึกษาเนื้อหาและดูวิดีโอจบแล้ว กดปุ่มเพื่อบันทึกความคืบหน้าลงในอุปกรณ์นี้
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="completeBtn">
+            บันทึกว่าเรียนจบบทนี้
+          </button>
+        </section>
+
+        <!-- ปุ่มนำทางด้านล่าง -->
+        <nav class="lesson-nav" aria-label="นำทางระหว่างบทเรียน">
+          <a href="lesson1.html" class="btn btn-ghost">ย้อนกลับบทก่อนหน้า</a>
+          <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
+          <a href="lesson3.html" class="btn btn-outline">ไปบทถัดไป · บทที่ 3</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>บทที่ 2 · ครอบครัวและชีวิตประจำวัน</div>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const LESSON_KEY = 'malay_m2_lesson2';
+        const completeBtn = document.getElementById('completeBtn');
+        const headerStatus = document.getElementById('headerStatus');
+        const completionSub = document.getElementById('completionSub');
+
+        const checkSvg =
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+        function updateUI() {
+          const isDone = localStorage.getItem(LESSON_KEY) === 'done';
+          if (isDone) {
+            completeBtn.className = 'btn btn-completed';
+            completeBtn.innerHTML = checkSvg + '<span>เรียนจบบทนี้แล้ว</span>';
+            headerStatus.className = 'status-text done';
+            headerStatus.innerHTML = checkSvg + '<span>เรียนจบแล้ว</span>';
+            completionSub.textContent = 'บันทึกเรียบร้อยแล้ว (กดอีกครั้งหากต้องการยกเลิกสถานะเรียนจบ)';
+          } else {
+            completeBtn.className = 'btn btn-primary';
+            completeBtn.textContent = 'บันทึกว่าเรียนจบบทนี้';
+            headerStatus.className = 'status-text';
+            headerStatus.textContent = 'ยังไม่เรียน';
+            completionSub.textContent = 'เมื่อศึกษาเนื้อหาและดูวิดีโอจบแล้ว กดปุ่มเพื่อบันทึกความคืบหน้าลงในอุปกรณ์นี้';
+          }
+        }
+
+        if (completeBtn) {
+          completeBtn.addEventListener('click', function () {
+            const isDone = localStorage.getItem(LESSON_KEY) === 'done';
+            if (isDone) {
+              localStorage.removeItem(LESSON_KEY);
+            } else {
+              localStorage.setItem(LESSON_KEY, 'done');
+            }
+            updateUI();
+          });
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        document.querySelectorAll('.speak-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const text = btn.getAttribute('data-say');
+            if (!text || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ms-MY';
+            utter.rate = 0.88;
+            window.speechSynthesis.speak(utter);
+          });
+        });
+
+        // สลับวิดีโอแนวการ์ตูนและแนวครูสอน
+        const videoFrame = document.getElementById('lessonVideoFrame');
+        const videoLabel = document.getElementById('lessonVideoLabel');
+        const videoLink = document.getElementById('lessonVideoLink');
+        document.querySelectorAll('.video-switch-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const vid = btn.getAttribute('data-video-id');
+            const title = btn.getAttribute('data-video-title');
+            const label = btn.getAttribute('data-video-label');
+            if (!vid || !videoFrame) return;
+            document.querySelectorAll('.video-switch-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            videoFrame.src = 'https://www.youtube.com/embed/' + vid;
+            if (title) videoFrame.title = title;
+            if (videoLabel && label) videoLabel.textContent = label;
+            if (videoLink) videoLink.href = 'https://www.youtube.com/watch?v=' + vid;
+          });
+        });
+
+        if (window.MalayRegistration) {
+          window.MalayRegistration.renderLessonStudentRibbon('studentRibbon', window.MalayRegistration.getProfile());
+        }
+
+        updateUI();
+      })();
+    </script>
+  </body>
+</html>

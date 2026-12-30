@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ลงทะเบียนเรียน — ภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</title>
+    <meta
+      name="description"
+      content="ลงทะเบียนผู้เรียนก่อนเข้าสู่บทเรียนที่ 1 รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2 เพื่อบันทึกชื่อ ห้องเรียน และเลขที่ไว้คู่กับความคืบหน้าการเรียน"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลัก -->
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="register.js?v=5"></script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="index.html" class="btn btn-outline btn-sm nav-cta">กลับหน้าแรก</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="register.html" class="active" aria-current="page">ลงทะเบียนเรียน</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์</a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <section class="register-page-header" aria-labelledby="register-heading">
+          <div class="meta-line">
+            <span>รายวิชาพื้นฐาน</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>ชั้นมัธยมศึกษาปีที่ 2</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">ขั้นตอนก่อนเข้าสู่บทที่ 1</span>
+          </div>
+          <h1 id="register-heading" class="lesson-title">ลงทะเบียนเรียนก่อนเข้าสู่บทเรียน</h1>
+          <p class="lesson-malay-title">Pendaftaran Pelajar · Bahasa Melayu Tingkatan 2</p>
+          <p class="lesson-lead" id="registerLead">
+            กรอกข้อมูลนักเรียนให้ครบถ้วนเพื่อบันทึกเป็นผู้เรียนของรายวิชานี้ ก่อนเปิดเข้าสู่บทที่ 1
+            ข้อมูลจะถูกจัดเก็บไว้ในเบราว์เซอร์ของคุณและสามารถแก้ไขภายหลังได้ทุกเมื่อ
+          </p>
+        </section>
+
+        <!-- แถบแจ้งเตือนกรณีถูกส่งต่อมาจากหน้าบทเรียน -->
+        <div class="register-notice" id="redirectNotice" role="status" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="redirectNoticeText">กรุณาลงทะเบียนเรียนก่อนเข้าสู่บทที่ 1</span>
+        </div>
+
+        <div class="register-layout">
+          <!-- ฟอร์มลงทะเบียนผู้เรียน -->
+          <section class="register-card" aria-labelledby="form-section-title">
+            <div class="register-card-head">
+              <h2 id="form-section-title" class="register-card-title">ข้อมูลผู้เรียน</h2>
+              <span class="status-text" id="registerModeLabel">ยังไม่ได้ลงทะเบียน</span>
+            </div>
+
+            <form id="registerForm" class="register-form" novalidate>
+              <div class="form-field">
+                <label for="fullName" class="form-label">
+                  ชื่อ–นามสกุล <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  class="form-input"
+                  placeholder="เช่น เด็กหญิงนูรุล รักเรียน"
+                  autocomplete="name"
+                  maxlength="80"
+                  required
+                  aria-describedby="fullNameError"
+                />
+                <p class="form-error" id="fullNameError" role="alert" hidden></p>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="classroom" class="form-label">
+                    ระดับชั้น / ห้องเรียน <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    id="classroom"
+                    name="classroom"
+                    class="form-input form-select"
+                    required
+                    aria-describedby="classroomError"
+                  >
+                    <option value="">-- เลือกห้องเรียน --</option>
+                  </select>
+                  <p class="form-error" id="classroomError" role="alert" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="studentNumber" class="form-label">
+                    เลขที่ <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="studentNumber"
+                    name="studentNumber"
+                    class="form-input tabular-nums"
+                    placeholder="1 – 60"
+                    inputmode="numeric"
+                    min="1"
+                    max="60"
+                    step="1"
+                    required
+                    aria-describedby="studentNumberError"
+                  />
+                  <p class="form-error" id="studentNumberError" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="studentId" class="form-label">
+                    รหัสนักเรียน <span class="form-optional">(ไม่บังคับ)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="studentId"
+                    name="studentId"
+                    class="form-input tabular-nums"
+                    placeholder="เช่น 67012"
+                    maxlength="20"
+                    aria-describedby="studentIdError"
+                  />
+                  <p class="form-error" id="studentIdError" role="alert" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="school" class="form-label">
+                    โรงเรียน <span class="form-optional">(ไม่บังคับ)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="school"
+                    name="school"
+                    class="form-input"
+                    placeholder="เช่น โรงเรียนสาธิต"
+                    maxlength="100"
+                    aria-describedby="schoolError"
+                  />
+                  <p class="form-error" id="schoolError" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <p class="form-error form-error-banner" id="formGlobalError" role="alert" hidden></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitRegisterBtn">
+                  <span>ลงทะเบียนและเข้าสู่บทที่ 1</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
+              </div>
+
+              <!-- กล่องแจ้งผลสำเร็จเมื่อบันทึกแก้ไขข้อมูล (แสดงเฉพาะตอนบันทึกแก้ไข) -->
+              <div class="register-saved-feedback" id="savedFeedback" role="status" hidden>
+                <span id="savedFeedbackText">บันทึกข้อมูลผู้เรียนเรียบร้อยแล้ว</span>
+                <a href="lesson1.html" class="btn-text-link" id="savedNextLink">เข้าสู่บทที่ 1</a>
+              </div>
+            </form>
+
+            <!-- ส่วนจัดการข้อมูลกรณีลงทะเบียนแล้ว -->
+            <div class="register-manage-bar" id="manageBar" hidden>
+              <div class="register-manage-meta" id="manageMeta"></div>
+              <div class="register-manage-actions">
+                <button type="button" class="btn-text-link" id="clearProfileTrigger">
+                  เปลี่ยนผู้เรียน / ล้างข้อมูลลงทะเบียน
+                </button>
+                <span class="inline-confirm" id="clearProfileConfirm" hidden>
+                  <span>ยืนยันล้างข้อมูลผู้เรียน?</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="clearProfileYes">ยืนยัน</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clearProfileNo">ยกเลิก</button>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- สรุปลำดับการเรียนรู้ -->
+          <aside class="register-aside" aria-label="ขั้นตอนการเรียน">
+            <h2 class="register-aside-title">ขั้นตอนการเรียนรายวิชานี้</h2>
+            <ol class="register-steps">
+              <li class="register-step is-current" id="stepRegister">
+                <span class="step-index tabular-nums">1</span>
+                <div>
+                  <div class="step-title">ลงทะเบียนผู้เรียน</div>
+                  <p class="step-desc">กรอกชื่อ–นามสกุล ห้องเรียน และเลขที่ เพื่อยืนยันตัวตนก่อนเริ่มบทแรก</p>
+                </div>
+              </li>
+              <li class="register-step">
+                <span class="step-index tabular-nums">2</span>
+                <div>
+                  <div class="step-title">ศึกษาบทเรียนที่ 1 – 3</div>
+                  <p class="step-desc">เรียนรู้คำทักทาย ครอบครัว และตัวเลขการซื้อขาย พร้อมวิดีโอและเสียงอ่าน</p>
+                </div>
+              </li>
+              <li class="register-step">
+                <span class="step-index tabular-nums">3</span>
+                <div>
+                  <div class="step-title">ฝึกฝนและวัดผล</div>
+                  <p class="step-desc">ทำแบบฝึกหัด 4 รูปแบบ เล่นเกมจับคู่คำศัพท์ และทำแบบทดสอบหลังเรียน</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="register-aside-note">
+              <h3 class="register-aside-note-title">หมายเหตุความเป็นส่วนตัว</h3>
+              <p>
+                ข้อมูลการลงทะเบียนและผลความคืบหน้าการเรียนทั้งหมดถูกบันทึกไว้เฉพาะในเบราว์เซอร์บนอุปกรณ์นี้
+                ไม่ถูกส่งไปยังเซิร์ฟเวอร์ภายนอก
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>ข้อมูลผู้เรียนและความคืบหน้าการเรียนถูกบันทึกในเบราว์เซอร์ของคุณ</div>
+          </div>
+
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const reg = window.MalayRegistration;
+        if (!reg) return;
+
+        // เมนูมือถือ
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const rawNext = params.get('next');
+        const nextPage = reg.sanitizeNextUrl(rawNext || 'lesson1.html');
+
+        const NEXT_LABELS = {
+          'index.html': 'หน้าแรก',
+          'lesson1.html': 'บทที่ 1',
+          'lesson2.html': 'บทที่ 2',
+          'lesson3.html': 'บทที่ 3',
+          'practice.html': 'แบบฝึกหัด',
+          'quiz.html': 'แบบทดสอบ',
+          'game.html': 'เกมคำศัพท์'
+        };
+        const nextBase = nextPage.split('?')[0];
+        const nextLabel = NEXT_LABELS[nextBase] || 'บทที่ 1';
+
+        const form = document.getElementById('registerForm');
+        const fullNameInput = document.getElementById('fullName');
+        const classroomSelect = document.getElementById('classroom');
+        const studentNumberInput = document.getElementById('studentNumber');
+        const studentIdInput = document.getElementById('studentId');
+        const schoolInput = document.getElementById('school');
+        const submitBtn = document.getElementById('submitRegisterBtn');
+        const modeLabel = document.getElementById('registerModeLabel');
+        const redirectNotice = document.getElementById('redirectNotice');
+        const redirectNoticeText = document.getElementById('redirectNoticeText');
+        const savedFeedback = document.getElementById('savedFeedback');
+        const savedFeedbackText = document.getElementById('savedFeedbackText');
+        const savedNextLink = document.getElementById('savedNextLink');
+        const manageBar = document.getElementById('manageBar');
+        const manageMeta = document.getElementById('manageMeta');
+        const stepRegister = document.getElementById('stepRegister');
+        const formGlobalError = document.getElementById('formGlobalError');
+
+        const fieldErrors = {
+          fullName: document.getElementById('fullNameError'),
+          classroom: document.getElementById('classroomError'),
+          studentNumber: document.getElementById('studentNumberError'),
+          studentId: document.getElementById('studentIdError'),
+          school: document.getElementById('schoolError')
+        };
+
+        const fieldInputs = {
+          fullName: fullNameInput,
+          classroom: classroomSelect,
+          studentNumber: studentNumberInput,
+          studentId: studentIdInput,
+          school: schoolInput
+        };
+
+        // เติมตัวเลือกห้องเรียนจาก register.js เพื่อไม่ให้ข้อมูลซ้ำซ้อน
+        reg.CLASS_OPTIONS.forEach(function (room) {
+          const opt = document.createElement('option');
+          opt.value = room;
+          opt.textContent = room;
+          classroomSelect.appendChild(opt);
+        });
+
+        function clearErrors() {
+          Object.keys(fieldErrors).forEach(function (key) {
+            const errEl = fieldErrors[key];
+            const inputEl = fieldInputs[key];
+            if (errEl) {
+              errEl.textContent = '';
+              errEl.hidden = true;
+            }
+            if (inputEl) {
+              inputEl.removeAttribute('aria-invalid');
+              inputEl.classList.remove('is-invalid');
+            }
+          });
+          if (formGlobalError) {
+            formGlobalError.textContent = '';
+            formGlobalError.hidden = true;
+          }
+        }
+
+        function showErrors(errors) {
+          let firstInvalid = null;
+          Object.keys(errors).forEach(function (key) {
+            if (key === 'form') {
+              formGlobalError.textContent = errors[key];
+              formGlobalError.hidden = false;
+              return;
+            }
+            const errEl = fieldErrors[key];
+            const inputEl = fieldInputs[key];
+            if (errEl) {
+              errEl.textContent = errors[key];
+              errEl.hidden = false;
+            }
+            if (inputEl) {
+              inputEl.setAttribute('aria-invalid', 'true');
+              inputEl.classList.add('is-invalid');
+              if (!firstInvalid) firstInvalid = inputEl;
+            }
+          });
+          if (firstInvalid) {
+            firstInvalid.focus();
+          }
+        }
+
+        const checkSvg =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+        function syncPageState() {
+          const profile = reg.getProfile();
+          clearErrors();
+
+          if (profile) {
+            fullNameInput.value = profile.fullName || '';
+            classroomSelect.value = profile.classroom || '';
+            studentNumberInput.value = profile.studentNumber || '';
+            studentIdInput.value = profile.studentId || '';
+            schoolInput.value = profile.school || '';
+
+            modeLabel.className = 'status-text done';
+            modeLabel.innerHTML = checkSvg + '<span>ลงทะเบียนแล้ว</span>';
+            submitBtn.innerHTML = '<span>บันทึกการแก้ไขข้อมูล</span>';
+            redirectNotice.hidden = true;
+
+            if (stepRegister) {
+              stepRegister.classList.remove('is-current');
+              stepRegister.classList.add('is-done');
+            }
+
+            manageBar.hidden = false;
+            const dateText = reg.formatThaiDate(profile.registeredAt);
+            manageMeta.textContent = dateText
+              ? 'ลงทะเบียนเมื่อ ' + dateText
+              : 'บันทึกข้อมูลผู้เรียนไว้แล้ว';
+            if (savedNextLink) {
+              savedNextLink.href = nextPage;
+              savedNextLink.textContent = 'เข้าสู่' + nextLabel;
+            }
+          } else {
+            modeLabel.className = 'status-text';
+            modeLabel.textContent = 'ยังไม่ได้ลงทะเบียน';
+            submitBtn.innerHTML =
+              '<span>ลงทะเบียนและเข้าสู่' +
+              nextLabel +
+              '</span>' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+
+            if (rawNext) {
+              redirectNotice.hidden = false;
+              redirectNoticeText.textContent =
+                'กรุณาลงทะเบียนผู้เรียนก่อนเข้าสู่' + nextLabel + ' เมื่อบันทึกแล้วระบบจะพาคุณไปยังบทเรียนทันที';
+            } else {
+              redirectNotice.hidden = true;
+            }
+
+            if (stepRegister) {
+              stepRegister.classList.add('is-current');
+              stepRegister.classList.remove('is-done');
+            }
+            manageBar.hidden = true;
+            savedFeedback.hidden = true;
+          }
+
+          reg.applyLessonLocks(document);
+        }
+
+        // ล้างข้อผิดพลาดของช่องที่ผู้ใช้กำลังแก้ไขทันที
+        Object.keys(fieldInputs).forEach(function (key) {
+          const inputEl = fieldInputs[key];
+          if (!inputEl) return;
+          const eventName = inputEl.tagName === 'SELECT' ? 'change' : 'input';
+          inputEl.addEventListener(eventName, function () {
+            inputEl.removeAttribute('aria-invalid');
+            inputEl.classList.remove('is-invalid');
+            const errEl = fieldErrors[key];
+            if (errEl) {
+              errEl.textContent = '';
+              errEl.hidden = true;
+            }
+            savedFeedback.hidden = true;
+          });
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          clearErrors();
+          savedFeedback.hidden = true;
+
+          const wasRegistered = Boolean(reg.getProfile());
+          const result = reg.saveProfile({
+            fullName: fullNameInput.value,
+            classroom: classroomSelect.value,
+            studentNumber: studentNumberInput.value,
+            studentId: studentIdInput.value,
+            school: schoolInput.value
+          });
+
+          if (!result.ok) {
+            showErrors(result.errors);
+            return;
+          }
+
+          if (!wasRegistered) {
+            window.location.href = nextPage;
+            return;
+          }
+
+          syncPageState();
+          savedFeedbackText.textContent =
+            'บันทึกการแก้ไขข้อมูลของ ' + result.profile.fullName + ' เรียบร้อยแล้ว';
+          savedFeedback.hidden = false;
+        });
+
+        // ล้างข้อมูลผู้เรียนแบบยืนยันในหน้าเดียวกัน (ไม่ใช้ window.confirm)
+        const clearTrigger = document.getElementById('clearProfileTrigger');
+        const clearConfirm = document.getElementById('clearProfileConfirm');
+        const clearYes = document.getElementById('clearProfileYes');
+        const clearNo = document.getElementById('clearProfileNo');
+
+        if (clearTrigger && clearConfirm && clearYes && clearNo) {
+          clearTrigger.addEventListener('click', function () {
+            clearTrigger.hidden = true;
+            clearConfirm.hidden = false;
+          });
+          clearNo.addEventListener('click', function () {
+            clearConfirm.hidden = true;
+            clearTrigger.hidden = false;
+          });
+          clearYes.addEventListener('click', function () {
+            reg.clearProfile();
+            form.reset();
+            clearConfirm.hidden = true;
+            clearTrigger.hidden = false;
+            syncPageState();
+          });
+        }
+
+        syncPageState();
+      })();
+    </script>
+  </body>
+</html>

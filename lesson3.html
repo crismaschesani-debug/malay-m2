@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>บทที่ 3: ตัวเลข เวลา และการซื้อขาย — ภาษามลายู ม.2</title>
+    <meta
+      name="description"
+      content="บทที่ 3 รายวิชาภาษามลายู ชั้น ม.2 เรียนรู้การนับตัวเลขพื้นฐาน การบอกเวลา และบทสนทนาการซื้อขาย"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลัก -->
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="register.js?v=5"></script>
+    <script>
+      if (window.MalayRegistration) {
+        window.MalayRegistration.requireRegistration('lesson3.html');
+      }
+    </script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="lesson4.html">บทที่ 4</a></li>
+            <li><a href="lesson5.html">บทที่ 5</a></li>
+            <li><a href="lesson6.html">บทที่ 6</a></li>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="quiz.html" class="btn btn-outline btn-sm nav-cta">เริ่มทำแบบทดสอบ</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html" class="active" aria-current="page">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์</a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container-narrow">
+        <!-- แถบแสดงผู้เรียนที่ลงทะเบียน -->
+        <div class="student-ribbon" id="studentRibbon" hidden></div>
+
+        <!-- ส่วนหัวบทเรียน -->
+        <header class="lesson-header">
+          <div class="meta-line tabular-nums">
+            <span>บทที่ 3 จาก 3</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">เวลาเรียนโดยประมาณ 20 นาที</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="status-text" id="headerStatus">ยังไม่เรียน</span>
+          </div>
+
+          <h1 class="lesson-title">ตัวเลข เวลา และการซื้อขาย</h1>
+          <p class="lesson-malay-title">Nombor, Masa dan Membeli-belah</p>
+          <p class="lesson-lead">
+            การนับตัวเลขพื้นฐานเป็นกุญแจสำคัญในการถามเวลาและซื้อขายสินค้า
+            บทนี้สรุปคำศัพท์ตัวเลข 1–10 คำถามราคา และบทสนทนาที่ตลาดหรือร้านค้าอย่างเข้าใจง่าย
+          </p>
+        </header>
+
+        <!-- ภาพประกอบการ์ตูนบทที่ 3 -->
+        <figure class="cartoon-frame">
+          <img
+            src="images/lesson3-market.png"
+            alt="การ์ตูนตัวเลข เวลา และการซื้อขาย"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'"
+          />
+          <figcaption class="cartoon-caption">ภาพประกอบบทที่ 3: ตัวเลข เวลา และการซื้อขาย</figcaption>
+        </figure>
+
+        <!-- กรอบวิดีโอ YouTube อัตราส่วน 16:9 -->
+        <section class="video-block" aria-labelledby="video-title-3">
+          <h2 id="video-title-3" class="lesson-section-title">วิดีโอประกอบบทเรียน</h2>
+          <div class="video-switcher" role="group" aria-label="เลือกประเภทวิดีโอ">
+            <button
+              type="button"
+              class="video-switch-btn active"
+              data-video-id="Y3NwDS55TXU"
+              data-video-title="เรียนเลขมาเลย์ 1-100 Malay Numbers สำหรับผู้เริ่มต้น"
+              data-video-label="วิดีโอสอน: เรียนเลขมาเลย์ 1–100 (Malay Numbers สำหรับผู้เริ่มต้น)"
+            >
+              วิดีโอสอน (1–100)
+            </button>
+            <button
+              type="button"
+              class="video-switch-btn"
+              data-video-id="4S1N--9WvSM"
+              data-video-title="Didi & Friends - Sepuluh Biji Durian (การ์ตูนนับเลข 1–10)"
+              data-video-label="วิดีโอการ์ตูน: Didi & Friends — Sepuluh Biji Durian (ฝึกนับตัวเลข 1–10)"
+            >
+              แนวการ์ตูนเพิ่มเติม
+            </button>
+          </div>
+          <div class="video-wrapper">
+            <!-- ===================================================================
+                 ตำแหน่งเปลี่ยนรหัสวิดีโอ YouTube (บทที่ 3: ตัวเลข เวลา และการซื้อขาย)
+                 วิดีโอเริ่มต้น (วิดีโอสอน): เรียนเลขมาเลย์ 1-100 (Y3NwDS55TXU)
+                 วิธีเปลี่ยน: คัดลอกรหัสวิดีโอหลัง v= ในลิงก์ YouTube มาวางแทนที่ "Y3NwDS55TXU"
+                 =================================================================== -->
+            <iframe
+              id="lessonVideoFrame"
+              src="https://www.youtube.com/embed/Y3NwDS55TXU"
+              title="เรียนเลขมาเลย์ 1-100 Malay Numbers สำหรับผู้เริ่มต้น"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <p class="video-caption">
+            <span id="lessonVideoLabel">วิดีโอสอน: เรียนเลขมาเลย์ 1–100 (Malay Numbers สำหรับผู้เริ่มต้น)</span> ·
+            <a id="lessonVideoLink" href="https://www.youtube.com/watch?v=Y3NwDS55TXU" target="_blank" rel="noopener noreferrer" class="btn-text-link">เปิดดูบน YouTube</a>
+            · การ์ตูนเพิ่ม:
+            <a href="https://www.youtube.com/watch?v=15ifWbGaQ_M" target="_blank" rel="noopener noreferrer" class="btn-text-link">Mari Belajar 123</a>
+          </p>
+        </section>
+
+        <!-- เนื้อหาสรุปอ่านง่าย -->
+        <section class="lesson-section" aria-labelledby="summary-3">
+          <h2 id="summary-3" class="lesson-section-title">สรุปหลักการสำคัญ</h2>
+          <div class="lesson-prose">
+            <p>
+              เมื่อต้องการถามราคาสินค้าในภาษามลายู สามารถพูดสั้น ๆ และสุภาพได้ว่า
+              <strong>Berapa harganya?</strong> (เบอ-รา-ปา ฮาร์-กา-ญา) ซึ่งแปลว่า “ราคานี้เท่าไรครับ/ค่ะ”
+              และหากต้องการถามเวลา ให้ใช้ประโยค <strong>Pukul berapa sekarang?</strong>
+              (ปู-กุล เบอ-รา-ปา เซอ-กา-รัง) แปลว่า “ตอนนี้กี่โมงแล้ว”
+            </p>
+            <p>
+              สำหรับตัวเลขหลักสิบ ให้เติมคำว่า <strong>puluh</strong> (ปู-ลุฮ์) ต่อท้าย เช่น
+              <strong>dua puluh</strong> (20) และ <strong>lima puluh</strong> (50)
+              ยกเว้นเลข 10 ที่เรียกว่า <strong>sepuluh</strong> (เซอ-ปู-ลุฮ์)
+            </p>
+          </div>
+        </section>
+
+        <!-- ตารางคำศัพท์สำคัญ -->
+        <section class="lesson-section" aria-labelledby="vocab-3">
+          <h2 id="vocab-3" class="lesson-section-title">คำศัพท์ตัวเลขและสำนวนซื้อขาย</h2>
+          <div class="table-scroll">
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th style="width: 30%;">คำศัพท์มลายู</th>
+                  <th style="width: 28%;">คำอ่านภาษาไทย</th>
+                  <th style="width: 28%;">ความหมาย</th>
+                  <th style="width: 14%;">เสียงอ่าน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="word-malay">Satu / Dua / Tiga</td>
+                  <td class="word-reading">ซา-ตู / ดู-วา / ตี-กา</td>
+                  <td class="word-thai tabular-nums">หนึ่ง (1) / สอง (2) / สาม (3)</td>
+                  <td><button type="button" class="speak-btn" data-say="Satu, dua, tiga">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Empat / Lima</td>
+                  <td class="word-reading">เอิม-ปัต / ลี-มา</td>
+                  <td class="word-thai tabular-nums">สี่ (4) / ห้า (5)</td>
+                  <td><button type="button" class="speak-btn" data-say="Empat, lima">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Enam / Tujuh</td>
+                  <td class="word-reading">เออ-นัม / ตู-จุฮ์</td>
+                  <td class="word-thai tabular-nums">หก (6) / เจ็ด (7)</td>
+                  <td><button type="button" class="speak-btn" data-say="Enam, tujuh">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Lapan / Sembilan / Sepuluh</td>
+                  <td class="word-reading">ลา-ปัน / เซิม-บี-ลัน / เซอ-ปู-ลุฮ์</td>
+                  <td class="word-thai tabular-nums">แปด (8) / เก้า (9) / สิบ (10)</td>
+                  <td><button type="button" class="speak-btn" data-say="Lapan, sembilan, sepuluh">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Berapa harganya?</td>
+                  <td class="word-reading">เบอ-รา-ปา ฮาร์-กา-ญา</td>
+                  <td class="word-thai">ราคาเท่าไร</td>
+                  <td><button type="button" class="speak-btn" data-say="Berapa harganya?">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Boleh kurang sikit?</td>
+                  <td class="word-reading">โบ-เละฮ์ กู-รัง ซี-กิต</td>
+                  <td class="word-thai">ลดราคาหน่อยได้ไหม</td>
+                  <td><button type="button" class="speak-btn" data-say="Boleh kurang sikit?">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Saya mahu beli ini</td>
+                  <td class="word-reading">ซา-ยา มา-ฮู เบอ-ลี อี-นี</td>
+                  <td class="word-thai">ฉันต้องการซื้อชิ้นนี้</td>
+                  <td><button type="button" class="speak-btn" data-say="Saya mahu beli ini">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Pukul berapa?</td>
+                  <td class="word-reading">ปู-กุล เบอ-รา-ปา</td>
+                  <td class="word-thai">กี่โมงแล้ว</td>
+                  <td><button type="button" class="speak-btn" data-say="Pukul berapa?">ฟัง</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- บทสนทนาตัวอย่าง -->
+        <section class="lesson-section" aria-labelledby="dialogue-3">
+          <h2 id="dialogue-3" class="lesson-section-title">ตัวอย่างบทสนทนาที่ตลาด</h2>
+          <div class="dialogue-card">
+            <div class="dialogue-turn">
+              <div class="speaker-name">ผู้ซื้อ (Pembeli)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Selamat petang. Berapa harganya buku ini?</span>
+                <span class="dialogue-read">เซอ-ลา-มัต เปอ-ตัง. เบอ-รา-ปา ฮาร์-กา-ญา บู-กู อี-นี?</span>
+                <span class="dialogue-th">สวัสดีตอนบ่าย สมุดเล่มนี้ราคาเท่าไรครับ</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">ผู้ขาย (Penjual)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Harganya sepuluh ringgit sahaja.</span>
+                <span class="dialogue-read">ฮาร์-กา-ญา เซอ-ปู-ลุฮ์ ริง-กิต ซา-ฮา-จา.</span>
+                <span class="dialogue-th">ราคาสิบริงกิตเท่านั้นครับ</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">ผู้ซื้อ (Pembeli)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Baik, saya mahu beli dua buah buku. Terima kasih.</span>
+                <span class="dialogue-read">บา-อิก ซา-ยา มา-ฮู เบอ-ลี ดู-วา บู-วะฮ์ บู-กู. เตอ-รี-มา กา-เซะฮ์.</span>
+                <span class="dialogue-th">ดีเลย ผมขอซื้อสองเล่มครับ ขอบคุณมาก</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">ผู้ขาย (Penjual)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Jumlahnya dua puluh ringgit. Sama-sama!</span>
+                <span class="dialogue-read">จุม-ละฮ์-ญา ดู-วา ปู-ลุฮ์ ริง-กิต. ซา-มา ซา-มา!</span>
+                <span class="dialogue-th">รวมทั้งหมดยี่สิบริงกิต ยินดีครับ</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ข้อสังเกต -->
+        <section class="lesson-section" aria-labelledby="note-3">
+          <div class="note-card">
+            <h2 id="note-3" class="note-label">ข้อสังเกตการใช้ตัวเลขและหน่วยเงิน</h2>
+            <ul class="note-list">
+              <li>หน่วยเงินประเทศมาเลเซียเรียกว่า <strong>ringgit</strong> (ริง-กิต) ส่วนประเทศไทยเรียกว่า <strong>baht</strong> (บาท)</li>
+              <li>เมื่อพูดเวลา เช่น <strong>Pukul lapan pagi</strong> หมายถึง “เวลา 8 โมงเช้า”</li>
+              <li>เมื่อเรียนจบบทที่ 3 แล้ว สามารถกดปุ่ม “ไปทำแบบทดสอบ” ด้านล่างเพื่อประเมินความเข้าใจได้เลย</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ปุ่มบันทึกว่าเรียนจบบทนี้ -->
+        <section class="completion-card" aria-label="บันทึกผลการเรียน">
+          <div class="completion-info">
+            <h2 class="completion-heading">บันทึกสถานะบทเรียนที่ 3</h2>
+            <p class="completion-sub" id="completionSub">
+              เมื่อศึกษาเนื้อหาและดูวิดีโอจบแล้ว กดปุ่มเพื่อบันทึกความคืบหน้าลงในอุปกรณ์นี้
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="completeBtn">
+            บันทึกว่าเรียนจบบทนี้
+          </button>
+        </section>
+
+        <!-- ปุ่มนำทางด้านล่าง (บทที่ 3 ไปหน้า quiz.html) -->
+        <nav class="lesson-nav" aria-label="นำทางระหว่างบทเรียน">
+          <a href="lesson2.html" class="btn btn-ghost">ย้อนกลับบทก่อนหน้า</a>
+          <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
+          <a href="quiz.html?mode=post" class="btn btn-primary">ไปทำแบบทดสอบหลังเรียน</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</div>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const LESSON_KEY = 'malay_m2_lesson3';
+        const completeBtn = document.getElementById('completeBtn');
+        const headerStatus = document.getElementById('headerStatus');
+        const completionSub = document.getElementById('completionSub');
+
+        const checkSvg =
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+        function updateUI() {
+          const isDone = localStorage.getItem(LESSON_KEY) === 'done';
+          if (isDone) {
+            completeBtn.className = 'btn btn-completed';
+            completeBtn.innerHTML = checkSvg + '<span>เรียนจบบทนี้แล้ว</span>';
+            headerStatus.className = 'status-text done';
+            headerStatus.innerHTML = checkSvg + '<span>เรียนจบแล้ว</span>';
+            completionSub.textContent = 'บันทึกเรียบร้อยแล้ว (กดอีกครั้งหากต้องการยกเลิกสถานะเรียนจบ)';
+          } else {
+            completeBtn.className = 'btn btn-primary';
+            completeBtn.textContent = 'บันทึกว่าเรียนจบบทนี้';
+            headerStatus.className = 'status-text';
+            headerStatus.textContent = 'ยังไม่เรียน';
+            completionSub.textContent = 'เมื่อศึกษาเนื้อหาและดูวิดีโอจบแล้ว กดปุ่มเพื่อบันทึกความคืบหน้าลงในอุปกรณ์นี้';
+          }
+        }
+
+        if (completeBtn) {
+          completeBtn.addEventListener('click', function () {
+            const isDone = localStorage.getItem(LESSON_KEY) === 'done';
+            if (isDone) {
+              localStorage.removeItem(LESSON_KEY);
+            } else {
+              localStorage.setItem(LESSON_KEY, 'done');
+            }
+            updateUI();
+          });
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        document.querySelectorAll('.speak-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const text = btn.getAttribute('data-say');
+            if (!text || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ms-MY';
+            utter.rate = 0.88;
+            window.speechSynthesis.speak(utter);
+          });
+        });
+
+        // สลับวิดีโอแนวการ์ตูนและแนวครูสอน
+        const videoFrame = document.getElementById('lessonVideoFrame');
+        const videoLabel = document.getElementById('lessonVideoLabel');
+        const videoLink = document.getElementById('lessonVideoLink');
+        document.querySelectorAll('.video-switch-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const vid = btn.getAttribute('data-video-id');
+            const title = btn.getAttribute('data-video-title');
+            const label = btn.getAttribute('data-video-label');
+            if (!vid || !videoFrame) return;
+            document.querySelectorAll('.video-switch-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            videoFrame.src = 'https://www.youtube.com/embed/' + vid;
+            if (title) videoFrame.title = title;
+            if (videoLabel && label) videoLabel.textContent = label;
+            if (videoLink) videoLink.href = 'https://www.youtube.com/watch?v=' + vid;
+          });
+        });
+
+        if (window.MalayRegistration) {
+          window.MalayRegistration.renderLessonStudentRibbon('studentRibbon', window.MalayRegistration.getProfile());
+        }
+
+        updateUI();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ภาษามลายู ชั้นมัธยมศึกษาปีที่ 2 — บทเรียนออนไลน์</title>
+    <meta
+      name="description"
+      content="เว็บไซต์การเรียนรู้วิชาภาษามลายูสำหรับนักเรียนชั้นมัธยมศึกษาปีที่ 2 แบบแยกหน้า HTML อิสระ พร้อมวิดีโอประกอบ บทสนทนา บันทึกความคืบหน้า และแบบทดสอบท้ายบท"
+    />
+    <meta property="og:title" content="ภาษามลายู ชั้นมัธยมศึกษาปีที่ 2 — บทเรียนออนไลน์" />
+    <meta
+      property="og:description"
+      content="เรียนรู้ภาษามลายูระดับชั้น ม.2 อย่างเป็นระบบ ครบทั้ง 6 บทเรียนหลัก พร้อมตารางคำศัพท์ วิดีโอ 16:9 และแบบทดสอบวัดผล"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- ดาวน์โหลดฟอนต์ Noto Serif Thai และ IBM Plex Sans Thai จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลักที่ใช้ร่วมกันทุกหน้า -->
+    <link rel="stylesheet" href="style.css?v=15" />
+    <script src="register.js?v=6"></script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html" class="active" aria-current="page">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="lesson4.html">บทที่ 4</a></li>
+            <li><a href="lesson5.html">บทที่ 5</a></li>
+            <li><a href="lesson6.html">บทที่ 6</a></li>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="quiz.html" class="btn btn-outline btn-sm nav-cta">เริ่มทำแบบทดสอบ</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="active" aria-current="page">หน้าแรก</a>
+        <a href="register.html?next=lesson1.html">ลงทะเบียนเรียน</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="greetings.html">เอกสารประกอบ · การทักทาย</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="lesson4.html">บทที่ 4 · โรงเรียนและกิจกรรมการเรียนรู้</a>
+        <a href="lesson5.html">บทที่ 5 · อาหาร เครื่องดื่ม และการสั่งอาหาร</a>
+        <a href="lesson6.html">บทที่ 6 · สถานที่ การถามทาง และการเดินทาง</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์</a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <!-- ส่วนแนะนำรายวิชา (Hero Section) -->
+        <section class="hero-section" aria-labelledby="hero-heading">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="meta-line">
+                <span>รายวิชาพื้นฐาน</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span>ชั้นมัธยมศึกษาปีที่ 2</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span class="meta-muted">6 บทเรียนหลัก</span>
+              </div>
+
+              <h1 id="hero-heading" class="hero-title">
+                ภาษามลายูเพื่อการสื่อสารในชีวิตประจำวัน
+              </h1>
+
+              <p class="hero-subtitle">Bahasa Melayu untuk Komunikasi Harian</p>
+
+              <p class="hero-desc">
+                เรียนรู้พื้นฐานการฟัง พูด อ่าน และเข้าใจวัฒนธรรมมลายูอย่างเป็นลำดับขั้นตอน
+                ตั้งแต่การทักทาย ครอบครัว ตัวเลขและการซื้อขาย ไปจนถึงโรงเรียน อาหาร และการถามทางในสถานการณ์จริง
+              </p>
+
+              <div class="hero-actions">
+                <a href="quiz.html?mode=pre" class="btn btn-primary">
+                  <span>ทำแบบทดสอบก่อนเรียน</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <a href="lesson1.html" class="btn btn-outline" id="heroLesson1Btn" data-lock-lesson>เริ่มเรียนบทที่ 1</a>
+                <a href="#lessons-list" class="btn-text-link">ดูสารบัญบทเรียนทั้งหมด</a>
+              </div>
+            </div>
+
+            <figure class="hero-figure">
+              <div class="media-frame">
+                <img
+                  src="images/hero-malay-archive.jpg"
+                  alt="ผ้าทอซองเกตลวดลายทองเคียงข้างสมุดบันทึก ปากกา และดอกมะลิ"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <figcaption class="media-caption">
+                สื่อประกอบการเรียนรู้ · ลวดลายผ้าทอซองเกตและอักษรมลายู
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- แถบสถานะการลงทะเบียนเรียนและแสดงความคืบหน้าการเรียนรวม (อ่านจาก localStorage) -->
+        <section class="progress-section" aria-label="สถานะการลงทะเบียนและความคืบหน้าการเรียน">
+          <div class="registration-banner" id="registrationBanner">
+            <div class="registration-banner-copy">
+              <div class="registration-banner-kicker" id="regBannerKicker">ขั้นตอนแรกก่อนเข้าใช้งานบทเรียนและแบบฝึกหัด</div>
+              <div class="registration-banner-title" id="regBannerTitle">ยังไม่ได้ลงทะเบียนผู้เรียน</div>
+              <p class="registration-banner-meta" id="regBannerMeta">
+                บทเรียน เอกสาร แบบฝึกหัด แบบทดสอบ เกม และเกียรติบัตรถูกล็อกไว้ กรุณาลงทะเบียนก่อน
+              </p>
+            </div>
+            <div class="registration-banner-actions">
+              <a href="register.html?next=lesson1.html" class="btn btn-primary btn-sm" id="regBannerBtn">
+                ลงทะเบียนเรียนก่อนเริ่มใช้งาน
+              </a>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-header">
+              <h2 class="progress-title">ความคืบหน้าการเรียนรวม</h2>
+              <span class="progress-stat tabular-nums" id="progressStat">เรียนจบแล้ว 0 / 6 บทเรียน (0%)</span>
+            </div>
+
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="progress-footer">
+              <p class="progress-note" id="quizScoreNote">
+                ยังไม่มีผลคะแนนแบบทดสอบ · เมื่อเรียนครบทั้ง 6 บท สามารถเข้าทำแบบทดสอบได้ทันที
+              </p>
+
+              <div>
+                <button type="button" class="btn-text-link" id="resetTriggerBtn">รีเซ็ตความคืบหน้า</button>
+                <span class="inline-confirm" id="resetConfirmBox" hidden>
+                  <span>ยืนยันล้างข้อมูลการเรียน?</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="resetConfirmYes">ยืนยัน</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="resetConfirmNo">ยกเลิก</button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- รายการบทเรียนทั้ง 6 บท -->
+        <section id="lessons-list" aria-labelledby="lessons-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="lessons-heading" class="section-title">สารบัญบทเรียน</h2>
+              <p class="section-desc">
+                เลือกเปิดบทเรียนตามลำดับ เมื่อศึกษาเนื้อหาและชมวิดีโอจบแล้ว อย่าลืมกดบันทึกว่าเรียนจบในแต่ละหน้า
+              </p>
+            </div>
+          </div>
+
+          <div class="lessons-grid">
+            <!-- บทที่ 1 -->
+            <article class="lesson-card" data-lesson-key="malay_m2_lesson1">
+              <div class="card-media">
+                <img
+                  src="images/card-lesson1-greeting.jpg"
+                  alt="กาน้ำชาและถ้วยน้ำชาร้อนคู่ดอกมะลิ สื่อถึงไมตรีจิตและการทักทาย"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div class="card-body">
+                <div class="card-kicker tabular-nums">
+                  <span>บทที่ 1</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">15 นาที</span>
+                </div>
+                <h3 class="card-title">การทักทายและแนะนำตัว</h3>
+                <p class="card-subtitle">Ucapan Salam dan Memperkenalkan Diri</p>
+                <p class="card-desc">
+                  เรียนรู้คำทักทายตามช่วงเวลา การถามสารทุกข์สุกดิบ การกล่าวขอบคุณ ขอโทษ
+                  และการแนะนำชื่อ อายุ รวมถึงโรงเรียนของตนเองอย่างสุภาพ
+                </p>
+                <div class="card-footer">
+                  <span class="status-text" id="status-lesson1">ยังไม่เรียน</span>
+                  <a href="lesson1.html" class="btn btn-outline btn-sm" id="cardLesson1Btn" data-lock-lesson>เปิดบทเรียนนี้</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- บทที่ 2 -->
+            <article class="lesson-card" data-lesson-key="malay_m2_lesson2">
+              <div class="card-media">
+                <img
+                  src="images/card-lesson2-family.jpg"
+                  alt="ระเบียงบ้านไม้แบบมลายูที่ประดับโคมไฟอบอุ่นยามเย็น"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div class="card-body">
+                <div class="card-kicker tabular-nums">
+                  <span>บทที่ 2</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">20 นาที</span>
+                </div>
+                <h3 class="card-title">ครอบครัวและชีวิตประจำวัน</h3>
+                <p class="card-subtitle">Keluarga dan Aktiviti Harian</p>
+                <p class="card-desc">
+                  คำศัพท์เรียกสมาชิกในครอบครัว คำสรรพนามที่ใช้ให้เกียรติกัน
+                  และประโยคบอกเล่ากิจวัตรประจำวันตั้งแต่ตื่นนอนจนถึงเข้านอน
+                </p>
+                <div class="card-footer">
+                  <span class="status-text" id="status-lesson2">ยังไม่เรียน</span>
+                  <a href="lesson2.html" class="btn btn-outline btn-sm" id="cardLesson2Btn" data-lock-lesson>เปิดบทเรียนนี้</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- บทที่ 3 -->
+            <article class="lesson-card" data-lesson-key="malay_m2_lesson3">
+              <div class="card-media">
+                <img
+                  src="images/card-lesson3-market.jpg"
+                  alt="ตุ้มน้ำหนักทองเหลือง กระเป๋าจักสาน และเครื่องเทศพื้นเมือง"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div class="card-body">
+                <div class="card-kicker tabular-nums">
+                  <span>บทที่ 3</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">20 นาที</span>
+                </div>
+                <h3 class="card-title">ตัวเลข เวลา และการซื้อขาย</h3>
+                <p class="card-subtitle">Nombor, Masa dan Membeli-belah</p>
+                <p class="card-desc">
+                  การนับตัวเลขพื้นฐาน การถามและบอกเวลาเป็นภาษามลายู
+                  รวมถึงสำนวนการถามราคา ต่อรอง และเลือกซื้อสินค้าในตลาดอย่างมั่นใจ
+                </p>
+                <div class="card-footer">
+                  <span class="status-text" id="status-lesson3">ยังไม่เรียน</span>
+                  <a href="lesson3.html" class="btn btn-outline btn-sm" id="cardLesson3Btn" data-lock-lesson>เปิดบทเรียนนี้</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- บทที่ 4 -->
+            <article class="lesson-card" data-lesson-key="malay_m2_lesson4">
+              <div class="card-media">
+                <img
+                  src="images/lesson4-topic.png"
+                  alt="ภาพประกอบการ์ตูนสีน้ำนักเรียนยกมือตอบคำถามคุณครูในห้องเรียนไม้แบบมลายู"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div class="card-body">
+                <div class="card-kicker tabular-nums">
+                  <span>บทที่ 4</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">20 นาที</span>
+                </div>
+                <h3 class="card-title">โรงเรียนและกิจกรรมการเรียนรู้</h3>
+                <p class="card-subtitle">Sekolah dan Aktiviti Pembelajaran</p>
+                <p class="card-desc">
+                  คำศัพท์สิ่งของในห้องเรียน สถานที่ในโรงเรียน กริยาการเรียนรู้
+                  และประโยคขออนุญาตครูหรือสนทนาในห้องเรียนอย่างสุภาพ
+                </p>
+                <div class="card-footer">
+                  <span class="status-text" id="status-lesson4">ยังไม่เรียน</span>
+                  <a href="lesson4.html" class="btn btn-outline btn-sm" id="cardLesson4Btn" data-lock-lesson>เปิดบทเรียนนี้</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- บทที่ 5 -->
+            <article class="lesson-card" data-lesson-key="malay_m2_lesson5">
+              <div class="card-media">
+                <img
+                  src="images/lesson5-topic.png"
+                  alt="ภาพประกอบการ์ตูนสีน้ำเด็กนักเรียนสั่งอาหารพื้นเมืองมลายูและชาชักที่ร้านไม้"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div class="card-body">
+                <div class="card-kicker tabular-nums">
+                  <span>บทที่ 5</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">20 นาที</span>
+                </div>
+                <h3 class="card-title">อาหาร เครื่องดื่ม และการสั่งอาหาร</h3>
+                <p class="card-subtitle">Makanan, Minuman dan Memesan Makanan</p>
+                <p class="card-desc">
+                  ชื่ออาหารและเครื่องดื่มยอดนิยมในวัฒนธรรมมลายู การบอกรสชาติ
+                  และบทสนทนาการสั่งอาหารในร้านหรือโรงอาหารโรงเรียน
+                </p>
+                <div class="card-footer">
+                  <span class="status-text" id="status-lesson5">ยังไม่เรียน</span>
+                  <a href="lesson5.html" class="btn btn-outline btn-sm" id="cardLesson5Btn" data-lock-lesson>เปิดบทเรียนนี้</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- บทที่ 6 -->
+            <article class="lesson-card" data-lesson-key="malay_m2_lesson6">
+              <div class="card-media">
+                <img
+                  src="images/lesson6-topic.png"
+                  alt="ภาพประกอบการ์ตูนสีน้ำนักเรียนถือแผนที่ถามทางผู้ใหญ่ใจดีในชุมชนบ้านไม้แบบมลายู"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div class="card-body">
+                <div class="card-kicker tabular-nums">
+                  <span>บทที่ 6</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">20 นาที</span>
+                </div>
+                <h3 class="card-title">สถานที่ การถามทาง<br />และการเดินทาง</h3>
+                <p class="card-subtitle">Tempat, Bertanya Arah dan Perjalanan</p>
+                <p class="card-desc">
+                  คำศัพท์สถานที่สำคัญในชุมชน คำบอกทิศทางซ้าย–ขวา–ตรงไป
+                  และประโยคสอบถามเส้นทางอย่างสุภาพเมื่อเดินทาง
+                </p>
+                <div class="card-footer">
+                  <span class="status-text" id="status-lesson6">ยังไม่เรียน</span>
+                  <a href="lesson6.html" class="btn btn-outline btn-sm" id="cardLesson6Btn" data-lock-lesson>เปิดบทเรียนนี้</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- แถบเอกสารประกอบการเรียนรู้เรื่องการทักทาย -->
+        <section class="sheet-link-band" style="margin-top: 28px; margin-bottom: 0;" aria-label="เอกสารประกอบการเรียนรู้">
+          <div>
+            <h2 class="sheet-link-band-title">เอกสารประกอบการเรียนรู้ · การทักทายและแนะนำตัว</h2>
+            <p class="sheet-link-band-desc">
+              สรุปคำทักทายตามช่วงเวลา สำนวนสุภาพ พร้อมแบบฝึกเติมบทสนทนาโต้ตอบแบบเลือกคำตอบ 3 สถานการณ์ (รองรับพิมพ์เป็นใบงาน PDF)
+            </p>
+          </div>
+          <a href="greetings.html" class="btn btn-outline btn-sm" id="homeGreetingsBtn" data-lock-lesson>เปิดเอกสารประกอบการเรียนรู้</a>
+        </section>
+
+        <!-- แถบชวนทำแบบทดสอบก่อนเรียน–หลังเรียน -->
+        <section class="quiz-band" aria-labelledby="quiz-band-title">
+          <div class="quiz-band-copy">
+            <h2 id="quiz-band-title" class="quiz-band-title">แบบทดสอบก่อนเรียน–หลังเรียน</h2>
+            <p class="quiz-band-desc">
+              วัดพื้นฐานความรู้ก่อนเริ่มเรียน (Pre-test) และทดสอบหลังเรียนจบ (Post-test) ชุดละ 5 ข้อ
+              พร้อมเปรียบเทียบพัฒนาการคะแนนและคำอธิบายเฉลยทันที
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="quiz.html?mode=pre" class="btn btn-outline">แบบทดสอบก่อนเรียน</a>
+            <a href="quiz.html?mode=post" class="btn btn-primary">แบบทดสอบหลังเรียน</a>
+            <a href="practice.html" class="btn btn-ghost">ฝึกแบบฝึกหัด 4 รูปแบบ</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>ความคืบหน้าการเรียนถูกบันทึกอัตโนมัติในเบราว์เซอร์ของคุณ</div>
+          </div>
+
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="greetings.html">เอกสารการทักทาย</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="lesson4.html">บทที่ 4</a>
+            <a href="lesson5.html">บทที่ 5</a>
+            <a href="lesson6.html">บทที่ 6</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // คีย์สำหรับเก็บสถานะการเรียนจบใน localStorage
+        const LESSONS = [
+          { key: 'malay_m2_lesson1', statusId: 'status-lesson1' },
+          { key: 'malay_m2_lesson2', statusId: 'status-lesson2' },
+          { key: 'malay_m2_lesson3', statusId: 'status-lesson3' },
+          { key: 'malay_m2_lesson4', statusId: 'status-lesson4' },
+          { key: 'malay_m2_lesson5', statusId: 'status-lesson5' },
+          { key: 'malay_m2_lesson6', statusId: 'status-lesson6' }
+        ];
+        const PRE_KEY = 'malay_m2_pretest_score';
+        const POST_KEY = 'malay_m2_posttest_score';
+        const QUIZ_SCORE_KEY = 'malay_m2_quiz_score';
+
+        // จัดการเมนูมือถือ
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        // ไอคอนติ๊กถูกเมื่อเรียนจบ
+        const checkSvg =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+        // อัปเดตแถบความคืบหน้าและสถานะการ์ดแต่ละบท
+        function renderProgress() {
+          const reg = window.MalayRegistration;
+          const isRegistered = Boolean(reg && reg.getProfile());
+          const lockSvg = reg ? reg.LOCK_SVG : '';
+          let completedCount = 0;
+
+          LESSONS.forEach(function (lesson) {
+            const isDone = localStorage.getItem(lesson.key) === 'done';
+            const el = document.getElementById(lesson.statusId);
+            if (!el) return;
+
+            if (isDone) {
+              completedCount += 1;
+            }
+
+            if (!isRegistered) {
+              el.className = 'status-text locked';
+              el.innerHTML = lockSvg + '<span>ล็อกอยู่</span>';
+            } else if (isDone) {
+              el.className = 'status-text done';
+              el.innerHTML = checkSvg + '<span>เรียนจบแล้ว</span>';
+            } else {
+              el.className = 'status-text';
+              el.textContent = 'ยังไม่เรียน';
+            }
+          });
+
+          const total = LESSONS.length;
+          const percent = Math.round((completedCount / total) * 100);
+
+          const statEl = document.getElementById('progressStat');
+          const fillEl = document.getElementById('progressFill');
+          const trackEl = document.getElementById('progressBarTrack');
+
+          if (statEl) {
+            statEl.textContent = 'เรียนจบแล้ว ' + completedCount + ' / ' + total + ' บทเรียน (' + percent + '%)';
+          }
+          if (fillEl) {
+            fillEl.style.transform = 'scaleX(' + completedCount / total + ')';
+          }
+          if (trackEl) {
+            trackEl.setAttribute('aria-valuenow', String(percent));
+          }
+
+          // แสดงผลคะแนนแบบทดสอบก่อนเรียน–หลังเรียนล่าสุด
+          const quizNoteEl = document.getElementById('quizScoreNote');
+          if (quizNoteEl) {
+            let preData = null;
+            let postData = null;
+            try {
+              const preRaw = localStorage.getItem(PRE_KEY);
+              if (preRaw) preData = JSON.parse(preRaw);
+              const postRaw = localStorage.getItem(POST_KEY) || localStorage.getItem(QUIZ_SCORE_KEY);
+              if (postRaw) postData = JSON.parse(postRaw);
+            } catch (e) {
+              // ข้ามกรณีข้อมูลเดิมไม่ถูกต้อง
+            }
+
+            if (preData && typeof preData.score === 'number' && postData && typeof postData.score === 'number') {
+              const diff = postData.score - preData.score;
+              const diffText =
+                diff > 0 ? ' · พัฒนาขึ้น +' + diff + ' คะแนน' : diff === 0 ? ' · คะแนนเท่าเดิม' : '';
+              quizNoteEl.innerHTML =
+                'ก่อนเรียน: <strong>' + preData.score + ' / ' + preData.total + '</strong> · หลังเรียน: <strong>' +
+                postData.score + ' / ' + postData.total + ' คะแนน</strong>' + diffText;
+            } else if (preData && typeof preData.score === 'number') {
+              quizNoteEl.innerHTML =
+                'ผลคะแนนก่อนเรียน: <strong>' + preData.score + ' / ' + preData.total +
+                ' คะแนน</strong> · เมื่อเรียนครบ ' + total + ' บทอย่าลืมทำแบบทดสอบหลังเรียน';
+            } else if (postData && typeof postData.score === 'number') {
+              quizNoteEl.innerHTML =
+                'ผลคะแนนหลังเรียน: <strong>' + postData.score + ' / ' + postData.total +
+                ' คะแนน</strong>';
+            } else if (completedCount === total) {
+              quizNoteEl.innerHTML =
+                'คุณเรียนจบครบทั้ง ' + total + ' บทเรียนแล้ว พร้อมเข้าทำแบบทดสอบหลังเรียนเพื่อประเมินผล';
+            } else {
+              quizNoteEl.textContent =
+                'ยังไม่มีผลคะแนนก่อนเรียน–หลังเรียน · เริ่มทำแบบทดสอบก่อนเรียนได้ทันที';
+            }
+          }
+        }
+
+        // ปุ่มรีเซ็ตความคืบหน้าแบบยืนยันในหน้าเดียวกัน (ไม่ใช้ window.confirm)
+        const resetTriggerBtn = document.getElementById('resetTriggerBtn');
+        const resetConfirmBox = document.getElementById('resetConfirmBox');
+        const resetConfirmYes = document.getElementById('resetConfirmYes');
+        const resetConfirmNo = document.getElementById('resetConfirmNo');
+
+        if (resetTriggerBtn && resetConfirmBox && resetConfirmYes && resetConfirmNo) {
+          resetTriggerBtn.addEventListener('click', function () {
+            resetTriggerBtn.hidden = true;
+            resetConfirmBox.hidden = false;
+          });
+
+          resetConfirmNo.addEventListener('click', function () {
+            resetConfirmBox.hidden = true;
+            resetTriggerBtn.hidden = false;
+          });
+
+          resetConfirmYes.addEventListener('click', function () {
+            LESSONS.forEach(function (lesson) {
+              localStorage.removeItem(lesson.key);
+            });
+            localStorage.removeItem(PRE_KEY);
+            localStorage.removeItem(POST_KEY);
+            localStorage.removeItem(QUIZ_SCORE_KEY);
+            resetConfirmBox.hidden = true;
+            resetTriggerBtn.hidden = false;
+            renderProgress();
+          });
+        }
+
+        // อัปเดตแถบสถานะการลงทะเบียนเรียนและล็อก/ปลดล็อกบทเรียนทั้ง 6 บท
+        function renderRegistrationBanner() {
+          const reg = window.MalayRegistration;
+          const banner = document.getElementById('registrationBanner');
+          const kicker = document.getElementById('regBannerKicker');
+          const title = document.getElementById('regBannerTitle');
+          const meta = document.getElementById('regBannerMeta');
+          const btn = document.getElementById('regBannerBtn');
+          const heroLesson1Btn = document.getElementById('heroLesson1Btn');
+          const cardBtns = [
+            { id: 'cardLesson1Btn', page: 'lesson1.html' },
+            { id: 'cardLesson2Btn', page: 'lesson2.html' },
+            { id: 'cardLesson3Btn', page: 'lesson3.html' },
+            { id: 'cardLesson4Btn', page: 'lesson4.html' },
+            { id: 'cardLesson5Btn', page: 'lesson5.html' },
+            { id: 'cardLesson6Btn', page: 'lesson6.html' }
+          ];
+          if (!reg || !banner || !kicker || !title || !meta || !btn) return;
+
+          const profile = reg.getProfile();
+          if (profile) {
+            banner.classList.add('is-registered');
+            kicker.innerHTML = checkSvg + '<span>ลงทะเบียนเรียนแล้ว</span>';
+            title.textContent = profile.fullName;
+            const details = [profile.classroom, 'เลขที่ ' + profile.studentNumber];
+            if (profile.studentId) details.push('รหัส ' + profile.studentId);
+            if (profile.school) details.push(profile.school);
+            meta.textContent = details.join(' · ');
+            btn.href = 'register.html?next=index.html';
+            btn.className = 'btn btn-outline btn-sm';
+            btn.textContent = 'แก้ไขข้อมูลผู้เรียน';
+
+            if (heroLesson1Btn) {
+              heroLesson1Btn.textContent = 'เริ่มเรียนบทที่ 1';
+              heroLesson1Btn.setAttribute('data-locked-href', 'lesson1.html');
+            }
+            cardBtns.forEach(function (item) {
+              const el = document.getElementById(item.id);
+              if (el) {
+                el.textContent = 'เปิดบทเรียนนี้';
+                el.setAttribute('data-locked-href', item.page);
+              }
+            });
+          } else {
+            banner.classList.remove('is-registered');
+            kicker.textContent = 'ขั้นตอนแรกก่อนเข้าใช้งานบทเรียนและแบบฝึกหัด';
+            title.textContent = 'ยังไม่ได้ลงทะเบียนผู้เรียน';
+            meta.textContent = 'บทเรียน เอกสาร แบบฝึกหัด แบบทดสอบ เกม และเกียรติบัตรถูกล็อกไว้ กรุณาลงทะเบียนก่อน';
+            btn.href = 'register.html?next=lesson1.html';
+            btn.className = 'btn btn-primary btn-sm';
+            btn.textContent = 'ลงทะเบียนเรียนก่อนเริ่มใช้งาน';
+
+            if (heroLesson1Btn) {
+              heroLesson1Btn.textContent = 'เริ่มเรียนบทที่ 1';
+            }
+            cardBtns.forEach(function (item) {
+              const el = document.getElementById(item.id);
+              if (el) {
+                el.textContent = 'เปิดบทเรียนนี้';
+              }
+            });
+          }
+
+          reg.applyLessonLocks(document);
+        }
+
+        // อัปเดตทันทีเมื่อเปิดหน้า และเมื่อกลับมาจากหน้าอื่น
+        function syncAll() {
+          renderRegistrationBanner();
+          renderProgress();
+        }
+        syncAll();
+        window.addEventListener('pageshow', syncAll);
+      })();
+    </script>
+  </body>
+</html>

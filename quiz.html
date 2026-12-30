@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>แบบทดสอบก่อนเรียน–หลังเรียน — ภาษามลายู ม.2</title>
+    <meta
+      name="description"
+      content="แบบทดสอบก่อนเรียน (Pre-test) และหลังเรียน (Post-test) รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2 พร้อมเปรียบเทียบพัฒนาการและเฉลยละเอียด"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลัก -->
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="register.js?v=5"></script>
+    <script>
+      if (window.MalayRegistration) {
+        window.MalayRegistration.requireRegistration('quiz.html' + (window.location.search || ''));
+      }
+    </script>
+
+    <!-- ดาวน์โหลด SweetAlert2 ผ่าน CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html" class="active" aria-current="page">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="index.html" class="btn btn-outline btn-sm nav-cta">กลับหน้าแรก</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html" class="active" aria-current="page">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์</a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container-narrow">
+        <!-- ส่วนหัวแบบทดสอบ -->
+        <header class="lesson-header">
+          <div class="meta-line tabular-nums">
+            <span>แบบทดสอบก่อนเรียน–หลังเรียน</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">ชุดละ 5 ข้อ</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">เกณฑ์ผ่านหลังเรียน 4 / 5 คะแนน</span>
+          </div>
+
+          <h1 class="lesson-title">แบบทดสอบก่อนเรียน–หลังเรียน</h1>
+          <p class="lesson-malay-title">Ujian Pra &amp; Pasca Pembelajaran Bahasa Melayu</p>
+          <p class="lesson-lead">
+            ทดสอบพื้นฐานความรู้ก่อนเริ่มบทเรียนด้วย <strong>แบบทดสอบก่อนเรียน (Pre-test)</strong>
+            และประเมินผลพัฒนาการเมื่อศึกษาครบทั้ง 3 บทด้วย <strong>แบบทดสอบหลังเรียน (Post-test)</strong>
+            ระบบจะบันทึกคะแนนและเปรียบเทียบความก้าวหน้าให้อัตโนมัติในเบราว์เซอร์ของคุณ
+          </p>
+        </header>
+
+        <!-- การ์ดเปรียบเทียบคะแนนก่อนเรียน–หลังเรียน -->
+        <section class="score-compare-grid" aria-label="เปรียบเทียบผลคะแนนก่อนเรียนและหลังเรียน">
+          <div class="score-compare-card">
+            <span class="score-compare-label">คะแนนก่อนเรียน (Pre-test)</span>
+            <div class="score-compare-value tabular-nums" id="preScoreVal">ยังไม่ทำ</div>
+            <span class="score-compare-note" id="preScoreNote">ทำก่อนเริ่มเรียนบทที่ 1 เพื่อวัดพื้นฐาน</span>
+          </div>
+
+          <div class="score-compare-card is-post">
+            <span class="score-compare-label">คะแนนหลังเรียน (Post-test)</span>
+            <div class="score-compare-value tabular-nums" id="postScoreVal">ยังไม่ทำ</div>
+            <span class="score-compare-note" id="postScoreNote">ทำหลังเรียนจบครบทั้ง 3 บทเรียน</span>
+          </div>
+
+          <div class="score-compare-card is-delta">
+            <span class="score-compare-label">พัฒนาการการเรียนรู้</span>
+            <div class="score-compare-value tabular-nums" id="deltaScoreVal">—</div>
+            <span class="score-compare-note" id="deltaScoreNote">จะคำนวณเมื่อทำครบทั้งสองชุด</span>
+          </div>
+        </section>
+
+        <!-- แท็บสลับระหว่างแบบทดสอบก่อนเรียนและหลังเรียน -->
+        <div class="test-mode-tabs" role="tablist" aria-label="เลือกประเภทแบบทดสอบ">
+          <button
+            type="button"
+            class="test-mode-tab active"
+            id="tabPre"
+            role="tab"
+            aria-selected="true"
+            data-mode="pre"
+          >
+            <span class="test-mode-tab-title">แบบทดสอบก่อนเรียน (Pre-test)</span>
+            <span class="test-mode-tab-sub">5 ข้อ · วัดพื้นฐานความรู้ก่อนเข้าสู่บทเรียน</span>
+          </button>
+
+          <button
+            type="button"
+            class="test-mode-tab"
+            id="tabPost"
+            role="tab"
+            aria-selected="false"
+            data-mode="post"
+          >
+            <span class="test-mode-tab-title">แบบทดสอบหลังเรียน (Post-test)</span>
+            <span class="test-mode-tab-sub">5 ข้อ · วัดผลและเปรียบเทียบคะแนนหลังเรียน</span>
+          </button>
+        </div>
+
+        <!-- หัวข้อชุดข้อสอบปัจจุบัน -->
+        <div style="margin-bottom: 18px;">
+          <h2 class="lesson-section-title" id="activeQuizHeading">แบบทดสอบก่อนเรียน (Pre-test) · 5 ข้อ</h2>
+        </div>
+
+        <!-- แถบสรุปผลคะแนนบนหน้าเว็บ (แสดงหลังตรวจคำตอบ) -->
+        <div class="quiz-summary-banner" id="summaryBanner" role="status" aria-live="polite">
+          <div>
+            <div class="quiz-num tabular-nums" id="summaryStatusLabel">สรุปผลคะแนน</div>
+            <h2 class="progress-title tabular-nums" id="summaryScoreText">ได้ 0 / 5 คะแนน</h2>
+          </div>
+          <a href="lesson1.html" class="btn btn-outline btn-sm" id="summaryNextLink">เริ่มเรียนบทที่ 1</a>
+        </div>
+
+        <!-- ฟอร์มข้อสอบ (สร้างด้วย JavaScript ตามชุดที่เลือก) -->
+        <form class="quiz-form" id="quizForm" novalidate>
+          <div id="questionsContainer" style="display: flex; flex-direction: column; gap: 22px;"></div>
+
+          <div class="quiz-actions">
+            <div class="quiz-actions-left">
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                ส่งคำตอบและตรวจคะแนน
+              </button>
+              <button type="button" class="btn btn-ghost" id="retryBtn">
+                ทำชุดนี้ใหม่อีกครั้ง
+              </button>
+            </div>
+            <a href="index.html" class="btn btn-outline">กลับหน้าแรก</a>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>แบบทดสอบก่อนเรียน–หลังเรียน (Pre-test / Post-test)</div>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const PRE_KEY = 'malay_m2_pretest_score';
+        const POST_KEY = 'malay_m2_posttest_score';
+        const QUIZ_SCORE_KEY = 'malay_m2_quiz_score';
+        const PASS_SCORE = 4;
+
+        // คลังข้อสอบก่อนเรียน–หลังเรียน 2 ชุดคู่ขนาน (ชุดละ 5 ข้อ ครอบคลุมบทที่ 1–3)
+        const QUIZZES = {
+          pre: {
+            heading: 'แบบทดสอบก่อนเรียน (Pre-test) · 5 ข้อ',
+            storageKey: PRE_KEY,
+            questions: [
+              {
+                id: 'pre1',
+                lesson: 'บทที่ 1 · การทักทายและแนะนำตัว',
+                text: 'เมื่อพบครูในตอนเช้า ควรกล่าวทักทายด้วยประโยคใดจึงจะเหมาะสมที่สุด',
+                options: [
+                  { value: 'a', label: 'Selamat malam, cikgu.' },
+                  { value: 'b', label: 'Selamat pagi, cikgu.' },
+                  { value: 'c', label: 'Selamat petang, cikgu.' },
+                  { value: 'd', label: 'Sama-sama, cikgu.' }
+                ],
+                correct: 'b',
+                explanation:
+                  'Selamat pagi แปลว่า “สวัสดีตอนเช้า” ส่วน Selamat petang ใช้ตอนบ่าย/เย็น และ Selamat malam ใช้ตอนค่ำ'
+              },
+              {
+                id: 'pre2',
+                lesson: 'บทที่ 1 · การทักทายและแนะนำตัว',
+                text: 'หากมีคนทักว่า “Apa khabar?” ควรตอบกลับว่าอย่างไร',
+                options: [
+                  { value: 'a', label: 'Khabar baik, terima kasih.' },
+                  { value: 'b', label: 'Berapa harganya?' },
+                  { value: 'c', label: 'Nama saya Ali.' },
+                  { value: 'd', label: 'Selamat tinggal.' }
+                ],
+                correct: 'a',
+                explanation:
+                  'Apa khabar? แปลว่า “สบายดีไหม” คำตอบที่สุภาพคือ Khabar baik, terima kasih. (สบายดี ขอบคุณ)'
+              },
+              {
+                id: 'pre3',
+                lesson: 'บทที่ 2 · ครอบครัวและชีวิตประจำวัน',
+                text: 'คำว่า “Kakak” ในภาษามลายู หมายถึงสมาชิกคนใดในครอบครัว',
+                options: [
+                  { value: 'a', label: 'แม่' },
+                  { value: 'b', label: 'พี่ชาย' },
+                  { value: 'c', label: 'พี่สาว' },
+                  { value: 'd', label: 'น้องสาว' }
+                ],
+                correct: 'c',
+                explanation:
+                  'Kakak หมายถึง “พี่สาว” ส่วนพี่ชายคือ Abang แม่คือ Ibu/Emak และน้องคือ Adik'
+              },
+              {
+                id: 'pre4',
+                lesson: 'บทที่ 3 · ตัวเลข เวลา และการซื้อขาย',
+                text: 'ตัวเลข “Tujuh” ในภาษามลายูตรงกับตัวเลขใด',
+                options: [
+                  { value: 'a', label: '5' },
+                  { value: 'b', label: '6' },
+                  { value: 'c', label: '7' },
+                  { value: 'd', label: '8' }
+                ],
+                correct: 'c',
+                explanation:
+                  'lima = 5, enam = 6, tujuh = 7 และ lapan = 8'
+              },
+              {
+                id: 'pre5',
+                lesson: 'บทที่ 3 · ตัวเลข เวลา และการซื้อขาย',
+                text: 'หากต้องการถามผู้ขายว่า “ราคานี้เท่าไร” ควรพูดประโยคใด',
+                options: [
+                  { value: 'a', label: 'Pukul berapa sekarang?' },
+                  { value: 'b', label: 'Berapa harganya?' },
+                  { value: 'c', label: 'Siapa nama awak?' },
+                  { value: 'd', label: 'Saya suka membaca.' }
+                ],
+                correct: 'b',
+                explanation:
+                  'Berapa harganya? แปลว่า “ราคาเท่าไร” ส่วน Pukul berapa sekarang? ใช้ถามเวลา'
+              }
+            ]
+          },
+          post: {
+            heading: 'แบบทดสอบหลังเรียน (Post-test) · 5 ข้อ',
+            storageKey: POST_KEY,
+            questions: [
+              {
+                id: 'post1',
+                lesson: 'บทที่ 1 · การทักทายและแนะนำตัว',
+                text: 'เมื่อต้องการกล่าว “ขอบคุณมาก” เป็นภาษามลายู ควรใช้ประโยคใด',
+                options: [
+                  { value: 'a', label: 'Maafkan saya.' },
+                  { value: 'b', label: 'Terima kasih banyak-banyak.' },
+                  { value: 'c', label: 'Sila masuk.' },
+                  { value: 'd', label: 'Selamat jalan.' }
+                ],
+                correct: 'b',
+                explanation:
+                  'Terima kasih banyak-banyak แปลว่า “ขอบคุณมาก” ส่วน Maafkan saya แปลว่า “ขอโทษฉันด้วย”'
+              },
+              {
+                id: 'post2',
+                lesson: 'บทที่ 1 · การทักทายและแนะนำตัว',
+                text: 'ประโยค “Siapa nama awak?” ใช้ถามเรื่องใด',
+                options: [
+                  { value: 'a', label: 'ถามอายุ' },
+                  { value: 'b', label: 'ถามชื่อของคู่สนทนา' },
+                  { value: 'c', label: 'ถามเวลา' },
+                  { value: 'd', label: 'ถามที่อยู่' }
+                ],
+                correct: 'b',
+                explanation:
+                  'Siapa nama awak? แปลว่า “คุณชื่ออะไร” คำตอบเช่น Nama saya ... (ฉันชื่อ...)'
+              },
+              {
+                id: 'post3',
+                lesson: 'บทที่ 2 · ครอบครัวและชีวิตประจำวัน',
+                text: 'ข้อใดหมายถึง “น้อง” และ “พี่ชาย” ตามลำดับ',
+                options: [
+                  { value: 'a', label: 'Adik, Abang' },
+                  { value: 'b', label: 'Abang, Kakak' },
+                  { value: 'c', label: 'Bapa, Ibu' },
+                  { value: 'd', label: 'Kakak, Adik' }
+                ],
+                correct: 'a',
+                explanation:
+                  'Adik = น้องชาย/น้องสาว และ Abang = พี่ชาย'
+              },
+              {
+                id: 'post4',
+                lesson: 'บทที่ 2 · ครอบครัวและชีวิตประจำวัน',
+                text: 'ประโยค “Saya bangun tidur pada pukul enam pagi.” หมายถึงอะไร',
+                options: [
+                  { value: 'a', label: 'ฉันเข้านอนตอน 6 โมงเย็น' },
+                  { value: 'b', label: 'ฉันกินข้าวตอน 8 โมงเช้า' },
+                  { value: 'c', label: 'ฉันตื่นนอนตอน 6 โมงเช้า' },
+                  { value: 'd', label: 'ฉันไปโรงเรียนตอน 7 โมงเช้า' }
+                ],
+                correct: 'c',
+                explanation:
+                  'bangun tidur = ตื่นนอน, pukul enam pagi = 6 โมงเช้า'
+              },
+              {
+                id: 'post5',
+                lesson: 'บทที่ 3 · ตัวเลข เวลา และการซื้อขาย',
+                text: 'ถ้าผู้ขายบอกว่า “Harganya sepuluh ringgit.” สินค้านั้นราคาเท่าไร',
+                options: [
+                  { value: 'a', label: '5 ริงกิต' },
+                  { value: 'b', label: '8 ริงกิต' },
+                  { value: 'c', label: '10 ริงกิต' },
+                  { value: 'd', label: '12 ริงกิต' }
+                ],
+                correct: 'c',
+                explanation:
+                  'sepuluh = 10 ดังนั้น sepuluh ringgit จึงหมายถึง 10 ริงกิต'
+              }
+            ]
+          }
+        };
+
+        let currentMode = 'pre';
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('mode') === 'post') {
+          currentMode = 'post';
+        }
+
+        // จัดการเมนูมือถือ
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        const preScoreVal = document.getElementById('preScoreVal');
+        const preScoreNote = document.getElementById('preScoreNote');
+        const postScoreVal = document.getElementById('postScoreVal');
+        const postScoreNote = document.getElementById('postScoreNote');
+        const deltaScoreVal = document.getElementById('deltaScoreVal');
+        const deltaScoreNote = document.getElementById('deltaScoreNote');
+
+        const tabPre = document.getElementById('tabPre');
+        const tabPost = document.getElementById('tabPost');
+        const activeQuizHeading = document.getElementById('activeQuizHeading');
+        const questionsContainer = document.getElementById('questionsContainer');
+        const summaryBanner = document.getElementById('summaryBanner');
+        const summaryStatusLabel = document.getElementById('summaryStatusLabel');
+        const summaryScoreText = document.getElementById('summaryScoreText');
+        const summaryNextLink = document.getElementById('summaryNextLink');
+        const quizForm = document.getElementById('quizForm');
+        const retryBtn = document.getElementById('retryBtn');
+
+        function readSavedScore(key) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.score === 'number' && typeof parsed.total === 'number') {
+              return parsed;
+            }
+          } catch (e) {
+            // ข้ามกรณีข้อมูลเสียหาย
+          }
+          return null;
+        }
+
+        function renderComparisonCards() {
+          const preData = readSavedScore(PRE_KEY);
+          const postData = readSavedScore(POST_KEY);
+
+          if (preData) {
+            preScoreVal.textContent = preData.score + ' / ' + preData.total + ' คะแนน';
+            preScoreNote.textContent = 'บันทึกผลก่อนเรียนแล้ว';
+          } else {
+            preScoreVal.textContent = 'ยังไม่ทำ';
+            preScoreNote.textContent = 'ทำก่อนเริ่มเรียนบทที่ 1 เพื่อวัดพื้นฐาน';
+          }
+
+          if (postData) {
+            postScoreVal.textContent = postData.score + ' / ' + postData.total + ' คะแนน';
+            postScoreNote.textContent = postData.score >= PASS_SCORE ? 'ผ่านเกณฑ์การประเมิน' : 'ลองทบทวนและทำใหม่อีกครั้ง';
+          } else {
+            postScoreVal.textContent = 'ยังไม่ทำ';
+            postScoreNote.textContent = 'ทำหลังเรียนจบครบทั้ง 3 บทเรียน';
+          }
+
+          if (preData && postData) {
+            const diff = postData.score - preData.score;
+            const pct = Math.round((diff / postData.total) * 100);
+            if (diff > 0) {
+              deltaScoreVal.textContent = '+' + diff + ' คะแนน (+' + pct + '%)';
+              deltaScoreNote.textContent = 'พัฒนาการดีขึ้นชัดเจนหลังเรียน';
+            } else if (diff === 0) {
+              deltaScoreVal.textContent = 'เท่าเดิม (0 คะแนน)';
+              deltaScoreNote.textContent = 'ลองทบทวนคำศัพท์เพื่อเพิ่มคะแนน';
+            } else {
+              deltaScoreVal.textContent = diff + ' คะแนน';
+              deltaScoreNote.textContent = 'ลองทบทวนบทเรียนแล้วทดสอบอีกครั้ง';
+            }
+          } else {
+            deltaScoreVal.textContent = '—';
+            deltaScoreNote.textContent = 'จะคำนวณเมื่อทำครบทั้งสองชุด';
+          }
+        }
+
+        function renderQuestions() {
+          const quiz = QUIZZES[currentMode];
+          if (activeQuizHeading) {
+            activeQuizHeading.textContent = quiz.heading;
+          }
+          if (tabPre && tabPost) {
+            const isPre = currentMode === 'pre';
+            tabPre.classList.toggle('active', isPre);
+            tabPre.setAttribute('aria-selected', String(isPre));
+            tabPost.classList.toggle('active', !isPre);
+            tabPost.setAttribute('aria-selected', String(!isPre));
+          }
+
+          if (summaryBanner) {
+            summaryBanner.classList.remove('visible');
+          }
+
+          if (!questionsContainer) return;
+          questionsContainer.innerHTML = '';
+
+          quiz.questions.forEach(function (q, index) {
+            const section = document.createElement('section');
+            section.className = 'quiz-card';
+            section.id = 'card-' + q.id;
+
+            const optionsHtml = q.options
+              .map(function (opt) {
+                return (
+                  '<label class="option-label">' +
+                  '<input type="radio" name="' + q.id + '" value="' + opt.value + '" />' +
+                  '<span>' + opt.label + '</span>' +
+                  '</label>'
+                );
+              })
+              .join('');
+
+            section.innerHTML =
+              '<div class="quiz-card-header">' +
+              '<span class="quiz-num tabular-nums">ข้อที่ ' + (index + 1) + ' · ' + q.lesson + '</span>' +
+              '<h2 class="quiz-question">' + q.text + '</h2>' +
+              '</div>' +
+              '<div class="options-list">' + optionsHtml + '</div>' +
+              '<div class="quiz-feedback" id="feedback-' + q.id + '"></div>';
+
+            questionsContainer.appendChild(section);
+          });
+
+          // ไฮไลต์ตัวเลือกเมื่อกดเลือก
+          questionsContainer.querySelectorAll('.option-label input[type="radio"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+              const groupName = radio.getAttribute('name');
+              questionsContainer
+                .querySelectorAll('input[name="' + groupName + '"]')
+                .forEach(function (input) {
+                  input.closest('.option-label').classList.remove('selected');
+                });
+              radio.closest('.option-label').classList.add('selected');
+            });
+          });
+        }
+
+        function switchMode(mode) {
+          currentMode = mode;
+          renderQuestions();
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', 'quiz.html?mode=' + mode);
+          }
+        }
+
+        if (tabPre) tabPre.addEventListener('click', function () { switchMode('pre'); });
+        if (tabPost) tabPost.addEventListener('click', function () { switchMode('post'); });
+
+        function showInlineResults(quiz, score, total) {
+          quiz.questions.forEach(function (q) {
+            const selectedInput = document.querySelector('input[name="' + q.id + '"]:checked');
+            const userAnswer = selectedInput ? selectedInput.value : '';
+            const isCorrect = userAnswer === q.correct;
+
+            document.querySelectorAll('input[name="' + q.id + '"]').forEach(function (input) {
+              const label = input.closest('.option-label');
+              label.classList.remove('is-correct', 'is-wrong');
+              if (input.value === q.correct) {
+                label.classList.add('is-correct');
+              } else if (input.checked && !isCorrect) {
+                label.classList.add('is-wrong');
+              }
+            });
+
+            const fbEl = document.getElementById('feedback-' + q.id);
+            if (fbEl) {
+              fbEl.className = 'quiz-feedback visible ' + (isCorrect ? 'correct' : 'wrong');
+              fbEl.innerHTML =
+                '<span class="feedback-status">' +
+                (isCorrect ? '✓ คำตอบถูกต้อง' : '✕ ไม่ถูกต้อง') +
+                '</span><br />' +
+                q.explanation;
+            }
+          });
+
+          if (summaryBanner && summaryScoreText && summaryStatusLabel && summaryNextLink) {
+            summaryBanner.classList.add('visible');
+            if (currentMode === 'pre') {
+              summaryStatusLabel.textContent = 'บันทึกผลแบบทดสอบก่อนเรียนเรียบร้อยแล้ว';
+              summaryScoreText.textContent = 'คะแนนก่อนเรียน: ' + score + ' / ' + total + ' คะแนน';
+              summaryNextLink.href = 'lesson1.html';
+              summaryNextLink.textContent = 'เริ่มเรียนบทที่ 1';
+            } else {
+              const preData = readSavedScore(PRE_KEY);
+              const compareText = preData
+                ? ' (ก่อนเรียน ' + preData.score + ' / ' + preData.total + ' คะแนน)'
+                : '';
+              summaryStatusLabel.textContent =
+                score >= PASS_SCORE
+                  ? 'ผ่านเกณฑ์แบบทดสอบหลังเรียน · แสดงเฉลยไว้ด้านล่างแล้ว'
+                  : 'ยังไม่ผ่านเกณฑ์หลังเรียน · ลองทบทวนเฉลยและทำใหม่อีกครั้ง';
+              summaryScoreText.textContent = 'คะแนนหลังเรียน: ' + score + ' / ' + total + ' คะแนน' + compareText;
+              summaryNextLink.href = 'index.html';
+              summaryNextLink.textContent = 'กลับหน้าแรก';
+            }
+          }
+        }
+
+        if (quizForm) {
+          quizForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const quiz = QUIZZES[currentMode];
+            const missing = [];
+
+            quiz.questions.forEach(function (q, idx) {
+              const checked = document.querySelector('input[name="' + q.id + '"]:checked');
+              if (!checked) missing.push(idx + 1);
+            });
+
+            if (missing.length > 0) {
+              if (window.Swal) {
+                Swal.fire({
+                  icon: 'warning',
+                  title: 'กรุณาตอบให้ครบทุกข้อ',
+                  text: 'คุณยังไม่ได้เลือกคำตอบข้อที่ ' + missing.join(', ') + ' กรุณาตอบให้ครบก่อนส่งคะแนน',
+                  background: '#FFFEFB',
+                  color: '#0D1B2E',
+                  confirmButtonColor: '#0D1B2E',
+                  confirmButtonText: 'กลับไปทำต่อ',
+                  customClass: { popup: 'editorial-swal' }
+                });
+              } else {
+                const firstMissing = document.getElementById('card-' + quiz.questions[missing[0] - 1].id);
+                if (firstMissing) firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+              return;
+            }
+
+            let score = 0;
+            const total = quiz.questions.length;
+            quiz.questions.forEach(function (q) {
+              const checked = document.querySelector('input[name="' + q.id + '"]:checked');
+              if (checked && checked.value === q.correct) {
+                score += 1;
+              }
+            });
+
+            const payload = {
+              score: score,
+              total: total,
+              completedAt: new Date().toISOString()
+            };
+            localStorage.setItem(quiz.storageKey, JSON.stringify(payload));
+            if (currentMode === 'post') {
+              localStorage.setItem(QUIZ_SCORE_KEY, JSON.stringify(payload));
+            }
+
+            renderComparisonCards();
+            showInlineResults(quiz, score, total);
+
+            if (window.Swal) {
+              if (currentMode === 'pre') {
+                Swal.fire({
+                  icon: 'info',
+                  title: 'ก่อนเรียนได้ ' + score + ' / ' + total + ' คะแนน',
+                  text: 'บันทึกคะแนนก่อนเรียนแล้ว พร้อมเข้าสู่บทที่ 1 เพื่อเริ่มเรียนรู้และกลับมาทำแบบทดสอบหลังเรียนเมื่อเรียนจบนะครับ',
+                  background: '#FFFEFB',
+                  color: '#0D1B2E',
+                  confirmButtonColor: '#0D1B2E',
+                  confirmButtonText: 'ไปเรียนบทที่ 1',
+                  showDenyButton: true,
+                  denyButtonText: 'ดูเฉลยบนหน้านี้',
+                  denyButtonColor: '#D4B475',
+                  customClass: { popup: 'editorial-swal' }
+                }).then(function (result) {
+                  if (result.isConfirmed) {
+                    window.location.href = 'lesson1.html';
+                  } else if (summaryBanner) {
+                    summaryBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }
+                });
+              } else {
+                const preData = readSavedScore(PRE_KEY);
+                const diffText = preData
+                  ? score - preData.score > 0
+                    ? 'พัฒนาขึ้น +' + (score - preData.score) + ' คะแนน จากก่อนเรียน (' + preData.score + '/' + preData.total + ')'
+                    : 'เทียบกับก่อนเรียน (' + preData.score + '/' + preData.total + ' คะแนน)'
+                  : '';
+                const passed = score >= PASS_SCORE;
+                Swal.fire({
+                  icon: passed ? 'success' : 'info',
+                  title: 'หลังเรียนได้ ' + score + ' / ' + total + ' คะแนน',
+                  text:
+                    (passed
+                      ? 'ยอดเยี่ยมมาก คุณผ่านเกณฑ์แบบทดสอบหลังเรียนวิชาภาษามลายู ม.2 แล้ว'
+                      : 'ลองทบทวนคำอธิบายเฉลยบนหน้านี้แล้วทำใหม่อีกครั้งเพื่อคะแนนที่ดีขึ้น') +
+                    (diffText ? ' · ' + diffText : ''),
+                  background: '#FFFEFB',
+                  color: '#0D1B2E',
+                  confirmButtonColor: '#0D1B2E',
+                  confirmButtonText: 'ดูเฉลยบนหน้านี้',
+                  showDenyButton: true,
+                  denyButtonText: 'กลับหน้าแรก',
+                  denyButtonColor: '#D4B475',
+                  customClass: { popup: 'editorial-swal' }
+                }).then(function (result) {
+                  if (result.isDenied) {
+                    window.location.href = 'index.html';
+                  } else if (summaryBanner) {
+                    summaryBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }
+                });
+              }
+            } else if (summaryBanner) {
+              summaryBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+        }
+
+        if (retryBtn) {
+          retryBtn.addEventListener('click', function () {
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        renderComparisonCards();
+        renderQuestions();
+      })();
+    </script>
+  </body>
+</html>

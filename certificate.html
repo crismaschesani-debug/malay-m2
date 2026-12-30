@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ดาวน์โหลดเกียรติบัตร — ภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</title>
+    <meta
+      name="description"
+      content="ตรวจสอบความคืบหน้าการเรียนและดาวน์โหลดเกียรติบัตรออนไลน์รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2 เป็นไฟล์ภาพความละเอียดสูง (PNG) หรือพิมพ์เป็น PDF"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลัก -->
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="register.js?v=5"></script>
+    <script>
+      if (window.MalayRegistration) {
+        window.MalayRegistration.requireRegistration('certificate.html');
+      }
+    </script>
+    <script src="certificate-data.js?v=1"></script>
+  </head>
+  <body>
+    <!-- แถบข้อมูลผู้เรียนที่ลงทะเบียนแล้ว -->
+    <div class="student-ribbon no-print" id="studentRibbon" hidden></div>
+
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header no-print">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html" class="active" aria-current="page">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="index.html" class="btn btn-outline btn-sm nav-cta">กลับหน้าแรก</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="register.html?next=certificate.html">แก้ไขข้อมูลผู้เรียน</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="greetings.html">เอกสารประกอบ · การทักทาย</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์</a>
+        <a href="certificate.html" class="active" aria-current="page">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="cert-page-head no-print">
+          <div class="meta-line">
+            <span>เกียรติบัตรออนไลน์</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>ขนาด A4 แนวนอน</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="certStatusText">กำลังตรวจสอบความคืบหน้า</span>
+          </div>
+          <h1 class="cert-page-title">ดาวน์โหลดเกียรติบัตรผู้เรียน</h1>
+          <p class="cert-page-desc">
+            ระบบสร้างเกียรติบัตรจากชื่อ–นามสกุล ห้องเรียน เลขที่ และผลการเรียนจริงของคุณ สามารถดาวน์โหลดเป็นไฟล์ภาพ PNG ความละเอียดสูง (2000×1414 พิกเซล) หรือพิมพ์เป็นไฟล์ PDF ได้ทันที
+          </p>
+        </div>
+
+        <!-- สรุปความคืบหน้าจริงของผู้เรียน (อ่านจาก localStorage) -->
+        <section class="cert-summary-bar no-print" aria-label="สรุปความคืบหน้าการเรียนสำหรับเกียรติบัตร">
+          <div class="cert-summary-metrics">
+            <div class="cert-metric">
+              <span class="cert-metric-label">บทเรียนหลัก</span>
+              <strong class="cert-metric-value tabular-nums" id="certLessonsValue">0 / 3 บทเรียน</strong>
+            </div>
+            <div class="cert-metric">
+              <span class="cert-metric-label">แบบทดสอบหลังเรียน</span>
+              <strong class="cert-metric-value tabular-nums" id="certPostValue">ยังไม่ได้ทำ</strong>
+            </div>
+            <div class="cert-metric">
+              <span class="cert-metric-label">เลขที่อ้างอิง</span>
+              <strong class="cert-metric-value tabular-nums" id="certCodeValue">—</strong>
+            </div>
+          </div>
+
+          <div class="cert-summary-note" id="certSummaryNote"></div>
+        </section>
+
+        <!-- ตัวอย่างเกียรติบัตรจริง (Canvas ความละเอียดสูงสำหรับดาวน์โหลด PNG) -->
+        <section class="cert-stage no-print" aria-label="ตัวอย่างเกียรติบัตร">
+          <div class="cert-actions-bar cert-actions-top">
+            <div class="cert-actions-primary">
+              <button type="button" class="btn btn-primary" id="downloadPngBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>ดาวน์โหลดเกียรติบัตร (PNG)</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="printPdfBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>พิมพ์ / บันทึกเป็น PDF</span>
+              </button>
+            </div>
+
+            <a href="register.html?next=certificate.html" class="btn-text-link">แก้ไขชื่อหรือข้อมูลบนเกียรติบัตร</a>
+          </div>
+
+          <p class="cert-feedback" id="certFeedback" role="status" aria-live="polite" hidden></p>
+
+          <div class="cert-canvas-frame">
+            <canvas
+              id="certificateCanvas"
+              width="2000"
+              height="1414"
+              data-testid="certificate-canvas"
+              aria-label="เกียรติบัตรออนไลน์วิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2"
+            ></canvas>
+          </div>
+        </section>
+
+        <!-- ภาพสำหรับพิมพ์ A4 แนวนอนโดยเฉพาะ (ซ่อนบนหน้าจอ แสดงเฉพาะตอนพิมพ์ PDF) -->
+        <div class="cert-print-only" aria-hidden="true">
+          <img id="certPrintImage" alt="เกียรติบัตรออนไลน์วิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2" />
+        </div>
+
+        <!-- รายการตรวจสอบความสมบูรณ์ของหลักสูตร -->
+        <section class="cert-checklist-section no-print" aria-labelledby="checklist-heading">
+          <h2 id="checklist-heading" class="cert-checklist-title">ความคืบหน้าที่แสดงบนเกียรติบัตร</h2>
+          <div class="cert-checklist-grid" id="certChecklist"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>ความคืบหน้าการเรียนถูกบันทึกอัตโนมัติในเบราว์เซอร์ของคุณ</div>
+          </div>
+
+          <nav class="footer-links" aria-label="ลิงก์ท้ายหน้า">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="greetings.html">เอกสารการทักทาย</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // เมนูมือถือ
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        const reg = window.MalayRegistration;
+        const cert = window.MalayCertificate;
+        const canvas = document.getElementById('certificateCanvas');
+        const printImg = document.getElementById('certPrintImage');
+        const downloadPngBtn = document.getElementById('downloadPngBtn');
+        const printPdfBtn = document.getElementById('printPdfBtn');
+        const certFeedback = document.getElementById('certFeedback');
+
+        if (!reg || !cert || !canvas) return;
+
+        const profile = reg.getProfile();
+        if (!profile) {
+          return;
+        }
+        reg.renderLessonStudentRibbon('studentRibbon', profile);
+
+        let activeModel = null;
+
+        function setFeedback(text, isError) {
+          if (!certFeedback) return;
+          certFeedback.textContent = text;
+          certFeedback.classList.toggle('is-error', Boolean(isError));
+          certFeedback.hidden = !text;
+        }
+
+        function drawCornerOrnament(ctx, x, y, sx, sy) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(sx, sy);
+
+          // ลายมุมซองเกตแบบเรขาคณิต
+          ctx.strokeStyle = '#C7A258';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, 74);
+          ctx.lineTo(0, 0);
+          ctx.lineTo(74, 0);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(199, 162, 88, 0.7)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(14, 58);
+          ctx.lineTo(14, 14);
+          ctx.lineTo(58, 14);
+          ctx.stroke();
+
+          // รูปข้าวหลามตัดมุมกรอบ
+          ctx.fillStyle = '#D4B475';
+          ctx.beginPath();
+          ctx.moveTo(14, 4);
+          ctx.lineTo(24, 14);
+          ctx.lineTo(14, 24);
+          ctx.lineTo(4, 14);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#0D1B2E';
+          ctx.beginPath();
+          ctx.moveTo(14, 9);
+          ctx.lineTo(19, 14);
+          ctx.lineTo(14, 19);
+          ctx.lineTo(9, 14);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#E8D3A1';
+          ctx.beginPath();
+          ctx.arc(36, 14, 3.2, 0, Math.PI * 2);
+          ctx.arc(14, 36, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function drawGoldSeal(ctx, cx, cy, r) {
+          ctx.save();
+          ctx.translate(cx, cy);
+
+          // ริบบิ้นด้านล่างตราประทับ
+          ctx.fillStyle = '#0D1B2E';
+          ctx.beginPath();
+          ctx.moveTo(-28, r * 0.48);
+          ctx.lineTo(-46, r * 1.48);
+          ctx.lineTo(-16, r * 1.24);
+          ctx.lineTo(-2, r * 1.52);
+          ctx.lineTo(-2, r * 0.55);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(28, r * 0.48);
+          ctx.lineTo(46, r * 1.48);
+          ctx.lineTo(16, r * 1.24);
+          ctx.lineTo(2, r * 1.52);
+          ctx.lineTo(2, r * 0.55);
+          ctx.closePath();
+          ctx.fill();
+
+          // ขอบทองบนริบบิ้น
+          ctx.strokeStyle = '#D4B475';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-24, r * 0.55);
+          ctx.lineTo(-39, r * 1.38);
+          ctx.moveTo(24, r * 0.55);
+          ctx.lineTo(39, r * 1.38);
+          ctx.stroke();
+
+          // ขอบหยักตราประทับทองแชมเปญ
+          const spikes = 28;
+          const outerR = r;
+          const innerR = r * 0.87;
+          const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, outerR);
+          grad.addColorStop(0, '#F6E7BE');
+          grad.addColorStop(0.55, '#D4B475');
+          grad.addColorStop(1, '#947032');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          for (let i = 0; i < spikes * 2; i++) {
+            const angle = (Math.PI * i) / spikes;
+            const rad = i % 2 === 0 ? outerR : innerR;
+            const px = Math.cos(angle) * rad;
+            const py = Math.sin(angle) * rad;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+
+          // วงแหวนด้านในน้ำเงินกรมท่าราตรี
+          ctx.fillStyle = '#0D1B2E';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.76, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#E8D3A1';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.68, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#F6E7BE';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 32px "Noto Serif Thai", Georgia, serif';
+          ctx.fillText('ม.2', 0, -10);
+
+          ctx.fillStyle = '#D4B475';
+          ctx.font = '600 9.5px "IBM Plex Sans Thai", sans-serif';
+          ctx.fillText('BAHASA MELAYU', 0, 20);
+
+          ctx.restore();
+        }
+
+        function drawFittedText(ctx, text, x, y, maxWidth, fontBuilder, initialSize, minSize, color) {
+          let size = initialSize;
+          ctx.fillStyle = color;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          while (size >= minSize) {
+            ctx.font = fontBuilder(size);
+            if (ctx.measureText(text).width <= maxWidth) {
+              break;
+            }
+            size -= 2;
+          }
+          ctx.fillText(text, x, y, maxWidth);
+          return ctx.measureText(text).width;
+        }
+
+        function drawTopCrest(ctx, cx, cy) {
+          ctx.save();
+          ctx.translate(cx, cy);
+
+          // เส้นประดับซ้าย–ขวา
+          const lineGradL = ctx.createLinearGradient(-220, 0, -48, 0);
+          lineGradL.addColorStop(0, 'rgba(199, 162, 88, 0)');
+          lineGradL.addColorStop(1, 'rgba(199, 162, 88, 0.9)');
+          ctx.strokeStyle = lineGradL;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-220, 0);
+          ctx.lineTo(-48, 0);
+          ctx.stroke();
+
+          const lineGradR = ctx.createLinearGradient(48, 0, 220, 0);
+          lineGradR.addColorStop(0, 'rgba(199, 162, 88, 0.9)');
+          lineGradR.addColorStop(1, 'rgba(199, 162, 88, 0)');
+          ctx.strokeStyle = lineGradR;
+          ctx.beginPath();
+          ctx.moveTo(48, 0);
+          ctx.lineTo(220, 0);
+          ctx.stroke();
+
+          // ตราดาวซองเกต 8 แฉกขนาดเล็ก
+          ctx.fillStyle = '#0D1B2E';
+          ctx.strokeStyle = '#C7A258';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(0, -34);
+          ctx.lineTo(34, 0);
+          ctx.lineTo(0, 34);
+          ctx.lineTo(-34, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#E8D3A1';
+          ctx.beginPath();
+          ctx.moveTo(0, -17);
+          ctx.lineTo(17, 0);
+          ctx.lineTo(0, 17);
+          ctx.lineTo(-17, 0);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#0D1B2E';
+          ctx.beginPath();
+          ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function renderCertificateCanvas(model) {
+          const ctx = canvas.getContext('2d');
+          const W = canvas.width;
+          const H = canvas.height;
+          ctx.clearRect(0, 0, W, H);
+
+          // พื้นหลังมุกอะลาบาสเตอร์พร้อมแสงอ่อนตรงกลาง
+          const bgGrad = ctx.createRadialGradient(W / 2, H * 0.42, 120, W / 2, H / 2, W * 0.65);
+          bgGrad.addColorStop(0, '#FFFEFA');
+          bgGrad.addColorStop(0.58, '#F8F4EA');
+          bgGrad.addColorStop(1, '#EBE2CE');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          // กรอบนอกน้ำเงินกรมท่าราตรี
+          ctx.fillStyle = '#0D1B2E';
+          ctx.fillRect(0, 0, W, 42);
+          ctx.fillRect(0, H - 42, W, 42);
+          ctx.fillRect(0, 0, 42, H);
+          ctx.fillRect(W - 42, 0, 42, H);
+
+          // ลวดลายเรขาคณิตซองเกตจาง ๆ เฉพาะแถบด้านนอกเพื่อไม่รบกวนตัวอักษร
+          ctx.save();
+          ctx.strokeStyle = 'rgba(148, 112, 50, 0.08)';
+          ctx.lineWidth = 1.2;
+          for (let gx = 96; gx < W - 96; gx += 48) {
+            ctx.beginPath();
+            ctx.moveTo(gx, 66);
+            ctx.lineTo(gx + 16, 82);
+            ctx.lineTo(gx, 98);
+            ctx.lineTo(gx - 16, 82);
+            ctx.closePath();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(gx, H - 98);
+            ctx.lineTo(gx + 16, H - 82);
+            ctx.lineTo(gx, H - 66);
+            ctx.lineTo(gx - 16, H - 82);
+            ctx.closePath();
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // กรอบทองแชมเปญ 2 ชั้น
+          ctx.strokeStyle = '#C7A258';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(58, 58, W - 116, H - 116);
+
+          ctx.strokeStyle = '#0D1B2E';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(72, 72, W - 144, H - 144);
+
+          // ลายมุมทั้ง 4 ด้าน
+          drawCornerOrnament(ctx, 84, 84, 1, 1);
+          drawCornerOrnament(ctx, W - 84, 84, -1, 1);
+          drawCornerOrnament(ctx, 84, H - 84, 1, -1);
+          drawCornerOrnament(ctx, W - 84, H - 84, -1, -1);
+
+          // สัญลักษณ์ประดับด้านบน
+          drawTopCrest(ctx, W / 2, 186);
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          // ชื่อสถาบัน/รายวิชาด้านบน
+          ctx.fillStyle = '#725421';
+          ctx.font = '600 22px "IBM Plex Sans Thai", sans-serif';
+          ctx.fillText('รายวิชาภาษามลายูเพื่อการสื่อสาร · ชั้นมัธยมศึกษาปีที่ 2', W / 2, 260);
+
+          // หัวข้อเกียรติบัตร
+          ctx.fillStyle = '#0D1B2E';
+          ctx.font = '700 84px "Noto Serif Thai", Georgia, serif';
+          ctx.fillText(model.titleThai, W / 2, 360);
+
+          ctx.fillStyle = '#947032';
+          ctx.font = 'italic 500 28px Georgia, serif';
+          ctx.fillText(model.subtitleMalay, W / 2, 434);
+
+          // คำนำหน้า
+          ctx.fillStyle = '#454E5A';
+          ctx.font = '500 29px "IBM Plex Sans Thai", sans-serif';
+          ctx.fillText(model.leadText, W / 2, 520);
+
+          // ชื่อ–นามสกุลผู้รับ (ขนาดใหญ่ ปรับขนาดอัตโนมัติถ้ายาวมาก)
+          const nameW = drawFittedText(
+            ctx,
+            model.recipientName,
+            W / 2,
+            636,
+            1380,
+            function (sz) {
+              return '700 ' + sz + 'px "Noto Serif Thai", Georgia, serif';
+            },
+            76,
+            40,
+            '#0D1B2E'
+          );
+
+          // เส้นทองใต้ชื่อผู้รับ
+          const lineHalf = Math.min(540, Math.max(260, nameW * 0.56));
+          const uGrad = ctx.createLinearGradient(W / 2 - lineHalf, 694, W / 2 + lineHalf, 694);
+          uGrad.addColorStop(0, 'rgba(199, 162, 88, 0.1)');
+          uGrad.addColorStop(0.5, '#947032');
+          uGrad.addColorStop(1, 'rgba(199, 162, 88, 0.1)');
+          ctx.strokeStyle = uGrad;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - lineHalf, 694);
+          ctx.lineTo(W / 2 + lineHalf, 694);
+          ctx.stroke();
+
+          // ข้อมูลห้องเรียน เลขที่ โรงเรียน
+          if (model.studentMeta) {
+            drawFittedText(
+              ctx,
+              model.studentMeta,
+              W / 2,
+              748,
+              1480,
+              function (sz) {
+                return '500 ' + sz + 'px "IBM Plex Sans Thai", sans-serif';
+              },
+              27,
+              20,
+              '#454E5A'
+            );
+          }
+
+          // ข้อความรับรองผลการศึกษา
+          drawFittedText(
+            ctx,
+            model.achievementLine,
+            W / 2,
+            840,
+            1480,
+            function (sz) {
+              return '600 ' + sz + 'px "IBM Plex Sans Thai", sans-serif';
+            },
+            31,
+            22,
+            '#111824'
+          );
+
+          ctx.fillStyle = '#0D1B2E';
+          ctx.font = '600 32px "Noto Serif Thai", Georgia, serif';
+          ctx.fillText(model.courseLine, W / 2, 902);
+
+          // แสดงคะแนนจริง (ถ้ามี)
+          if (model.scoreLine) {
+            ctx.fillStyle = '#725421';
+            ctx.font = '600 25px "IBM Plex Sans Thai", sans-serif';
+            ctx.fillText(model.scoreLine, W / 2, 962);
+          }
+
+          // วันที่ออกเกียรติบัตร
+          ctx.fillStyle = '#454E5A';
+          ctx.font = '500 26px "IBM Plex Sans Thai", sans-serif';
+          ctx.fillText(model.dateText, W / 2, 1028);
+
+          // ตราประทับทองด้านซ้าย
+          drawGoldSeal(ctx, 430, 1148, 86);
+
+          // ลายเซ็นและชื่อผู้จัดทำด้านขวา
+          const sigCx = 1360;
+          ctx.save();
+          ctx.fillStyle = '#0D1B2E';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+          ctx.font = 'italic 500 40px Georgia, "Times New Roman", serif';
+          ctx.fillText('Crismas T.', sigCx, 1146);
+          ctx.restore();
+
+          ctx.strokeStyle = '#947032';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(sigCx - 210, 1164);
+          ctx.lineTo(sigCx + 210, 1164);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0D1B2E';
+          ctx.font = '600 28px "Noto Serif Thai", Georgia, serif';
+          ctx.fillText('(' + model.issuerName + ')', sigCx, 1204);
+
+          ctx.fillStyle = '#454E5A';
+          ctx.font = '400 21px "IBM Plex Sans Thai", sans-serif';
+          ctx.fillText(model.issuerRole, sigCx, 1246);
+
+          // เลขที่อ้างอิงด้านล่างซ้าย
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#68707C';
+          ctx.font = '500 18px "IBM Plex Sans Thai", sans-serif';
+          ctx.fillText('เลขที่เกียรติบัตร  ' + model.certificateCode, W / 2, 1308);
+
+          // อัปเดตรูปภาพสำหรับการพิมพ์ A4 แนวนอน
+          if (printImg) {
+            try {
+              printImg.src = canvas.toDataURL('image/png');
+            } catch (e) {
+              // ข้ามถ้าเบราว์เซอร์จำกัด dataURL
+            }
+          }
+        }
+
+        function renderProgressSummary(progress, model) {
+          const statusText = document.getElementById('certStatusText');
+          const lessonsVal = document.getElementById('certLessonsValue');
+          const postVal = document.getElementById('certPostValue');
+          const codeVal = document.getElementById('certCodeValue');
+          const noteEl = document.getElementById('certSummaryNote');
+          const checklistEl = document.getElementById('certChecklist');
+
+          if (statusText) statusText.textContent = model.statusBadge;
+          if (lessonsVal) {
+            lessonsVal.textContent = progress.completedLessons + ' / ' + progress.totalLessons + ' บทเรียน';
+          }
+          if (postVal) {
+            postVal.textContent = progress.postScore
+              ? progress.postScore.score + ' / ' + progress.postScore.total + ' คะแนน'
+              : 'ยังไม่ได้ทำ';
+          }
+          if (codeVal) codeVal.textContent = model.certificateCode;
+
+          if (noteEl) {
+            noteEl.textContent = '';
+            const span = document.createElement('span');
+            if (model.isCompletedAll) {
+              span.textContent = 'คุณเรียนจบครบทั้ง 3 บทและทำแบบทดสอบหลังเรียนเรียบร้อยแล้ว เกียรติบัตรฉบับนี้บันทึกผลครบสมบูรณ์';
+            } else {
+              span.textContent =
+                'คุณสามารถดาวน์โหลดเกียรติบัตรตอนนี้ได้เลย (แสดงความคืบหน้าจริงตามปัจจุบัน) และกลับมาดาวน์โหลดฉบับสมบูรณ์ได้อีกครั้งเมื่อเรียนจบครบ 3 บทและทำแบบทดสอบหลังเรียน';
+            }
+            noteEl.appendChild(span);
+          }
+
+          if (checklistEl) {
+            checklistEl.textContent = '';
+            const items = [
+              {
+                title: 'บทที่ 1 · การทักทายและแนะนำตัว',
+                done: Boolean(progress.lessons[0] && progress.lessons[0].done),
+                href: 'lesson1.html',
+                meta: progress.lessons[0] && progress.lessons[0].done ? 'เรียนจบแล้ว' : 'ยังไม่เสร็จ'
+              },
+              {
+                title: 'บทที่ 2 · ครอบครัวและชีวิตประจำวัน',
+                done: Boolean(progress.lessons[1] && progress.lessons[1].done),
+                href: 'lesson2.html',
+                meta: progress.lessons[1] && progress.lessons[1].done ? 'เรียนจบแล้ว' : 'ยังไม่เสร็จ'
+              },
+              {
+                title: 'บทที่ 3 · ตัวเลข เวลา และการซื้อขาย',
+                done: Boolean(progress.lessons[2] && progress.lessons[2].done),
+                href: 'lesson3.html',
+                meta: progress.lessons[2] && progress.lessons[2].done ? 'เรียนจบแล้ว' : 'ยังไม่เสร็จ'
+              },
+              {
+                title: 'เอกสารประกอบ · การทักทาย',
+                done: Boolean(progress.greetingsScore),
+                href: 'greetings.html',
+                meta: progress.greetingsScore
+                  ? 'ได้ ' + progress.greetingsScore.score + ' / ' + progress.greetingsScore.total + ' คะแนน'
+                  : 'ยังไม่ส่งใบงาน'
+              },
+              {
+                title: 'แบบทดสอบหลังเรียน (Post-test)',
+                done: Boolean(progress.postScore),
+                href: 'quiz.html?mode=post',
+                meta: progress.postScore
+                  ? 'ได้ ' + progress.postScore.score + ' / ' + progress.postScore.total + ' คะแนน'
+                  : 'ยังไม่ได้ทำ'
+              },
+              {
+                title: 'เกมจับคู่คำศัพท์',
+                done: Boolean(progress.gameBest),
+                href: 'game.html',
+                meta: progress.gameBest ? 'สถิติดีสุด ' + progress.gameBest + ' ครั้ง' : 'ยังไม่ได้เล่น'
+              }
+            ];
+
+            items.forEach(function (item) {
+              const card = document.createElement('a');
+              card.href = item.href;
+              card.className = 'cert-check-card' + (item.done ? ' is-done' : '');
+
+              const title = document.createElement('div');
+              title.className = 'cert-check-title';
+              title.textContent = item.title;
+
+              const status = document.createElement('div');
+              status.className = 'cert-check-meta tabular-nums';
+              status.textContent = (item.done ? '✓ ' : '○ ') + item.meta;
+
+              card.appendChild(title);
+              card.appendChild(status);
+              checklistEl.appendChild(card);
+            });
+          }
+        }
+
+        function triggerRealPngDownload() {
+          if (!activeModel) return;
+          const filename = activeModel.filename;
+          setFeedback('กำลังเตรียมไฟล์เกียรติบัตร...', false);
+
+          const finishWithUrl = function (url, revokeLater) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = url;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (revokeLater) {
+              setTimeout(function () {
+                URL.revokeObjectURL(url);
+              }, 1500);
+            }
+            setFeedback('ดาวน์โหลดเกียรติบัตรไฟล์ ' + filename + ' เรียบร้อยแล้ว', false);
+          };
+
+          try {
+            if (canvas.toBlob) {
+              canvas.toBlob(function (blob) {
+                if (blob) {
+                  const blobUrl = URL.createObjectURL(blob);
+                  finishWithUrl(blobUrl, true);
+                } else {
+                  finishWithUrl(canvas.toDataURL('image/png'), false);
+                }
+              }, 'image/png');
+            } else {
+              finishWithUrl(canvas.toDataURL('image/png'), false);
+            }
+          } catch (e) {
+            setFeedback('ไม่สามารถดาวน์โหลดไฟล์ได้ในขณะนี้ กรุณาลองกดพิมพ์เป็น PDF แทน', true);
+          }
+        }
+
+        function refreshAll() {
+          const currentProfile = reg.getProfile();
+          if (!currentProfile) return;
+          const progress = cert.readProgressFromStorage(localStorage);
+          activeModel = cert.buildCertificateModel(currentProfile, progress, new Date());
+          renderProgressSummary(progress, activeModel);
+          renderCertificateCanvas(activeModel);
+        }
+
+        if (downloadPngBtn) {
+          downloadPngBtn.addEventListener('click', triggerRealPngDownload);
+        }
+
+        if (printPdfBtn) {
+          printPdfBtn.addEventListener('click', function () {
+            if (printImg && !printImg.src && activeModel) {
+              renderCertificateCanvas(activeModel);
+            }
+            window.print();
+          });
+        }
+
+        // วาดทันทีหนึ่งครั้ง และวาดซ้ำหลังฟอนต์ไทยโหลดเสร็จเพื่อความคมชัดสูงสุด
+        refreshAll();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(refreshAll);
+        }
+        window.addEventListener('pageshow', refreshAll);
+      })();
+    </script>
+  </body>
+</html>

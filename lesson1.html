@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>บทที่ 1: การทักทายและแนะนำตัว — ภาษามลายู ม.2</title>
+    <meta
+      name="description"
+      content="บทที่ 1 รายวิชาภาษามลายู ชั้น ม.2 เรียนรู้คำทักทายตามช่วงเวลา การถามสารทุกข์สุกดิบ และบทสนทนาแนะนำตัว"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลัก -->
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="register.js?v=5"></script>
+    <script>
+      if (window.MalayRegistration) {
+        window.MalayRegistration.requireRegistration('lesson1.html');
+      }
+    </script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html" class="active" aria-current="page">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="lesson4.html">บทที่ 4</a> 
+            <li><a href="lesson5.html">บทที่ 5</a>
+            <li><a href="lesson6.html">บทที่ 6</a>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="quiz.html" class="btn btn-outline btn-sm nav-cta">เริ่มทำแบบทดสอบ</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="lesson1.html" class="active" aria-current="page">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="greetings.html">เอกสารประกอบ · การทักทาย</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="lesson4.html">บทที่ 4</a> 
+        <a href="lesson5.html">บทที่ 5</a>
+        <a href="lesson6.html">บทที่ 6</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์ </a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container-narrow">
+        <!-- แถบแสดงผู้เรียนที่ลงทะเบียน -->
+        <div class="student-ribbon" id="studentRibbon" hidden></div>
+
+        <!-- ส่วนหัวบทเรียน -->
+        <header class="lesson-header">
+          <div class="meta-line tabular-nums">
+            <span>บทที่ 1 จาก 3</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">เวลาเรียนโดยประมาณ 15 นาที</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="status-text" id="headerStatus">ยังไม่เรียน</span>
+          </div>
+
+          <h1 class="lesson-title">การทักทายและแนะนำตัว</h1>
+          <p class="lesson-malay-title">Ucapan Salam dan Memperkenalkan Diri</p>
+          <p class="lesson-lead">
+            การทักทายในภาษามลายูสะท้อนถึงความสุภาพและไมตรีจิตของผู้พูด
+            บทเรียนนี้จะพาไปรู้จักคำทักทายตามช่วงเวลา การถามสารทุกข์สุกดิบ
+            และประโยคแนะนำตัวเองที่ใช้ได้จริงในห้องเรียนและชีวิตประจำวัน
+          </p>
+        </header>
+
+        <!-- ภาพประกอบการ์ตูนบทที่ 1 -->
+        <figure class="cartoon-frame">
+          <img
+            src="images/lesson1-greeting.png"
+            alt="การ์ตูนคำทักทายและการแนะนำตัว"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'"
+          />
+          <figcaption class="cartoon-caption">ภาพประกอบบทที่ 1: คำทักทายและการแนะนำตัว</figcaption>
+        </figure>
+
+        <!-- กรอบวิดีโอ YouTube อัตราส่วน 16:9 -->
+        <section class="video-block" aria-labelledby="video-title-1">
+          <h2 id="video-title-1" class="lesson-section-title">วิดีโอประกอบบทเรียน</h2>
+          <div class="video-switcher" role="group" aria-label="เลือกประเภทวิดีโอ">
+            <button
+              type="button"
+              class="video-switch-btn active"
+              data-video-id="oKnjb2PEQFY"
+              data-video-title="Belajar Bahasa Malaysia EP 1 บทสนทนาเมื่อพบกันครั้งแรก"
+              data-video-label="วิดีโอสอน: รายการ ETV Belajar Bahasa Malaysia ตอนที่ 1 (การทักทายและพบกันครั้งแรก)"
+            >
+              วิดีโอสอน (ETV)
+            </button>
+            <button
+              type="button"
+              class="video-switch-btn"
+              data-video-id="0_OlfQ11QDU"
+              data-video-title="Upin & Ipin — Berpuasa Bersama Kawan Baru (แนะนำเพื่อนใหม่)"
+              data-video-label="วิดีโอการ์ตูนตอนเต็ม (13:49 นาที): Upin & Ipin — ต้อนรับเพื่อนใหม่ (Berpuasa Bersama Kawan Baru) ฝึกการทักทาย แนะนำตัว และสนทนาสุภาพ"
+            >
+              การ์ตูนตอนเต็ม (Upin &amp; Ipin)
+            </button>
+          </div>
+          <div class="video-wrapper">
+            <!-- ===================================================================
+                 ตำแหน่งเปลี่ยนรหัสวิดีโอ YouTube (บทที่ 1: การทักทายและแนะนำตัว)
+                 วิดีโอเริ่มต้น (วิดีโอสอน): ETV Belajar Bahasa Malaysia EP 1 (oKnjb2PEQFY)
+                 วิดีโอการ์ตูนตอนเต็ม: Upin & Ipin — Berpuasa Bersama Kawan Baru (0_OlfQ11QDU)
+                 วิธีเปลี่ยน: คัดลอกรหัสวิดีโอหลัง v= ในลิงก์ YouTube มาวางแทนที่รหัสเดิม
+                 =================================================================== -->
+            <iframe
+              id="lessonVideoFrame"
+              src="https://www.youtube.com/embed/oKnjb2PEQFY"
+              title="Belajar Bahasa Malaysia EP 1 บทสนทนาเมื่อพบกันครั้งแรก"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <p class="video-caption">
+            <span id="lessonVideoLabel">วิดีโอสอน: รายการ ETV Belajar Bahasa Malaysia ตอนที่ 1 (การทักทายและพบกันครั้งแรก)</span> ·
+            <a id="lessonVideoLink" href="https://www.youtube.com/watch?v=oKnjb2PEQFY" target="_blank" rel="noopener noreferrer" class="btn-text-link">เปิดดูบน YouTube</a>
+            · ดูเพิ่มเติม:
+            <a href="https://www.youtube.com/watch?v=yJ1mLVrCeGM" target="_blank" rel="noopener noreferrer" class="btn-text-link">ETV ตอนที่ 2 (แนะนำตัว)</a>
+            ·
+            <a href="https://www.youtube.com/watch?v=sQ0JGuqWIfo" target="_blank" rel="noopener noreferrer" class="btn-text-link">Upin &amp; Ipin ตอนที่ 2 (ทางการ)</a>
+          </p>
+        </section>
+
+        <!-- เนื้อหาสรุปอ่านง่าย -->
+        <section class="lesson-section" aria-labelledby="summary-1">
+          <h2 id="summary-1" class="lesson-section-title">สรุปหลักการสำคัญ</h2>
+          <div class="lesson-prose">
+            <p>
+              คำทักทายตามช่วงเวลาในภาษามลายูมักขึ้นต้นด้วยคำว่า <strong>Selamat</strong> (เซอ-ลา-มัต)
+              ซึ่งแปลว่า “ขอให้ปลอดภัย/สวัสดี” แล้วตามด้วยคำบอกช่วงเวลา เช่น เช้า (pagi)
+              เที่ยง (tengah hari) บ่าย/เย็น (petang) และกลางคืน (malam)
+            </p>
+            <p>
+              เมื่อพบหน้ากันครั้งแรก สามารถถามสารทุกข์สุกดิบด้วยประโยค
+              <strong>Apa khabar?</strong> (อา-ปา คา-บาร์) และตอบอย่างสุภาพว่า
+              <strong>Khabar baik, terima kasih.</strong> (คา-บาร์ บา-อิก เตอ-รี-มา กา-เซะฮ์)
+              ซึ่งแปลว่า “สบายดี ขอบคุณครับ/ค่ะ”
+            </p>
+          </div>
+        </section>
+
+        <!-- ตารางคำศัพท์สำคัญ -->
+        <section class="lesson-section" aria-labelledby="vocab-1">
+          <h2 id="vocab-1" class="lesson-section-title">คำศัพท์และสำนวนสำคัญ</h2>
+          <div class="table-scroll">
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th style="width: 30%;">คำศัพท์มลายู</th>
+                  <th style="width: 28%;">คำอ่านภาษาไทย</th>
+                  <th style="width: 28%;">ความหมาย</th>
+                  <th style="width: 14%;">เสียงอ่าน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="word-malay">Selamat pagi</td>
+                  <td class="word-reading">เซอ-ลา-มัต ปา-กี</td>
+                  <td class="word-thai">สวัสดีตอนเช้า</td>
+                  <td><button type="button" class="speak-btn" data-say="Selamat pagi">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Selamat tengah hari</td>
+                  <td class="word-reading">เซอ-ลา-มัต เตอ-งะฮ์ ฮา-รี</td>
+                  <td class="word-thai">สวัสดีตอนเที่ยง</td>
+                  <td><button type="button" class="speak-btn" data-say="Selamat tengah hari">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Selamat petang</td>
+                  <td class="word-reading">เซอ-ลา-มัต เปอ-ตัง</td>
+                  <td class="word-thai">สวัสดีตอนบ่าย/เย็น</td>
+                  <td><button type="button" class="speak-btn" data-say="Selamat petang">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Selamat malam</td>
+                  <td class="word-reading">เซอ-ลา-มัต มา-ลัม</td>
+                  <td class="word-thai">สวัสดีตอนค่ำ/ราตรีสวัสดิ์</td>
+                  <td><button type="button" class="speak-btn" data-say="Selamat malam">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Apa khabar?</td>
+                  <td class="word-reading">อา-ปา คา-บาร์</td>
+                  <td class="word-thai">สบายดีไหม</td>
+                  <td><button type="button" class="speak-btn" data-say="Apa khabar?">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Khabar baik</td>
+                  <td class="word-reading">คา-บาร์ บา-อิก</td>
+                  <td class="word-thai">สบายดี</td>
+                  <td><button type="button" class="speak-btn" data-say="Khabar baik">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Nama saya ...</td>
+                  <td class="word-reading">นา-มา ซา-ยา ...</td>
+                  <td class="word-thai">ฉัน/ผมชื่อ ...</td>
+                  <td><button type="button" class="speak-btn" data-say="Nama saya">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Terima kasih</td>
+                  <td class="word-reading">เตอ-รี-มา กา-เซะฮ์</td>
+                  <td class="word-thai">ขอบคุณ</td>
+                  <td><button type="button" class="speak-btn" data-say="Terima kasih">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Sama-sama</td>
+                  <td class="word-reading">ซา-มา ซา-มา</td>
+                  <td class="word-thai">ไม่เป็นไร / ด้วยความยินดี</td>
+                  <td><button type="button" class="speak-btn" data-say="Sama-sama">ฟัง</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- บทสนทนาตัวอย่าง -->
+        <section class="lesson-section" aria-labelledby="dialogue-1">
+          <h2 id="dialogue-1" class="lesson-section-title">ตัวอย่างบทสนทนา</h2>
+          <div class="dialogue-card">
+            <div class="dialogue-turn">
+              <div class="speaker-name">อาหมัด (Ahmad)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Selamat pagi! Apa khabar?</span>
+                <span class="dialogue-read">เซอ-ลา-มัต ปา-กี! อา-ปา คา-บาร์?</span>
+                <span class="dialogue-th">สวัสดีตอนเช้า สบายดีไหม</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">นูรุล (Nurul)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Selamat pagi. Khabar baik, terima kasih. Siapa nama awak?</span>
+                <span class="dialogue-read">เซอ-ลา-มัต ปา-กี. คา-บาร์ บา-อิก เตอ-รี-มา กา-เซะฮ์. ซี-อา-ปา นา-มา อา-วัก?</span>
+                <span class="dialogue-th">สวัสดีตอนเช้า สบายดี ขอบคุณ เธอชื่ออะไรเหรอ</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">อาหมัด (Ahmad)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Nama saya Ahmad. Saya pelajar tingkatan dua.</span>
+                <span class="dialogue-read">นา-มา ซา-ยา อาหมัด. ซา-ยา เปอ-ลา-จาร์ ติง-กา-ตัน ดู-วา.</span>
+                <span class="dialogue-th">ผมชื่ออาหมัด ผมเป็นนักเรียนชั้นมัธยมศึกษาปีที่ 2</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">นูรุล (Nurul)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Selamat berkenalan, Ahmad!</span>
+                <span class="dialogue-read">เซอ-ลา-มัต เบอร์-เกอ-นา-ลัน อาหมัด!</span>
+                <span class="dialogue-th">ยินดีที่ได้รู้จักนะ อาหมัด</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ข้อสังเกตวัฒนธรรม -->
+        <section class="lesson-section" aria-labelledby="note-1">
+          <div class="note-card">
+            <h2 id="note-1" class="note-label">ข้อสังเกตการใช้ภาษาและมารยาท</h2>
+            <ul class="note-list">
+              <li>คำว่า <strong>saya</strong> (ซา-ยา) ใช้แทนตัวเองได้สุภาพกับทุกคน ทั้งเพื่อน ครู และผู้ใหญ่</li>
+              <li>หากกล่าวขอบคุณแล้ว ผู้ตอบมักใช้ <strong>Sama-sama</strong> (ซา-มา ซา-มา) เสมอ</li>
+              <li>คำว่า <strong>Selamat malam</strong> ใช้ได้ทั้งตอนทักทายช่วงกลางคืนและกล่าวราตรีสวัสดิ์ก่อนนอน</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ทางลัดไปยังเอกสารประกอบการเรียนรู้เรื่องการทักทาย -->
+        <section class="sheet-link-band" aria-label="เอกสารประกอบการเรียนรู้เรื่องการทักทาย">
+          <div>
+            <h2 class="sheet-link-band-title">ใบความรู้และแบบฝึกเติมบทสนทนา · การทักทาย</h2>
+            <p class="sheet-link-band-desc">
+              ทบทวนคำทักทายตามช่วงเวลา พร้อมฝึกเลือกคำตอบเติมบทสนทนาโต้ตอบ 3 สถานการณ์ (8 ช่องว่าง) และพิมพ์เป็น PDF ได้
+            </p>
+          </div>
+          <a href="greetings.html" class="btn btn-primary btn-sm">เปิดเอกสารประกอบการเรียนรู้</a>
+        </section>
+
+        <!-- ปุ่มบันทึกว่าเรียนจบบทนี้ -->
+        <section class="completion-card" aria-label="บันทึกผลการเรียน">
+          <div class="completion-info">
+            <h2 class="completion-heading">บันทึกสถานะบทเรียนที่ 1</h2>
+            <p class="completion-sub" id="completionSub">
+              เมื่อศึกษาเนื้อหาและดูวิดีโอจบแล้ว กดปุ่มเพื่อบันทึกความคืบหน้าลงในอุปกรณ์นี้
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="completeBtn">
+            บันทึกว่าเรียนจบบทนี้
+          </button>
+        </section>
+
+        <!-- ปุ่มนำทางด้านล่าง -->
+        <nav class="lesson-nav" aria-label="นำทางระหว่างบทเรียน">
+          <button type="button" class="btn btn-ghost" disabled aria-disabled="true">
+            ย้อนกลับบทก่อนหน้า
+          </button>
+          <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
+          <a href="lesson2.html" class="btn btn-outline">ไปบทถัดไป · บทที่ 2</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>บทที่ 1 · การทักทายและแนะนำตัว</div>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const LESSON_KEY = 'malay_m2_lesson1';
+        const completeBtn = document.getElementById('completeBtn');
+        const headerStatus = document.getElementById('headerStatus');
+        const completionSub = document.getElementById('completionSub');
+
+        const checkSvg =
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+        function updateUI() {
+          const isDone = localStorage.getItem(LESSON_KEY) === 'done';
+          if (isDone) {
+            completeBtn.className = 'btn btn-completed';
+            completeBtn.innerHTML = checkSvg + '<span>เรียนจบบทนี้แล้ว</span>';
+            headerStatus.className = 'status-text done';
+            headerStatus.innerHTML = checkSvg + '<span>เรียนจบแล้ว</span>';
+            completionSub.textContent = 'บันทึกเรียบร้อยแล้ว (กดอีกครั้งหากต้องการยกเลิกสถานะเรียนจบ)';
+          } else {
+            completeBtn.className = 'btn btn-primary';
+            completeBtn.textContent = 'บันทึกว่าเรียนจบบทนี้';
+            headerStatus.className = 'status-text';
+            headerStatus.textContent = 'ยังไม่เรียน';
+            completionSub.textContent = 'เมื่อศึกษาเนื้อหาและดูวิดีโอจบแล้ว กดปุ่มเพื่อบันทึกความคืบหน้าลงในอุปกรณ์นี้';
+          }
+        }
+
+        if (completeBtn) {
+          completeBtn.addEventListener('click', function () {
+            const isDone = localStorage.getItem(LESSON_KEY) === 'done';
+            if (isDone) {
+              localStorage.removeItem(LESSON_KEY);
+            } else {
+              localStorage.setItem(LESSON_KEY, 'done');
+            }
+            updateUI();
+          });
+        }
+
+        // เมนูมือถือ
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        // ฟังเสียงอ่านภาษามลายูด้วย Web Speech API (รองรับเบราว์เซอร์สมัยใหม่)
+        document.querySelectorAll('.speak-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const text = btn.getAttribute('data-say');
+            if (!text || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ms-MY';
+            utter.rate = 0.88;
+            window.speechSynthesis.speak(utter);
+          });
+        });
+
+        // สลับวิดีโอแนวการ์ตูนและแนวครูสอน
+        const videoFrame = document.getElementById('lessonVideoFrame');
+        const videoLabel = document.getElementById('lessonVideoLabel');
+        const videoLink = document.getElementById('lessonVideoLink');
+        document.querySelectorAll('.video-switch-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const vid = btn.getAttribute('data-video-id');
+            const title = btn.getAttribute('data-video-title');
+            const label = btn.getAttribute('data-video-label');
+            if (!vid || !videoFrame) return;
+            document.querySelectorAll('.video-switch-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            videoFrame.src = 'https://www.youtube.com/embed/' + vid;
+            if (title) videoFrame.title = title;
+            if (videoLabel && label) videoLabel.textContent = label;
+            if (videoLink) videoLink.href = 'https://www.youtube.com/watch?v=' + vid;
+          });
+        });
+
+        if (window.MalayRegistration) {
+          window.MalayRegistration.renderLessonStudentRibbon('studentRibbon', window.MalayRegistration.getProfile());
+        }
+
+        updateUI();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>บทที่ 5: อาหาร เครื่องดื่ม และการสั่งอาหาร — ภาษามลายู ม.2</title>
+    <meta
+      name="description"
+      content="บทที่ 5 รายวิชาภาษามลายู ชั้น ม.2 เรียนรู้คำศัพท์อาหารและเครื่องดื่มพื้นเมือง สำนวนการสั่งอาหาร และบทสนทนาในร้านอาหาร"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลัก -->
+    <link rel="stylesheet" href="style.css?v=15" />
+    <script src="register.js?v=6"></script>
+    <script>
+      if (window.MalayRegistration) {
+        window.MalayRegistration.requireRegistration('lesson5.html');
+      }
+    </script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="lesson4.html">บทที่ 4</a></li>
+            <li><a href="lesson5.html" class="active" aria-current="page">บทที่ 5</a></li>
+            <li><a href="lesson6.html">บทที่ 6</a></li>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="quiz.html" class="btn btn-outline btn-sm nav-cta">เริ่มทำแบบทดสอบ</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="greetings.html">เอกสารประกอบ · การทักทาย</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="lesson4.html">บทที่ 4 · โรงเรียนและกิจกรรมการเรียนรู้</a>
+        <a href="lesson5.html" class="active" aria-current="page">บทที่ 5 · อาหาร เครื่องดื่ม และการสั่งอาหาร</a>
+        <a href="lesson6.html">บทที่ 6 · สถานที่ การถามทาง และการเดินทาง</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์</a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container-narrow">
+        <!-- แถบแสดงผู้เรียนที่ลงทะเบียน -->
+        <div class="student-ribbon" id="studentRibbon" hidden></div>
+
+        <!-- แถบสลับบทเรียน 1–6 -->
+        <nav class="lesson-jump-bar" aria-label="สลับบทเรียนที่ 1 ถึง 6">
+          <a href="lesson1.html">บทที่ 1</a>
+          <a href="lesson2.html">บทที่ 2</a>
+          <a href="lesson3.html">บทที่ 3</a>
+          <a href="lesson4.html">บทที่ 4</a>
+          <a href="lesson5.html" class="active" aria-current="page">บทที่ 5</a>
+          <a href="lesson6.html">บทที่ 6</a>
+        </nav>
+
+        <!-- ส่วนหัวบทเรียน -->
+        <header class="lesson-header">
+          <div class="meta-line tabular-nums">
+            <span>บทที่ 5 จาก 6</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">เวลาเรียนโดยประมาณ 20 นาที</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="status-text" id="headerStatus">ยังไม่เรียน</span>
+          </div>
+
+          <h1 class="lesson-title">อาหาร เครื่องดื่ม และการสั่งอาหาร</h1>
+          <p class="lesson-malay-title">Makanan, Minuman dan Memesan Makanan</p>
+          <p class="lesson-lead">
+            เรียนรู้ชื่ออาหารและเครื่องดื่มยอดนิยมในวัฒนธรรมมลายู การบอกรสชาติและความชอบ
+            รวมถึงสำนวนการสั่งอาหารอย่างสุภาพในร้านอาหารหรือโรงอาหารโรงเรียน
+          </p>
+        </header>
+
+        <!-- ภาพประกอบการ์ตูนบทที่ 5 -->
+        <figure class="cartoon-frame">
+          <img
+            src="images/lesson5-topic.png"
+            alt="ภาพการ์ตูนเด็กนักเรียนสั่งอาหารพื้นเมืองมลายูที่ร้านอาหาร"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'"
+          />
+          <figcaption class="cartoon-caption">ภาพประกอบบทที่ 5: อาหาร เครื่องดื่ม และการสั่งอาหาร</figcaption>
+        </figure>
+
+        <!-- กรอบวิดีโอ YouTube อัตราส่วน 16:9 -->
+        <section class="video-block" aria-labelledby="video-title-5">
+          <h2 id="video-title-5" class="lesson-section-title">วิดีโอประกอบบทเรียน</h2>
+          <div class="video-switcher" role="group" aria-label="เลือกประเภทวิดีโอ">
+            <button
+              type="button"
+              class="video-switch-btn active"
+              data-video-id="8sNyR2oIhxY"
+              data-video-title="Food & Beverage / Makanan & Minuman - Malay cartoon"
+              data-video-label="วิดีโอการ์ตูน: Makanan &amp; Minuman — เรียนรู้คำศัพท์อาหารและเครื่องดื่ม"
+            >
+              การ์ตูนอาหารและเครื่องดื่ม
+            </button>
+            <button
+              type="button"
+              class="video-switch-btn"
+              data-video-id="Mii8Hiq8Z-U"
+              data-video-title="HOW TO order Food in Bahasa Malaysia! EASY Phrases guide!"
+              data-video-label="วิดีโอสอน: วิธีสั่งอาหารเป็นภาษามลายูแบบเข้าใจง่าย (7:57 นาที)"
+            >
+              วิดีโอสอนสั่งอาหาร (8 นาที)
+            </button>
+          </div>
+          <div class="video-wrapper">
+            <iframe
+              id="lessonVideoFrame"
+              src="https://www.youtube.com/embed/8sNyR2oIhxY"
+              title="Food & Beverage / Makanan & Minuman - Malay cartoon"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <p class="video-caption">
+            <span id="lessonVideoLabel">วิดีโอการ์ตูน: Makanan &amp; Minuman — เรียนรู้คำศัพท์อาหารและเครื่องดื่ม</span> ·
+            <a id="lessonVideoLink" href="https://www.youtube.com/watch?v=8sNyR2oIhxY" target="_blank" rel="noopener noreferrer" class="btn-text-link">เปิดดูบน YouTube</a>
+            · การ์ตูนเพิ่ม:
+            <a href="https://www.youtube.com/watch?v=0zuyqb8U85E" target="_blank" rel="noopener noreferrer" class="btn-text-link">Upin &amp; Ipin — Nasi Lemak Ayam Goreng</a>
+          </p>
+        </section>
+
+        <!-- เนื้อหาสรุปอ่านง่าย -->
+        <section class="lesson-section" aria-labelledby="summary-5">
+          <h2 id="summary-5" class="lesson-section-title">สรุปหลักการสำคัญ</h2>
+          <div class="lesson-prose">
+            <p>
+              เมื่อต้องการสั่งอาหารหรือเครื่องดื่มในร้านอาหารอย่างสุภาพ นิยมใช้ประโยค
+              <strong>Saya mahu pesan...</strong> (ซา-ยา มา-ฮู เปอ-ซัน...) หรือสั้น ๆ ว่า
+              <strong>Saya nak...</strong> แปลว่า “ฉันต้องการสั่ง...” และระบุจำนวนไว้หน้าชื่ออาหาร เช่น
+              <strong>Saya mahu pesan nasi goreng satu pinggan</strong> (ฉันขอสั่งข้าวผัดหนึ่งจาน)
+            </p>
+            <p>
+              นอกจากนี้สามารถบอกระดับความหวานหรือรสชาติได้ง่าย ๆ เช่น <strong>kurang manis</strong> (หวานน้อย)
+              <strong>tidak pedas</strong> (ไม่เผ็ด) และเมื่อรับประทานแล้วชอบรสชาติก็พูดชมว่า
+              <strong>Makanan ini sangat sedap!</strong> (อาหารนี้อร่อยมาก!)
+            </p>
+          </div>
+        </section>
+
+        <!-- ตารางคำศัพท์สำคัญ -->
+        <section class="lesson-section" aria-labelledby="vocab-5">
+          <h2 id="vocab-5" class="lesson-section-title">คำศัพท์อาหาร เครื่องดื่ม และรสชาติ</h2>
+          <div class="table-scroll">
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th style="width: 30%;">คำศัพท์มลายู</th>
+                  <th style="width: 28%;">คำอ่านภาษาไทย</th>
+                  <th style="width: 28%;">ความหมาย</th>
+                  <th style="width: 14%;">เสียงอ่าน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="word-malay">Nasi goreng</td>
+                  <td class="word-reading">นา-ซี โก-เรง</td>
+                  <td class="word-thai">ข้าวผัด</td>
+                  <td><button type="button" class="speak-btn" data-say="Nasi goreng">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Nasi lemak</td>
+                  <td class="word-reading">นา-ซี เลอ-มัก</td>
+                  <td class="word-thai">ข้าวมันกะทิ (อาหารมลายู)</td>
+                  <td><button type="button" class="speak-btn" data-say="Nasi lemak">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Ayam goreng</td>
+                  <td class="word-reading">อา-ยัม โก-เรง</td>
+                  <td class="word-thai">ไก่ทอด</td>
+                  <td><button type="button" class="speak-btn" data-say="Ayam goreng">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Air kosong</td>
+                  <td class="word-reading">อา-เยอร์ โก-ซง</td>
+                  <td class="word-thai">น้ำเปล่า</td>
+                  <td><button type="button" class="speak-btn" data-say="Air kosong">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Teh tarik</td>
+                  <td class="word-reading">เตะฮ์ ตา-ริก</td>
+                  <td class="word-thai">ชาชัก (ชานมร้อน/เย็น)</td>
+                  <td><button type="button" class="speak-btn" data-say="Teh tarik">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Sedap</td>
+                  <td class="word-reading">เซอ-ดับ</td>
+                  <td class="word-thai">อร่อย</td>
+                  <td><button type="button" class="speak-btn" data-say="Sedap">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Manis / Pedas</td>
+                  <td class="word-reading">มา-นิส / เปอ-ดัส</td>
+                  <td class="word-thai">หวาน / เผ็ด</td>
+                  <td><button type="button" class="speak-btn" data-say="Manis, pedas">ฟัง</button></td>
+                </tr>
+                <tr>
+                  <td class="word-malay">Saya mahu pesan...</td>
+                  <td class="word-reading">ซา-ยา มา-ฮู เปอ-ซัน</td>
+                  <td class="word-thai">ฉันขอสั่ง...</td>
+                  <td><button type="button" class="speak-btn" data-say="Saya mahu pesan">ฟัง</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- บทสนทนาตัวอย่าง -->
+        <section class="lesson-section" aria-labelledby="dialogue-5">
+          <h2 id="dialogue-5" class="lesson-section-title">ตัวอย่างบทสนทนาในร้านอาหาร</h2>
+          <div class="dialogue-card">
+            <div class="dialogue-turn">
+              <div class="speaker-name">พนักงาน (Pelayan)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Selamat tengah hari. Mahu makan apa hari ini?</span>
+                <span class="dialogue-read">เซอ-ลา-มัต เตอ-งะฮ์ ฮา-รี. มา-ฮู มา-กัน อา-ปา ฮา-รี อี-นี?</span>
+                <span class="dialogue-th">สวัสดีตอนกลางวันครับ วันนี้รับประทานอะไรดีครับ</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">ลูกค้า (Pelanggan)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Saya mahu pesan nasi goreng ayam satu, tidak pedas.</span>
+                <span class="dialogue-read">ซา-ยา มา-ฮู เปอ-ซัน นา-ซี โก-เรง อา-ยัม ซา-ตู ตี-ดัก เปอ-ดัส.</span>
+                <span class="dialogue-th">ขอสั่งข้าวผัดไก่หนึ่งจาน ไม่เผ็ดครับ</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">พนักงาน (Pelayan)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Baik. Untuk minuman pula?</span>
+                <span class="dialogue-read">บา-อิก. อุน-ตุก มี-นู-มัน ปู-ลา?</span>
+                <span class="dialogue-th">ได้ครับ ส่วนเครื่องดื่มรับอะไรดีครับ</span>
+              </div>
+            </div>
+
+            <div class="dialogue-turn">
+              <div class="speaker-name">ลูกค้า (Pelanggan)</div>
+              <div class="dialogue-lines">
+                <span class="dialogue-ms">Teh tarik ais kurang manis satu gelas. Terima kasih!</span>
+                <span class="dialogue-read">เตะฮ์ ตา-ริก อัยส์ กู-รัง มา-นิส ซา-ตู เกอ-ลัส. เตอ-รี-มา กา-เซะฮ์!</span>
+                <span class="dialogue-th">ขอชาชักเย็นหวานน้อยหนึ่งแก้วครับ ขอบคุณครับ</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ข้อสังเกต -->
+        <section class="lesson-section" aria-labelledby="note-5">
+          <div class="note-card">
+            <h2 id="note-5" class="note-label">ข้อสังเกตการสั่งอาหารในภาษามลายู</h2>
+            <ul class="note-list">
+              <li>คำว่า <strong>ais</strong> (อัยส์) ใช้เติมท้ายชื่อเครื่องดื่มเพื่อระบุว่า “ใส่น้ำแข็ง / เย็น” เช่น <strong>teh ais</strong> (ชาเย็น)</li>
+              <li>คำว่า <strong>makan di sini</strong> แปลว่า “ทานที่นี่” ส่วน <strong>bungkus</strong> แปลว่า “ห่อกลับบ้าน”</li>
+              <li>เมื่อต้องการเรียกเก็บเงินอย่างสุภาพ ใช้ประโยค <strong>Minta bil, ya</strong> หรือ <strong>Kira semua</strong> (คิดเงินทั้งหมด)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ปุ่มบันทึกว่าเรียนจบบทนี้ -->
+        <section class="completion-card" aria-label="บันทึกผลการเรียน">
+          <div class="completion-info">
+            <h2 class="completion-heading">บันทึกสถานะบทเรียนที่ 5</h2>
+            <p class="completion-sub" id="completionSub">
+              เมื่อศึกษาเนื้อหาและดูวิดีโอจบแล้ว กดปุ่มเพื่อบันทึกความคืบหน้าลงในอุปกรณ์นี้
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="completeBtn">
+            บันทึกว่าเรียนจบบทนี้
+          </button>
+        </section>
+
+        <!-- ปุ่มนำทางด้านล่าง -->
+        <nav class="lesson-nav" aria-label="นำทางระหว่างบทเรียน">
+          <a href="lesson4.html" class="btn btn-ghost">ย้อนกลับบทที่ 4</a>
+          <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
+          <a href="lesson6.html" class="btn btn-outline">ไปบทถัดไป · บทที่ 6</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>บทที่ 5 · อาหาร เครื่องดื่ม และการสั่งอาหาร</div>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="greetings.html">เอกสารการทักทาย</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="lesson4.html">บทที่ 4</a>
+            <a href="lesson5.html">บทที่ 5</a>
+            <a href="lesson6.html">บทที่ 6</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const LESSON_KEY = 'malay_m2_lesson5';
+        const completeBtn = document.getElementById('completeBtn');
+        const headerStatus = document.getElementById('headerStatus');
+        const completionSub = document.getElementById('completionSub');
+
+        const checkSvg =
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+        function updateUI() {
+          const isDone = localStorage.getItem(LESSON_KEY) === 'done';
+          if (isDone) {
+            completeBtn.className = 'btn btn-completed';
+            completeBtn.innerHTML = checkSvg + '<span>เรียนจบบทนี้แล้ว</span>';
+            headerStatus.className = 'status-text done';
+            headerStatus.innerHTML = checkSvg + '<span>เรียนจบแล้ว</span>';
+            completionSub.textContent = 'บันทึกเรียบร้อยแล้ว (กดอีกครั้งหากต้องการยกเลิกสถานะเรียนจบ)';
+          } else {
+            completeBtn.className = 'btn btn-primary';
+            completeBtn.textContent = 'บันทึกว่าเรียนจบบทนี้';
+            headerStatus.className = 'status-text';
+            headerStatus.textContent = 'ยังไม่เรียน';
+            completionSub.textContent = 'เมื่อศึกษาเนื้อหาและดูวิดีโอจบแล้ว กดปุ่มเพื่อบันทึกความคืบหน้าลงในอุปกรณ์นี้';
+          }
+        }
+
+        if (completeBtn) {
+          completeBtn.addEventListener('click', function () {
+            const isDone = localStorage.getItem(LESSON_KEY) === 'done';
+            if (isDone) {
+              localStorage.removeItem(LESSON_KEY);
+            } else {
+              localStorage.setItem(LESSON_KEY, 'done');
+            }
+            updateUI();
+          });
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        document.querySelectorAll('.speak-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const text = btn.getAttribute('data-say');
+            if (!text || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ms-MY';
+            utter.rate = 0.88;
+            window.speechSynthesis.speak(utter);
+          });
+        });
+
+        const videoFrame = document.getElementById('lessonVideoFrame');
+        const videoLabel = document.getElementById('lessonVideoLabel');
+        const videoLink = document.getElementById('lessonVideoLink');
+        document.querySelectorAll('.video-switch-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const vid = btn.getAttribute('data-video-id');
+            const title = btn.getAttribute('data-video-title');
+            const label = btn.getAttribute('data-video-label');
+            if (!vid || !videoFrame) return;
+            document.querySelectorAll('.video-switch-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            videoFrame.src = 'https://www.youtube.com/embed/' + vid;
+            if (title) videoFrame.title = title;
+            if (videoLabel && label) videoLabel.textContent = label;
+            if (videoLink) videoLink.href = 'https://www.youtube.com/watch?v=' + vid;
+          });
+        });
+
+        if (window.MalayRegistration) {
+          window.MalayRegistration.renderLessonStudentRibbon('studentRibbon', window.MalayRegistration.getProfile());
+        }
+
+        updateUI();
+      })();
+    </script>
+  </body>
+</html>

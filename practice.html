@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>แบบฝึกหัดหลากหลายรูปแบบพร้อมเสียง — ภาษามลายู ม.2</title>
+    <meta
+      name="description"
+      content="ฝึกทักษะภาษามลายู ชั้น ม.2 ครบ 4 รูปแบบ ทั้งฟังเสียงเลือกคำตอบ เติมคำในช่องว่าง เรียงคำเป็นประโยค และแฟลชการ์ดพร้อมเสียงอ่าน"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลัก -->
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="register.js?v=5"></script>
+    <script>
+      if (window.MalayRegistration) {
+        window.MalayRegistration.requireRegistration('practice.html' + (window.location.search || ''));
+      }
+    </script>
+
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="practice.html" class="active" aria-current="page">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="quiz.html" class="btn btn-outline btn-sm nav-cta">เริ่มทำแบบทดสอบ</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="practice.html" class="active" aria-current="page">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์</a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container-narrow">
+        <!-- ส่วนหัวหน้าศูนย์แบบฝึกหัด -->
+        <header class="lesson-header">
+          <div class="meta-line tabular-nums">
+            <span>ศูนย์ฝึกทักษะ</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">4 รูปแบบ</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">รองรับเสียงอ่านภาษามลายู</span>
+          </div>
+
+          <h1 class="lesson-title">แบบฝึกหัดหลากหลายรูปแบบ</h1>
+          <p class="lesson-malay-title">Latihan Interaktif Bahasa Melayu</p>
+          <p class="lesson-lead">
+            เลือกสลับรูปแบบการฝึกได้ตามต้องการ ทั้งการฟังเสียงเลือกคำตอบ เติมคำในบทสนทนา
+            เรียงคำเป็นประโยค และแฟลชการ์ดพลิกทบทวนคำศัพท์พร้อมเสียงอ่านปกติและเสียงช้า
+          </p>
+        </header>
+
+        <!-- สรุปผลความก้าวหน้าการฝึก (อ่านจาก localStorage) -->
+        <section class="practice-summary-grid" aria-label="สถิติการฝึกทักษะ">
+          <div class="practice-summary-item">
+            <span class="game-stat-label">ฟังเสียงเลือกคำตอบ</span>
+            <span class="game-stat-value tabular-nums" id="statListen">0 / 5 ข้อ</span>
+          </div>
+          <div class="practice-summary-item">
+            <span class="game-stat-label">เติมคำในช่องว่าง</span>
+            <span class="game-stat-value tabular-nums" id="statFill">0 / 4 ข้อ</span>
+          </div>
+          <div class="practice-summary-item">
+            <span class="game-stat-label">เรียงคำเป็นประโยค</span>
+            <span class="game-stat-value tabular-nums" id="statOrder">0 / 4 ข้อ</span>
+          </div>
+        </section>
+
+        <!-- แถบเลือกโหมดแบบฝึกหัด (4 รูปแบบ) -->
+        <div class="practice-tabs" role="tablist" aria-label="เลือกรูปแบบแบบฝึกหัด">
+          <button type="button" class="practice-tab active" role="tab" aria-selected="true" data-tab="listen">
+            1. ฟังเสียงเลือกตอบ
+          </button>
+          <button type="button" class="practice-tab" role="tab" aria-selected="false" data-tab="fill">
+            2. เติมคำในช่องว่าง
+          </button>
+          <button type="button" class="practice-tab" role="tab" aria-selected="false" data-tab="order">
+            3. เรียงคำเป็นประโยค
+          </button>
+          <button type="button" class="practice-tab" role="tab" aria-selected="false" data-tab="flashcard">
+            4. แฟลชการ์ดมีเสียง
+          </button>
+        </div>
+
+        <!-- โหมดที่ 1: ฟังเสียงและเลือกคำตอบ -->
+        <section class="practice-panel active" id="panel-listen" role="tabpanel">
+          <div class="practice-card">
+            <div class="practice-meta-row tabular-nums">
+              <span id="listenProgress">ข้อที่ 1 / 5</span>
+              <span id="listenLessonTag">บทที่ 1</span>
+            </div>
+
+            <h2 class="quiz-question">กดฟังเสียงประโยคภาษามลายู แล้วเลือกความหมายที่ถูกต้อง</h2>
+
+            <div class="audio-box">
+              <button type="button" class="btn btn-primary" id="listenPlayBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <span>ฟังเสียง (ความเร็วปกติ)</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="listenSlowBtn">ฟังแบบช้า (0.65x)</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="listenHintBtn">ดูคำใบ้คำอ่าน</button>
+              <div class="audio-hint" id="listenHintText" hidden></div>
+            </div>
+
+            <div class="options-list" id="listenOptions"></div>
+            <div class="practice-feedback" id="listenFeedback"></div>
+
+            <div class="practice-actions">
+              <button type="button" class="btn btn-outline" id="listenNextBtn" hidden>ข้อถัดไป</button>
+              <button type="button" class="btn btn-ghost" id="listenResetBtn">เริ่มชุดฟังเสียงใหม่</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- โหมดที่ 2: เติมคำในช่องว่าง -->
+        <section class="practice-panel" id="panel-fill" role="tabpanel">
+          <div class="practice-card">
+            <div class="practice-meta-row tabular-nums">
+              <span id="fillProgress">ข้อที่ 1 / 4</span>
+              <span id="fillLessonTag">บทที่ 1</span>
+            </div>
+
+            <h2 class="quiz-question">เลือกคำศัพท์ที่หายไปเพื่อเติมประโยคให้สมบูรณ์</h2>
+
+            <div class="blank-sentence" id="fillSentence"></div>
+            <p class="blank-translation" id="fillTranslation"></p>
+
+            <div class="word-bank" id="fillBank"></div>
+
+            <div class="practice-actions">
+              <button type="button" class="btn btn-primary" id="fillCheckBtn">ตรวจคำตอบ</button>
+              <button type="button" class="btn btn-outline" id="fillSpeakBtn">ฟังเสียงประโยคเต็ม</button>
+              <button type="button" class="btn btn-outline" id="fillNextBtn" hidden>ข้อถัดไป</button>
+              <button type="button" class="btn btn-ghost" id="fillResetBtn">เริ่มใหม่</button>
+            </div>
+
+            <div class="practice-feedback" id="fillFeedback"></div>
+          </div>
+        </section>
+
+        <!-- โหมดที่ 3: เรียงคำให้เป็นประโยค -->
+        <section class="practice-panel" id="panel-order" role="tabpanel">
+          <div class="practice-card">
+            <div class="practice-meta-row tabular-nums">
+              <span id="orderProgress">ข้อที่ 1 / 4</span>
+              <span id="orderLessonTag">บทที่ 1</span>
+            </div>
+
+            <h2 class="sentence-prompt" id="orderPrompt"></h2>
+            <p class="blank-translation">คลิกคำด้านล่างเพื่อเรียงตามลำดับประโยคภาษามลายูที่ถูกต้อง (คลิกคำที่เลือกแล้วเพื่อนำออก)</p>
+
+            <div class="sentence-dropzone" id="orderDropzone" aria-label="พื้นที่ประโยคที่คุณเรียง">
+              <span class="dropzone-placeholder">คลิกคำจากคลังด้านล่างเพื่อวางที่นี่</span>
+            </div>
+
+            <div class="word-bank" id="orderBank"></div>
+
+            <div class="practice-actions">
+              <button type="button" class="btn btn-primary" id="orderCheckBtn">ตรวจคำตอบ</button>
+              <button type="button" class="btn btn-outline" id="orderSpeakBtn">ฟังเสียงใบ้ประโยค</button>
+              <button type="button" class="btn btn-ghost" id="orderClearBtn">ล้างคำ</button>
+              <button type="button" class="btn btn-outline" id="orderNextBtn" hidden>ข้อถัดไป</button>
+            </div>
+
+            <div class="practice-feedback" id="orderFeedback"></div>
+          </div>
+        </section>
+
+        <!-- โหมดที่ 4: แฟลชการ์ดพลิกได้พร้อมเสียง -->
+        <section class="practice-panel" id="panel-flashcard" role="tabpanel">
+          <div class="practice-card">
+            <div class="practice-meta-row tabular-nums">
+              <span id="fcProgress">การ์ด 1 / 9</span>
+              <span id="fcLessonTag">บทที่ 1</span>
+            </div>
+
+            <div class="flashcard-stage">
+              <div class="flashcard-inner" id="flashcardInner" role="button" tabindex="0" aria-label="คลิกเพื่อพลิกดูคำแปล">
+                <div class="flashcard-face flashcard-front">
+                  <span class="flashcard-kicker">คำศัพท์ภาษามลายู</span>
+                  <div class="flashcard-main" id="fcMalay">Selamat pagi</div>
+                  <button type="button" class="btn btn-outline btn-sm" id="fcSpeakBtn">ฟังเสียงอ่าน</button>
+                  <span class="flashcard-tip">คลิกที่การ์ดเพื่อดูคำอ่านและความหมาย</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <span class="flashcard-kicker">คำแปลภาษาไทย</span>
+                  <div class="flashcard-main" id="fcThai">สวัสดีตอนเช้า</div>
+                  <div class="flashcard-reading" id="fcReading">เซอ-ลา-มัต ปา-กี</div>
+                  <div class="flashcard-example" id="fcExample">ตัวอย่าง: Selamat pagi, cikgu!</div>
+                  <span class="flashcard-tip">คลิกอีกครั้งเพื่อกลับด้านหน้า</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-controls">
+              <button type="button" class="btn btn-ghost" id="fcPrevBtn">การ์ดก่อนหน้า</button>
+              <button type="button" class="btn btn-outline" id="fcShuffleBtn">สลับลำดับการ์ด</button>
+              <button type="button" class="btn btn-primary" id="fcNextBtn">การ์ดถัดไป</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- แถบนำทางด้านล่าง -->
+        <nav class="lesson-nav" style="margin-top: 36px;" aria-label="นำทางระหว่างหน้า">
+          <a href="lesson3.html" class="btn btn-ghost">กลับไปบทที่ 3</a>
+          <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
+          <a href="quiz.html" class="btn btn-outline">ไปทำแบบทดสอบ</a>
+        </nav>
+      </div>
+    </main>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>ศูนย์แบบฝึกหัดหลากหลายรูปแบบและเสียงอ่านประกอบ</div>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const STATS_KEY = 'malay_m2_practice_stats';
+
+        // ข้อมูลโหมด 1: ฟังเสียงและเลือกคำตอบ (5 ข้อ)
+        const LISTEN_ITEMS = [
+          {
+            lesson: 'บทที่ 1',
+            malay: 'Selamat pagi',
+            reading: 'เซอ-ลา-มัต ปา-กี',
+            options: ['สวัสดีตอนเช้า', 'สวัสดีตอนกลางคืน', 'ขอบคุณมาก', 'ยินดีที่ได้รู้จัก'],
+            answer: 0,
+            explain: 'Selamat pagi ใช้กล่าวทักทายช่วงเช้า'
+          },
+          {
+            lesson: 'บทที่ 1',
+            malay: 'Terima kasih',
+            reading: 'เตอ-รี-มา กา-เซะฮ์',
+            options: ['สบายดีไหม', 'ขอบคุณ', 'ขอโทษ', 'ไม่เป็นไร'],
+            answer: 1,
+            explain: 'Terima kasih แปลว่า “ขอบคุณ” และนิยมตอบกลับว่า Sama-sama'
+          },
+          {
+            lesson: 'บทที่ 2',
+            malay: 'Keluarga',
+            reading: 'เกอ-ลู-อาร์-กา',
+            options: ['โรงเรียน', 'ครอบครัว', 'พี่สาว', 'ตื่นนอน'],
+            answer: 1,
+            explain: 'Keluarga แปลว่า “ครอบครัว”'
+          },
+          {
+            lesson: 'บทที่ 2',
+            malay: 'Pergi ke sekolah',
+            reading: 'เปอร์-กี เกอ เซอ-โก-ละฮ์',
+            options: ['รับประทานอาหารเช้า', 'อ่านหนังสือ', 'ไปโรงเรียน', 'เข้านอน'],
+            answer: 2,
+            explain: 'Pergi (ไป) + ke (ไปยัง) + sekolah (โรงเรียน)'
+          },
+          {
+            lesson: 'บทที่ 3',
+            malay: 'Berapa harganya?',
+            reading: 'เบอ-รา-ปา ฮาร์-กา-ญา',
+            options: ['ตอนนี้กี่โมงแล้ว', 'คุณชื่ออะไร', 'ลดราคาได้ไหม', 'ราคาเท่าไร'],
+            answer: 3,
+            explain: 'Berapa harganya? ใช้สำหรับสอบถามราคาสินค้า'
+          }
+        ];
+
+        // ข้อมูลโหมด 2: เติมคำในช่องว่าง (4 ข้อ)
+        const FILL_ITEMS = [
+          {
+            lesson: 'บทที่ 1',
+            before: 'Apa khabar? — Khabar ',
+            after: ', terima kasih.',
+            full: 'Khabar baik, terima kasih.',
+            thai: 'สบายดีไหม — สบายดี ขอบคุณครับ/ค่ะ',
+            choices: ['baik', 'malam', 'harga', 'adik'],
+            answer: 'baik',
+            explain: 'Khabar baik แปลว่า “สบายดี”'
+          },
+          {
+            lesson: 'บทที่ 2',
+            before: 'Nama ',
+            after: ' saya ada lima orang.',
+            full: 'Keluarga saya ada lima orang.',
+            thai: 'ครอบครัวของฉันมีสมาชิกห้าคน',
+            choices: ['buku', 'keluarga', 'pagi', 'tujuh'],
+            answer: 'keluarga',
+            customTemplate: true,
+            sentenceParts: ['', ' saya ada lima orang.'],
+            explain: 'คำว่า keluarga แปลว่า “ครอบครัว” วางหน้า saya เพื่อแปลว่า “ครอบครัวของฉัน”'
+          },
+          {
+            lesson: 'บทที่ 2',
+            before: 'Saya bangun tidur dan pergi ke ',
+            after: '.',
+            full: 'Saya bangun tidur dan pergi ke sekolah.',
+            thai: 'ฉันตื่นนอนและไปโรงเรียน',
+            choices: ['sekolah', 'khabar', 'ringgit', 'kasih'],
+            answer: 'sekolah',
+            explain: 'sekolah หมายถึง “โรงเรียน”'
+          },
+          {
+            lesson: 'บทที่ 3',
+            before: 'Berapa ',
+            after: ' buku ini?',
+            full: 'Berapa harganya buku ini?',
+            thai: 'สมุดเล่มนี้ราคาเท่าไร',
+            choices: ['pagi', 'kakak', 'harganya', 'nama'],
+            answer: 'harganya',
+            explain: 'Berapa harganya? คือสำนวนถามราคาสินค้าในภาษามลายู'
+          }
+        ];
+
+        // ข้อมูลโหมด 3: เรียงคำให้เป็นประโยค (4 ข้อ)
+        const ORDER_ITEMS = [
+          {
+            lesson: 'บทที่ 1',
+            thai: 'ฉันชื่ออาหมัด',
+            target: ['Nama', 'saya', 'Ahmad'],
+            full: 'Nama saya Ahmad',
+            explain: 'โครงสร้างการบอกชื่อคือ Nama (ชื่อ) + saya (ของฉัน) + ชื่อตนเอง'
+          },
+          {
+            lesson: 'บทที่ 1',
+            thai: 'สบายดี ขอบคุณ',
+            target: ['Khabar', 'baik,', 'terima', 'kasih'],
+            full: 'Khabar baik, terima kasih',
+            explain: 'ใช้ตอบรับเมื่อมีคนถามว่า Apa khabar?'
+          },
+          {
+            lesson: 'บทที่ 2',
+            thai: 'ฉันไปโรงเรียน',
+            target: ['Saya', 'pergi', 'ke', 'sekolah'],
+            full: 'Saya pergi ke sekolah',
+            explain: 'เรียงตามโครงสร้าง ประธาน + กริยา + บุพบท + สถานที่'
+          },
+          {
+            lesson: 'บทที่ 3',
+            thai: 'ราคานี้สิบริงกิต',
+            target: ['Harganya', 'sepuluh', 'ringgit'],
+            full: 'Harganya sepuluh ringgit',
+            explain: 'Harganya (ราคา) + sepuluh (สิบ) + ringgit (ริงกิต)'
+          }
+        ];
+
+        // ข้อมูลโหมด 4: แฟลชการ์ด (9 ใบ)
+        let FLASHCARDS = [
+          { lesson: 'บทที่ 1', malay: 'Selamat pagi', reading: 'เซอ-ลา-มัต ปา-กี', thai: 'สวัสดีตอนเช้า', example: 'Selamat pagi, cikgu!' },
+          { lesson: 'บทที่ 1', malay: 'Apa khabar?', reading: 'อา-ปา คา-บาร์', thai: 'สบายดีไหม', example: 'Hai Ahmad, apa khabar?' },
+          { lesson: 'บทที่ 1', malay: 'Sama-sama', reading: 'ซา-มา ซา-มา', thai: 'ไม่เป็นไร / ด้วยความยินดี', example: 'Terima kasih — Sama-sama!' },
+          { lesson: 'บทที่ 2', malay: 'Ibu / Emak', reading: 'อี-บู / เออ-มัก', thai: 'แม่', example: 'Ibu saya memasak di dapur.' },
+          { lesson: 'บทที่ 2', malay: 'Abang', reading: 'อา-บัง', thai: 'พี่ชาย', example: 'Abang saya belajar di sekolah.' },
+          { lesson: 'บทที่ 2', malay: 'Bangun tidur', reading: 'บา-งุน ตี-ดูร์', thai: 'ตื่นนอน', example: 'Saya bangun tidur pukul enam.' },
+          { lesson: 'บทที่ 3', malay: 'Satu, dua, tiga', reading: 'ซา-ตู ดู-วา ตี-กา', thai: 'หนึ่ง, สอง, สาม', example: 'Saya ada tiga buah buku.' },
+          { lesson: 'บทที่ 3', malay: 'Boleh kurang sikit?', reading: 'โบ-เละฮ์ กู-รัง ซี-กิต', thai: 'ลดราคาหน่อยได้ไหม', example: 'Boleh kurang sikit, pakcik?' },
+          { lesson: 'บทที่ 3', malay: 'Pukul berapa?', reading: 'ปู-กุล เบอ-รา-ปา', thai: 'กี่โมงแล้ว', example: 'Pukul berapa sekarang?' }
+        ];
+
+        // ฟังก์ชันอ่านออกเสียงภาษามลายูด้วย Web Speech API
+        function speakMalay(text, rate) {
+          if (!('speechSynthesis' in window)) {
+            if (window.Swal) {
+              Swal.fire({
+                icon: 'info',
+                title: 'เบราว์เซอร์ไม่รองรับเสียงอ่านอัตโนมัติ',
+                text: 'แนะนำให้เปิดผ่าน Google Chrome, Edge หรือ Safari เพื่อฟังเสียงอ่าน',
+                background: '#FFFEFB',
+                color: '#0D1B2E',
+                confirmButtonColor: '#0D1B2E',
+                customClass: { popup: 'editorial-swal' }
+              });
+            }
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          const voices = window.speechSynthesis.getVoices();
+          const malayVoice =
+            voices.find(function (v) { return v.lang.toLowerCase().startsWith('ms'); }) ||
+            voices.find(function (v) { return v.lang.toLowerCase().startsWith('id'); });
+          if (malayVoice) {
+            utter.voice = malayVoice;
+            utter.lang = malayVoice.lang;
+          } else {
+            utter.lang = 'ms-MY';
+          }
+          utter.rate = typeof rate === 'number' ? rate : 0.92;
+          window.speechSynthesis.speak(utter);
+        }
+
+        // โหลด/บันทึกสถิติ
+        function loadStats() {
+          try {
+            const raw = localStorage.getItem(STATS_KEY);
+            if (raw) return JSON.parse(raw);
+          } catch (e) {}
+          return { listen: 0, fill: 0, order: 0 };
+        }
+
+        function saveStats(stats) {
+          localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+          document.getElementById('statListen').textContent = stats.listen + ' / ' + LISTEN_ITEMS.length + ' ข้อ';
+          document.getElementById('statFill').textContent = stats.fill + ' / ' + FILL_ITEMS.length + ' ข้อ';
+          document.getElementById('statOrder').textContent = stats.order + ' / ' + ORDER_ITEMS.length + ' ข้อ';
+        }
+
+        const stats = loadStats();
+        saveStats(stats);
+
+        function shuffle(arr) {
+          const copy = arr.slice();
+          for (let i = copy.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          return copy;
+        }
+
+        // จัดการเมนูมือถือ
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        // จัดการสลับแท็บ 4 รูปแบบ
+        const tabs = document.querySelectorAll('.practice-tab');
+        const panels = document.querySelectorAll('.practice-panel');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            const target = tab.getAttribute('data-tab');
+            tabs.forEach(function (t) {
+              const active = t === tab;
+              t.classList.toggle('active', active);
+              t.setAttribute('aria-selected', String(active));
+            });
+            panels.forEach(function (p) {
+              p.classList.toggle('active', p.id === 'panel-' + target);
+            });
+          });
+        });
+
+        function showCompletePopup(title, score, total) {
+          if (window.Swal) {
+            Swal.fire({
+              icon: score >= Math.ceil(total * 0.6) ? 'success' : 'info',
+              title: title,
+              text: 'คุณทำถูก ' + score + ' จาก ' + total + ' ข้อ ลองสลับไปฝึกโหมดอื่นต่อได้ครับ',
+              background: '#FFFEFB',
+              color: '#0D1B2E',
+              confirmButtonColor: '#0D1B2E',
+              confirmButtonText: 'เยี่ยมมาก',
+              customClass: { popup: 'editorial-swal' }
+            });
+          }
+        }
+
+        /* ==============================================================
+           โหมดที่ 1: ฟังเสียงและเลือกคำตอบ
+           ============================================================== */
+        let listenIdx = 0;
+        let listenScore = 0;
+        let listenAnswered = false;
+
+        function renderListen() {
+          const item = LISTEN_ITEMS[listenIdx];
+          listenAnswered = false;
+          document.getElementById('listenProgress').textContent = 'ข้อที่ ' + (listenIdx + 1) + ' / ' + LISTEN_ITEMS.length;
+          document.getElementById('listenLessonTag').textContent = item.lesson;
+
+          const hintEl = document.getElementById('listenHintText');
+          hintEl.hidden = true;
+          hintEl.innerHTML = 'คำอ่าน: <strong>' + item.reading + '</strong> (' + item.malay + ')';
+
+          const fb = document.getElementById('listenFeedback');
+          fb.className = 'practice-feedback';
+          fb.innerHTML = '';
+
+          document.getElementById('listenNextBtn').hidden = true;
+
+          const optBox = document.getElementById('listenOptions');
+          optBox.innerHTML = '';
+          item.options.forEach(function (text, idx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-label';
+            btn.style.width = '100%';
+            btn.style.textAlign = 'left';
+            btn.textContent = text;
+            btn.addEventListener('click', function () {
+              if (listenAnswered) return;
+              listenAnswered = true;
+              const isCorrect = idx === item.answer;
+              if (isCorrect) listenScore += 1;
+
+              Array.from(optBox.children).forEach(function (child, cIdx) {
+                if (cIdx === item.answer) child.classList.add('is-correct');
+                else if (cIdx === idx && !isCorrect) child.classList.add('is-wrong');
+              });
+
+              fb.className = 'practice-feedback visible ' + (isCorrect ? 'correct' : 'wrong');
+              fb.innerHTML =
+                '<strong class="' + (isCorrect ? 'ok' : 'bad') + '">' +
+                (isCorrect ? '✓ ถูกต้อง' : '✕ ยังไม่ถูกต้อง') +
+                '</strong> · ' +
+                item.malay + ' (' + item.reading + ') — ' + item.explain;
+
+              const nextBtn = document.getElementById('listenNextBtn');
+              nextBtn.hidden = false;
+              nextBtn.textContent = listenIdx === LISTEN_ITEMS.length - 1 ? 'ดูผลคะแนนชุดฟังเสียง' : 'ข้อถัดไป';
+            });
+            optBox.appendChild(btn);
+          });
+        }
+
+        document.getElementById('listenPlayBtn').addEventListener('click', function () {
+          speakMalay(LISTEN_ITEMS[listenIdx].malay, 0.92);
+        });
+        document.getElementById('listenSlowBtn').addEventListener('click', function () {
+          speakMalay(LISTEN_ITEMS[listenIdx].malay, 0.62);
+        });
+        document.getElementById('listenHintBtn').addEventListener('click', function () {
+          const hintEl = document.getElementById('listenHintText');
+          hintEl.hidden = !hintEl.hidden;
+        });
+        document.getElementById('listenNextBtn').addEventListener('click', function () {
+          if (listenIdx < LISTEN_ITEMS.length - 1) {
+            listenIdx += 1;
+            renderListen();
+          } else {
+            if (listenScore > stats.listen) {
+              stats.listen = listenScore;
+              saveStats(stats);
+            }
+            showCompletePopup('จบแบบฝึกฟังเสียงแล้ว', listenScore, LISTEN_ITEMS.length);
+          }
+        });
+        document.getElementById('listenResetBtn').addEventListener('click', function () {
+          listenIdx = 0;
+          listenScore = 0;
+          renderListen();
+        });
+
+        /* ==============================================================
+           โหมดที่ 2: เติมคำในช่องว่าง
+           ============================================================== */
+        let fillIdx = 0;
+        let fillScore = 0;
+        let fillPicked = '';
+        let fillChecked = false;
+
+        function renderFill() {
+          const item = FILL_ITEMS[fillIdx];
+          fillPicked = '';
+          fillChecked = false;
+          document.getElementById('fillProgress').textContent = 'ข้อที่ ' + (fillIdx + 1) + ' / ' + FILL_ITEMS.length;
+          document.getElementById('fillLessonTag').textContent = item.lesson;
+          document.getElementById('fillTranslation').textContent = 'ความหมาย: ' + item.thai;
+
+          const sentEl = document.getElementById('fillSentence');
+          const slotHtml = '<span class="blank-slot" id="fillSlot">______</span>';
+          if (item.customTemplate) {
+            sentEl.innerHTML = item.sentenceParts[0] + slotHtml + item.sentenceParts[1];
+          } else {
+            sentEl.innerHTML = item.before + slotHtml + item.after;
+          }
+
+          const bankEl = document.getElementById('fillBank');
+          bankEl.innerHTML = '';
+          shuffle(item.choices).forEach(function (word) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'word-chip';
+            btn.textContent = word;
+            btn.addEventListener('click', function () {
+              if (fillChecked) return;
+              fillPicked = word;
+              document.getElementById('fillSlot').textContent = word;
+              Array.from(bankEl.children).forEach(function (c) {
+                c.classList.toggle('selected', c === btn);
+              });
+            });
+            bankEl.appendChild(btn);
+          });
+
+          const fb = document.getElementById('fillFeedback');
+          fb.className = 'practice-feedback';
+          fb.innerHTML = '';
+          document.getElementById('fillNextBtn').hidden = true;
+          document.getElementById('fillCheckBtn').hidden = false;
+        }
+
+        document.getElementById('fillCheckBtn').addEventListener('click', function () {
+          if (!fillPicked) {
+            if (window.Swal) {
+              Swal.fire({
+                icon: 'warning',
+                title: 'กรุณาเลือกคำก่อนตรวจ',
+                text: 'แตะคำจากคลังด้านล่างเพื่อเติมลงในช่องว่าง',
+                background: '#FFFEFB',
+                color: '#0D1B2E',
+                confirmButtonColor: '#0D1B2E',
+                customClass: { popup: 'editorial-swal' }
+              });
+            }
+            return;
+          }
+          if (fillChecked) return;
+          fillChecked = true;
+          const item = FILL_ITEMS[fillIdx];
+          const isCorrect = fillPicked === item.answer;
+          if (isCorrect) fillScore += 1;
+
+          const fb = document.getElementById('fillFeedback');
+          fb.className = 'practice-feedback visible ' + (isCorrect ? 'correct' : 'wrong');
+          fb.innerHTML =
+            '<strong class="' + (isCorrect ? 'ok' : 'bad') + '">' +
+            (isCorrect ? '✓ ถูกต้อง' : '✕ คำตอบที่ถูกคือ “' + item.answer + '”') +
+            '</strong> · ' + item.explain;
+
+          document.getElementById('fillCheckBtn').hidden = true;
+          const nextBtn = document.getElementById('fillNextBtn');
+          nextBtn.hidden = false;
+          nextBtn.textContent = fillIdx === FILL_ITEMS.length - 1 ? 'ดูผลคะแนนเติมคำ' : 'ข้อถัดไป';
+        });
+
+        document.getElementById('fillSpeakBtn').addEventListener('click', function () {
+          speakMalay(FILL_ITEMS[fillIdx].full, 0.88);
+        });
+
+        document.getElementById('fillNextBtn').addEventListener('click', function () {
+          if (fillIdx < FILL_ITEMS.length - 1) {
+            fillIdx += 1;
+            renderFill();
+          } else {
+            if (fillScore > stats.fill) {
+              stats.fill = fillScore;
+              saveStats(stats);
+            }
+            showCompletePopup('จบแบบฝึกเติมคำแล้ว', fillScore, FILL_ITEMS.length);
+          }
+        });
+
+        document.getElementById('fillResetBtn').addEventListener('click', function () {
+          fillIdx = 0;
+          fillScore = 0;
+          renderFill();
+        });
+
+        /* ==============================================================
+           โหมดที่ 3: เรียงคำให้เป็นประโยค
+           ============================================================== */
+        let orderIdx = 0;
+        let orderScore = 0;
+        let orderSelected = [];
+        let orderChecked = false;
+        let orderShuffled = [];
+
+        function drawOrderZones() {
+          const dropzone = document.getElementById('orderDropzone');
+          const bankEl = document.getElementById('orderBank');
+          dropzone.innerHTML = '';
+          bankEl.innerHTML = '';
+
+          if (orderSelected.length === 0) {
+            const ph = document.createElement('span');
+            ph.className = 'dropzone-placeholder';
+            ph.textContent = 'คลิกคำจากคลังด้านล่างเพื่อวางที่นี่';
+            dropzone.appendChild(ph);
+          } else {
+            orderSelected.forEach(function (entry, pos) {
+              const chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'word-chip selected';
+              chip.textContent = entry.word;
+              chip.addEventListener('click', function () {
+                if (orderChecked) return;
+                orderSelected.splice(pos, 1);
+                drawOrderZones();
+              });
+              dropzone.appendChild(chip);
+            });
+          }
+
+          orderShuffled.forEach(function (word, idx) {
+            const used = orderSelected.some(function (e) { return e.idx === idx; });
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'word-chip';
+            chip.textContent = word;
+            chip.disabled = used || orderChecked;
+            chip.addEventListener('click', function () {
+              if (orderChecked || used) return;
+              orderSelected.push({ word: word, idx: idx });
+              drawOrderZones();
+            });
+            bankEl.appendChild(chip);
+          });
+        }
+
+        function renderOrder() {
+          const item = ORDER_ITEMS[orderIdx];
+          orderSelected = [];
+          orderChecked = false;
+          orderShuffled = shuffle(item.target);
+
+          document.getElementById('orderProgress').textContent = 'ข้อที่ ' + (orderIdx + 1) + ' / ' + ORDER_ITEMS.length;
+          document.getElementById('orderLessonTag').textContent = item.lesson;
+          document.getElementById('orderPrompt').textContent = 'เรียงประโยค: “' + item.thai + '”';
+
+          const fb = document.getElementById('orderFeedback');
+          fb.className = 'practice-feedback';
+          fb.innerHTML = '';
+          document.getElementById('orderNextBtn').hidden = true;
+          document.getElementById('orderCheckBtn').hidden = false;
+
+          drawOrderZones();
+        }
+
+        document.getElementById('orderClearBtn').addEventListener('click', function () {
+          if (orderChecked) return;
+          orderSelected = [];
+          drawOrderZones();
+        });
+
+        document.getElementById('orderSpeakBtn').addEventListener('click', function () {
+          speakMalay(ORDER_ITEMS[orderIdx].full, 0.85);
+        });
+
+        document.getElementById('orderCheckBtn').addEventListener('click', function () {
+          const item = ORDER_ITEMS[orderIdx];
+          if (orderSelected.length < item.target.length) {
+            if (window.Swal) {
+              Swal.fire({
+                icon: 'warning',
+                title: 'ยังเรียงคำไม่ครบ',
+                text: 'กรุณาคลิกเลือกคำทั้งหมดให้ครบ ' + item.target.length + ' คำ',
+                background: '#FFFEFB',
+                color: '#0D1B2E',
+                confirmButtonColor: '#0D1B2E',
+                customClass: { popup: 'editorial-swal' }
+              });
+            }
+            return;
+          }
+          orderChecked = true;
+          const userSent = orderSelected.map(function (e) { return e.word; }).join(' ');
+          const correctSent = item.target.join(' ');
+          const isCorrect = userSent === correctSent;
+          if (isCorrect) orderScore += 1;
+
+          const fb = document.getElementById('orderFeedback');
+          fb.className = 'practice-feedback visible ' + (isCorrect ? 'correct' : 'wrong');
+          fb.innerHTML =
+            '<strong class="' + (isCorrect ? 'ok' : 'bad') + '">' +
+            (isCorrect ? '✓ เรียงประโยคถูกต้อง' : '✕ ลำดับที่ถูกคือ: ' + correctSent) +
+            '</strong> · ' + item.explain;
+
+          document.getElementById('orderCheckBtn').hidden = true;
+          const nextBtn = document.getElementById('orderNextBtn');
+          nextBtn.hidden = false;
+          nextBtn.textContent = orderIdx === ORDER_ITEMS.length - 1 ? 'ดูผลคะแนนเรียงคำ' : 'ข้อถัดไป';
+          drawOrderZones();
+        });
+
+        document.getElementById('orderNextBtn').addEventListener('click', function () {
+          if (orderIdx < ORDER_ITEMS.length - 1) {
+            orderIdx += 1;
+            renderOrder();
+          } else {
+            if (orderScore > stats.order) {
+              stats.order = orderScore;
+              saveStats(stats);
+            }
+            showCompletePopup('จบแบบฝึกเรียงคำแล้ว', orderScore, ORDER_ITEMS.length);
+          }
+        });
+
+        /* ==============================================================
+           โหมดที่ 4: แฟลชการ์ดพร้อมเสียง
+           ============================================================== */
+        let fcIdx = 0;
+        const fcInner = document.getElementById('flashcardInner');
+
+        function renderFlashcard() {
+          const card = FLASHCARDS[fcIdx];
+          fcInner.classList.remove('flipped');
+          document.getElementById('fcProgress').textContent = 'การ์ด ' + (fcIdx + 1) + ' / ' + FLASHCARDS.length;
+          document.getElementById('fcLessonTag').textContent = card.lesson;
+          document.getElementById('fcMalay').textContent = card.malay;
+          document.getElementById('fcThai').textContent = card.thai;
+          document.getElementById('fcReading').textContent = card.reading;
+          document.getElementById('fcExample').textContent = 'ตัวอย่าง: ' + card.example;
+        }
+
+        fcInner.addEventListener('click', function (e) {
+          if (e.target.closest('#fcSpeakBtn')) return;
+          fcInner.classList.toggle('flipped');
+        });
+        fcInner.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            fcInner.classList.toggle('flipped');
+          }
+        });
+        document.getElementById('fcSpeakBtn').addEventListener('click', function (e) {
+          e.stopPropagation();
+          speakMalay(FLASHCARDS[fcIdx].malay, 0.88);
+        });
+        document.getElementById('fcPrevBtn').addEventListener('click', function () {
+          fcIdx = (fcIdx - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+          renderFlashcard();
+        });
+        document.getElementById('fcNextBtn').addEventListener('click', function () {
+          fcIdx = (fcIdx + 1) % FLASHCARDS.length;
+          renderFlashcard();
+        });
+        document.getElementById('fcShuffleBtn').addEventListener('click', function () {
+          FLASHCARDS = shuffle(FLASHCARDS);
+          fcIdx = 0;
+          renderFlashcard();
+        });
+
+        // เริ่มต้นทั้ง 4 โหมด
+        renderListen();
+        renderFill();
+        renderOrder();
+        renderFlashcard();
+      })();
+    </script>
+  </body>
+</html>

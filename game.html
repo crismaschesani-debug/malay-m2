@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เกมคำศัพท์ — จับคู่ภาษามลายู ม.2</title>
+    <meta
+      name="description"
+      content="เกมจับคู่คำศัพท์ภาษามลายู–ภาษาไทย จำนวน 6 คู่ จากบทเรียนที่ 1–3 ชั้นมัธยมศึกษาปีที่ 2 พร้อมนับจำนวนครั้งและสรุปผลคะแนน"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลักที่ใช้ร่วมกันทุกหน้า -->
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="register.js?v=5"></script>
+    <script>
+      if (window.MalayRegistration) {
+        window.MalayRegistration.requireRegistration('game.html' + (window.location.search || ''));
+      }
+    </script>
+
+    <!-- ดาวน์โหลด SweetAlert2 ผ่าน CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html" class="active" aria-current="page">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="index.html" class="btn btn-outline btn-sm nav-cta">กลับหน้าแรก</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html" class="active" aria-current="page">เกมคำศัพท์</a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <!-- ส่วนหัวหน้าเกม -->
+        <header class="lesson-header">
+          <div class="meta-line tabular-nums">
+            <span>กิจกรรมทบทวนคำศัพท์</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">จำนวน 6 คู่ (12 การ์ด)</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-muted">รวบรวมจากบทที่ 1–3</span>
+          </div>
+
+          <h1 class="lesson-title">เกมจับคู่คำศัพท์ภาษามลายู–ไทย</h1>
+          <p class="lesson-malay-title">Permainan Padanan Kata Bahasa Melayu</p>
+          <p class="lesson-lead">
+            แตะเลือกการ์ดคำศัพท์ภาษามลายูคู่กับคำแปลภาษาไทยที่ถูกต้องให้ครบทั้ง 6 คู่
+            หากจับคู่ถูกการ์ดจะล็อกเป็นสีทอง หากไม่ตรงกันระบบจะแจ้งเตือนให้ลองเลือกใหม่อีกครั้ง
+          </p>
+        </header>
+
+        <!-- แถบคะแนนและจำนวนครั้งที่เปิด -->
+        <section class="game-toolbar" aria-label="สถานะเกม">
+          <div class="game-stats">
+            <div class="game-stat-item">
+              <span class="game-stat-label">คะแนนที่จับคู่ได้</span>
+              <span class="game-stat-value tabular-nums" id="scoreCount">0 / 6 คู่</span>
+            </div>
+            <div class="game-stat-item">
+              <span class="game-stat-label">จำนวนครั้งที่เปิด</span>
+              <span class="game-stat-value tabular-nums" id="attemptsCount">0 ครั้ง</span>
+            </div>
+            <div class="game-stat-item">
+              <span class="game-stat-label">สถิติดีที่สุด</span>
+              <span class="game-stat-value tabular-nums" id="bestScore">-</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="restartBtn">
+            เริ่มเกมใหม่
+          </button>
+        </section>
+
+        <!-- แถบแจ้งเตือนสถานะสั้นๆ ระหว่างเล่น -->
+        <div class="game-status-banner" id="gameMessage" role="status" aria-live="polite">
+          เลือกการ์ดใบแรกเพื่อเริ่มจับคู่คำศัพท์ภาษามลายูกับความหมายภาษาไทย
+        </div>
+
+        <!-- กระดานการ์ดคำศัพท์ 6 คู่ (12 ใบ) -->
+        <section class="game-grid" id="gameGrid" aria-label="กระดานจับคู่คำศัพท์"></section>
+
+        <!-- ปุ่มนำทางด้านล่าง -->
+        <nav class="lesson-nav" aria-label="นำทางระหว่างบทเรียน">
+          <a href="quiz.html" class="btn btn-ghost">ย้อนกลับแบบทดสอบ</a>
+          <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
+          <a href="lesson1.html" class="btn btn-outline">ทบทวนบทที่ 1</a>
+        </nav>
+      </div>
+    </main>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>เกมจับคู่คำศัพท์ทบทวนเนื้อหาบทที่ 1–3</div>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // คีย์สำหรับบันทึกสถิติจำนวนครั้งที่ดีที่สุดใน localStorage
+        const BEST_ATTEMPTS_KEY = 'malay_m2_game_best';
+
+        // ชุดคำศัพท์ 6 คู่ จากบทเรียนที่ 1–3
+        const VOCAB_PAIRS = [
+          { id: 1, malay: 'Selamat pagi', thai: 'สวัสดีตอนเช้า', lesson: 'บทที่ 1' },
+          { id: 2, malay: 'Terima kasih', thai: 'ขอบคุณ', lesson: 'บทที่ 1' },
+          { id: 3, malay: 'Keluarga', thai: 'ครอบครัว', lesson: 'บทที่ 2' },
+          { id: 4, malay: 'Kakak', thai: 'พี่สาว', lesson: 'บทที่ 2' },
+          { id: 5, malay: 'Berapa harganya?', thai: 'ราคาเท่าไร', lesson: 'บทที่ 3' },
+          { id: 6, malay: 'Sepuluh', thai: 'สิบ (10)', lesson: 'บทที่ 3' }
+        ];
+
+        const gameGrid = document.getElementById('gameGrid');
+        const scoreCountEl = document.getElementById('scoreCount');
+        const attemptsCountEl = document.getElementById('attemptsCount');
+        const bestScoreEl = document.getElementById('bestScore');
+        const gameMessageEl = document.getElementById('gameMessage');
+        const restartBtn = document.getElementById('restartBtn');
+
+        let firstCard = null;
+        let lockBoard = false;
+        let matchedPairs = 0;
+        let attempts = 0;
+
+        // จัดการเมนูมือถือ
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        // สลับตำแหน่งการ์ดแบบ Fisher-Yates
+        function shuffle(items) {
+          const array = items.slice();
+          for (let i = array.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const temp = array[i];
+            array[i] = array[j];
+            array[j] = temp;
+          }
+          return array;
+        }
+
+        // แสดงสถิติดีที่สุดจาก localStorage
+        function renderBestScore() {
+          const saved = Number(localStorage.getItem(BEST_ATTEMPTS_KEY));
+          if (bestScoreEl) {
+            bestScoreEl.textContent = saved > 0 ? saved + ' ครั้ง' : '-';
+          }
+        }
+
+        // อัปเดตข้อความสถานะสั้นๆ ด้านบนกระดาน
+        function setStatusMessage(text, type) {
+          if (!gameMessageEl) return;
+          gameMessageEl.className = 'game-status-banner';
+          if (type === 'match') {
+            gameMessageEl.classList.add('is-match');
+          } else if (type === 'error') {
+            gameMessageEl.classList.add('is-error');
+          }
+          gameMessageEl.textContent = text;
+        }
+
+        function updateCounters() {
+          if (scoreCountEl) {
+            scoreCountEl.textContent = matchedPairs + ' / ' + VOCAB_PAIRS.length + ' คู่';
+          }
+          if (attemptsCountEl) {
+            attemptsCountEl.textContent = attempts + ' ครั้ง';
+          }
+        }
+
+        // สร้างการ์ดทั้งหมด 12 ใบแบบสุ่มตำแหน่ง
+        function initGame() {
+          firstCard = null;
+          lockBoard = false;
+          matchedPairs = 0;
+          attempts = 0;
+          updateCounters();
+          renderBestScore();
+          setStatusMessage('เลือกการ์ดใบแรกเพื่อเริ่มจับคู่คำศัพท์ภาษามลายูกับความหมายภาษาไทย', '');
+
+          const cardsData = [];
+          VOCAB_PAIRS.forEach(function (pair) {
+            cardsData.push({
+              pairId: pair.id,
+              lang: 'malay',
+              langLabel: 'ภาษามลายู · ' + pair.lesson,
+              text: pair.malay
+            });
+            cardsData.push({
+              pairId: pair.id,
+              lang: 'thai',
+              langLabel: 'ความหมายภาษาไทย',
+              text: pair.thai
+            });
+          });
+
+          const shuffledCards = shuffle(cardsData);
+          if (!gameGrid) return;
+          gameGrid.innerHTML = '';
+
+          shuffledCards.forEach(function (item) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'match-card';
+            btn.setAttribute('data-pair-id', String(item.pairId));
+            btn.setAttribute('data-lang', item.lang);
+            btn.setAttribute('aria-pressed', 'false');
+
+            const langSpan = document.createElement('span');
+            langSpan.className = 'match-card-lang';
+            langSpan.textContent = item.langLabel;
+
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'match-card-word';
+            wordSpan.textContent = item.text;
+
+            const stateSpan = document.createElement('span');
+            stateSpan.className = 'match-card-state';
+            stateSpan.textContent = '';
+
+            btn.appendChild(langSpan);
+            btn.appendChild(wordSpan);
+            btn.appendChild(stateSpan);
+
+            btn.addEventListener('click', function () {
+              handleCardClick(btn);
+            });
+
+            gameGrid.appendChild(btn);
+          });
+        }
+
+        // แสดงผลสรุปเมื่อจับคู่ครบทั้ง 6 คู่
+        function handleGameComplete() {
+          const prevBest = Number(localStorage.getItem(BEST_ATTEMPTS_KEY));
+          if (!prevBest || attempts < prevBest) {
+            localStorage.setItem(BEST_ATTEMPTS_KEY, String(attempts));
+          }
+          renderBestScore();
+          setStatusMessage('ยินดีด้วย คุณจับคู่ครบทั้ง 6 คู่แล้ว ใช้ทั้งหมด ' + attempts + ' ครั้ง', 'match');
+
+          if (window.Swal) {
+            Swal.fire({
+              icon: 'success',
+              title: 'จับคู่ครบทั้ง 6 คู่แล้ว',
+              text: 'ยอดเยี่ยมมาก คุณเปิดจับคู่ทั้งหมด ' + attempts + ' ครั้ง',
+              background: '#FFFEFB',
+              color: '#0D1B2E',
+              confirmButtonColor: '#0D1B2E',
+              confirmButtonText: 'เล่นอีกครั้ง',
+              showDenyButton: true,
+              denyButtonText: 'กลับหน้าแรก',
+              denyButtonColor: '#D4B475',
+              customClass: { popup: 'editorial-swal' }
+            }).then(function (result) {
+              if (result.isDenied) {
+                window.location.href = 'index.html';
+              } else if (result.isConfirmed) {
+                initGame();
+              }
+            });
+          }
+        }
+
+        // จัดการการกดเลือกการ์ด
+        function handleCardClick(cardEl) {
+          if (lockBoard) return;
+          if (cardEl.classList.contains('is-matched')) return;
+
+          // กดซ้ำการ์ดเดิมเพื่อยกเลิกการเลือก
+          if (cardEl === firstCard) {
+            cardEl.classList.remove('is-selected');
+            cardEl.setAttribute('aria-pressed', 'false');
+            firstCard = null;
+            setStatusMessage('ยกเลิกการเลือกแล้ว กรุณาเลือกการ์ดใหม่', '');
+            return;
+          }
+
+          cardEl.classList.add('is-selected');
+          cardEl.setAttribute('aria-pressed', 'true');
+
+          if (!firstCard) {
+            firstCard = cardEl;
+            setStatusMessage('เลือกการ์ดคู่ที่ต้องการจับกับใบนี้', '');
+            return;
+          }
+
+          const secondCard = cardEl;
+          attempts += 1;
+          updateCounters();
+
+          const samePair = firstCard.getAttribute('data-pair-id') === secondCard.getAttribute('data-pair-id');
+          const diffLang = firstCard.getAttribute('data-lang') !== secondCard.getAttribute('data-lang');
+
+          if (samePair && diffLang) {
+            // จับคู่ถูกต้อง ล็อกสีทองและเพิ่มคะแนน
+            firstCard.classList.remove('is-selected');
+            secondCard.classList.remove('is-selected');
+            firstCard.classList.add('is-matched');
+            secondCard.classList.add('is-matched');
+            firstCard.disabled = true;
+            secondCard.disabled = true;
+
+            const state1 = firstCard.querySelector('.match-card-state');
+            const state2 = secondCard.querySelector('.match-card-state');
+            if (state1) state1.textContent = '✓ จับคู่ถูกต้อง';
+            if (state2) state2.textContent = '✓ จับคู่ถูกต้อง';
+
+            matchedPairs += 1;
+            updateCounters();
+            firstCard = null;
+
+            if (matchedPairs === VOCAB_PAIRS.length) {
+              setTimeout(handleGameComplete, 260);
+            } else {
+              setStatusMessage('จับคู่ถูกต้อง +1 คะแนน เหลืออีก ' + (VOCAB_PAIRS.length - matchedPairs) + ' คู่', 'match');
+            }
+          } else {
+            // จับคู่ผิด แจ้งเตือนสั้นๆ แล้วรีเซ็ตการเลือก
+            lockBoard = true;
+            firstCard.classList.remove('is-selected');
+            secondCard.classList.remove('is-selected');
+            firstCard.classList.add('is-wrong');
+            secondCard.classList.add('is-wrong');
+            setStatusMessage('ยังไม่ตรงกัน ลองสังเกตความหมายและจับคู่อีกครั้ง', 'error');
+
+            const cardA = firstCard;
+            const cardB = secondCard;
+            firstCard = null;
+
+            setTimeout(function () {
+              cardA.classList.remove('is-wrong');
+              cardB.classList.remove('is-wrong');
+              cardA.setAttribute('aria-pressed', 'false');
+              cardB.setAttribute('aria-pressed', 'false');
+              lockBoard = false;
+            }, 680);
+          }
+        }
+
+        if (restartBtn) {
+          restartBtn.addEventListener('click', initGame);
+        }
+
+        initGame();
+      })();
+    </script>
+  </body>
+</html>

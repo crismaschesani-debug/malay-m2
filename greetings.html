@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เอกสารประกอบการเรียนรู้: การทักทาย — ภาษามลายู ม.2</title>
+    <meta
+      name="description"
+      content="ใบความรู้และใบงานโต้ตอบเรื่องการทักทายและแนะนำตัว ภาษามลายู ชั้น ม.2 พร้อมตารางคำอ่าน เสียงอ่าน และแบบฝึกเติมบทสนทนาแบบเลือกคำตอบ"
+    />
+
+    <!-- Google Fonts: Noto Serif Thai & IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ไฟล์สไตล์หลัก -->
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="register.js?v=5"></script>
+    <script>
+      if (window.MalayRegistration) {
+        window.MalayRegistration.requireRegistration('greetings.html');
+      }
+    </script>
+    <script src="greetings-data.js?v=1"></script>
+  </head>
+  <body>
+    <!-- แถบเมนูนำทางด้านบน -->
+    <header class="site-header no-print">
+      <div class="container">
+        <nav class="nav-bar" aria-label="เมนูหลัก">
+          <a href="index.html" class="brand-mark">ภาษามลายู ม.2</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="lesson1.html">บทที่ 1</a></li>
+            <li><a href="lesson2.html">บทที่ 2</a></li>
+            <li><a href="lesson3.html">บทที่ 3</a></li>
+            <li><a href="practice.html">แบบฝึกหัด</a></li>
+            <li><a href="quiz.html">แบบทดสอบ</a></li>
+            <li><a href="game.html">เกมคำศัพท์</a></li>
+            <li><a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a></li>
+          </ul>
+
+          <a href="lesson1.html" class="btn btn-outline btn-sm nav-cta">กลับบทที่ 1</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="lesson1.html">บทที่ 1 · การทักทายและแนะนำตัว</a>
+        <a href="greetings.html" class="active" aria-current="page">เอกสารประกอบ · การทักทาย</a>
+        <a href="lesson2.html">บทที่ 2 · ครอบครัวและชีวิตประจำวัน</a>
+        <a href="lesson3.html">บทที่ 3 · ตัวเลข เวลา และการซื้อขาย</a>
+        <a href="practice.html">แบบฝึกหัดหลากหลายรูปแบบ</a>
+        <a href="quiz.html">แบบทดสอบก่อนเรียน–หลังเรียน</a>
+        <a href="game.html">เกมคำศัพท์</a>
+        <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container-narrow">
+        <!-- แถบแสดงผู้เรียนที่ลงทะเบียน -->
+        <div class="student-ribbon no-print" id="studentRibbon" hidden></div>
+
+        <!-- หัวเอกสารประกอบการเรียนรู้ (รองรับการพิมพ์เป็นใบงาน A4) -->
+        <header class="sheet-header">
+          <div class="sheet-header-top">
+            <div class="meta-line">
+              <span>เอกสารประกอบการเรียนรู้</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>หน่วยที่ 1</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span class="meta-muted">ใบความรู้และแบบฝึกเติมบทสนทนา</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm no-print" id="printSheetBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>พิมพ์เอกสาร / PDF</span>
+            </button>
+          </div>
+
+          <h1 class="lesson-title">การทักทายและแนะนำตัว</h1>
+          <p class="lesson-malay-title">Lembaran Pembelajaran · Ucapan Salam dan Memperkenalkan Diri</p>
+
+          <!-- ข้อมูลผู้เรียนบนหัวใบงาน -->
+          <div class="worksheet-student-grid" id="worksheetStudentGrid">
+            <div><span class="ws-label">ชื่อ–นามสกุล</span> <strong id="wsName">—</strong></div>
+            <div><span class="ws-label">ระดับชั้น / ห้อง</span> <strong id="wsClass">—</strong></div>
+            <div><span class="ws-label">เลขที่</span> <strong id="wsNumber" class="tabular-nums">—</strong></div>
+            <div><span class="ws-label">คะแนนล่าสุด</span> <strong id="wsBestScore" class="tabular-nums">ยังไม่มีผลคะแนน</strong></div>
+          </div>
+
+          <div class="sheet-objectives">
+            <h2 class="sheet-objectives-title">จุดประสงค์การเรียนรู้</h2>
+            <ul>
+              <li>เลือกใช้คำทักทายภาษามลายูได้ตรงตามช่วงเวลา (เช้า เที่ยง บ่าย/เย็น และกลางคืน)</li>
+              <li>ตอบคำถามสารทุกข์สุกดิบ แนะนำชื่อ และกล่าวขอบคุณ–ขอโทษได้อย่างสุภาพ</li>
+              <li>เติมบทสนทนาโต้ตอบในสถานการณ์จริงได้ถูกต้องอย่างน้อย 6 จาก 8 ช่อง (75%)</li>
+            </ul>
+          </div>
+        </header>
+
+        <!-- ส่วนที่ 1: ใบความรู้สรุปคำทักทายตามช่วงเวลา -->
+        <section class="lesson-section" aria-labelledby="sheet-time-heading">
+          <div class="sheet-section-head">
+            <div>
+              <p class="sheet-part-kicker">ส่วนที่ 1 · ใบความรู้สรุป</p>
+              <h2 id="sheet-time-heading" class="lesson-section-title">การทักทายตามช่วงเวลา</h2>
+            </div>
+          </div>
+
+          <div class="greeting-time-grid" id="timeGreetingsGrid"></div>
+        </section>
+
+        <!-- ส่วนที่ 1 (ต่อ): สำนวนสุภาพและการแนะนำตัว -->
+        <section class="lesson-section" aria-labelledby="sheet-phrases-heading">
+          <h2 id="sheet-phrases-heading" class="lesson-section-title">สำนวนสุภาพและการแนะนำตัวที่พบบ่อย</h2>
+          <div class="table-scroll">
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th style="width: 28%;">คำ / ประโยคมลายู</th>
+                  <th style="width: 25%;">คำอ่านภาษาไทย</th>
+                  <th style="width: 20%;">ความหมาย</th>
+                  <th style="width: 19%;">การใช้ในสถานการณ์</th>
+                  <th style="width: 8%;" class="no-print">เสียง</th>
+                </tr>
+              </thead>
+              <tbody id="politePhrasesBody"></tbody>
+            </table>
+          </div>
+
+          <div class="note-card" style="margin-top: 22px;">
+            <h3 class="note-label">เคล็ดลับการจำโครงสร้างประโยค</h3>
+            <ul class="note-list">
+              <li>คำว่า <strong>Selamat + ช่วงเวลา</strong> ใช้ทักทายตามเวลาเสมอ เช่น pagi (เช้า), tengah hari (เที่ยง), petang (บ่าย/เย็น), malam (กลางคืน)</li>
+              <li>หากได้ยินคำถาม <strong>Apa khabar?</strong> ให้ตอบอย่างสุภาพด้วย <strong>Khabar baik, terima kasih.</strong></li>
+              <li>เมื่อมีผู้กล่าว <strong>Terima kasih</strong> (ขอบคุณ) ควรตอบกลับว่า <strong>Sama-sama</strong> (ด้วยความยินดี / ไม่เป็นไร)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ส่วนที่ 2: แบบฝึกเติมบทสนทนาโต้ตอบแบบเลือกคำตอบ -->
+        <section class="lesson-section" id="dialogue-exercise" aria-labelledby="sheet-exercise-heading">
+          <div class="sheet-section-head">
+            <div>
+              <p class="sheet-part-kicker">ส่วนที่ 2 · แบบฝึกปฏิบัติ</p>
+              <h2 id="sheet-exercise-heading" class="lesson-section-title">เติมบทสนทนาโต้ตอบแบบเลือกคำตอบ</h2>
+              <p class="section-desc">
+                เลือกคำตอบที่เหมาะสมที่สุดในแต่ละข้อเพื่อเติมลงในช่องว่างของบทสนทนาให้สมบูรณ์ ครบทั้ง 3 สถานการณ์ (8 ช่องว่าง)
+              </p>
+            </div>
+            <div class="sheet-progress-pill tabular-nums" id="sheetAnsweredCounter">
+              ตอบแล้ว 0 / 8 ช่อง
+            </div>
+          </div>
+
+          <!-- แถบแจ้งเตือนหากยังเลือกไม่ครบ หรือสรุปคะแนนหลังตรวจ -->
+          <div class="sheet-alert" id="sheetAlertBanner" role="status" hidden></div>
+
+          <div class="sheet-summary-banner" id="sheetSummaryBanner" hidden>
+            <div>
+              <div class="sheet-summary-kicker" id="sheetSummaryKicker">ผลการตรวจคำตอบ</div>
+              <div class="sheet-summary-score tabular-nums" id="sheetSummaryScore">ได้ 0 / 8 คะแนน (0%)</div>
+              <p class="sheet-summary-note" id="sheetSummaryNote"></p>
+            </div>
+            <a href="lesson1.html" class="btn btn-outline btn-sm no-print">กลับไปทบทวนบทที่ 1</a>
+          </div>
+
+          <!-- กล่องสถานการณ์บทสนทนา -->
+          <div id="scenariosContainer" class="scenarios-stack"></div>
+
+          <!-- แถบปุ่มตรวจคำตอบ / แสดงเฉลย / ทำใหม่ -->
+          <div class="sheet-actions no-print">
+            <button type="button" class="btn btn-primary" id="checkDialoguesBtn">
+              ตรวจคำตอบทั้งหมด
+            </button>
+            <button type="button" class="btn btn-outline" id="revealAnswersBtn">
+              แสดงเฉลยและคำอธิบาย
+            </button>
+            <button type="button" class="btn btn-ghost" id="resetDialoguesBtn">
+              ทำใหม่อีกครั้ง
+            </button>
+          </div>
+        </section>
+
+        <!-- นำทางด้านล่าง -->
+        <nav class="lesson-nav no-print" aria-label="นำทางเอกสารประกอบการเรียนรู้">
+          <a href="lesson1.html" class="btn btn-ghost">กลับบทที่ 1</a>
+          <a href="index.html" class="btn btn-ghost">กลับหน้าแรก</a>
+          <a href="practice.html" class="btn btn-outline">ไปหน้าแบบฝึกหัดอื่น</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">รายวิชาภาษามลายู ชั้นมัธยมศึกษาปีที่ 2</div>
+            <div>จัดทำโดย นางสาว คริสมาส ทองประทุม</div>
+            <div>ชั้นปีที่4 สาขาการสอนภาษามลายูและเทคโนโลยีการศึกษา คณะศึกษาศาสตร์ มหาลัยฟาฏอนี</div>
+            <div>เอกสารประกอบการเรียนรู้ · บทที่ 1 การทักทายและแนะนำตัว</div>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="lesson1.html">บทที่ 1</a>
+            <a href="greetings.html">เอกสารการทักทาย</a>
+            <a href="lesson2.html">บทที่ 2</a>
+            <a href="lesson3.html">บทที่ 3</a>
+            <a href="practice.html">แบบฝึกหัด</a>
+            <a href="quiz.html">แบบทดสอบ</a>
+            <a href="game.html">เกมคำศัพท์</a>
+            <a href="certificate.html">ดาวน์โหลดเกียรติบัตร</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const reg = window.MalayRegistration;
+        const sheet = window.MalayGreetingsSheet;
+        if (!sheet) return;
+
+        // เมนูมือถือ
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        // แสดงแถบชื่อผู้เรียนและกรอกหัวใบงานอัตโนมัติ
+        const profile = reg ? reg.getProfile() : null;
+        if (reg && profile) {
+          reg.renderLessonStudentRibbon('studentRibbon', profile);
+          document.getElementById('wsName').textContent = profile.fullName;
+          document.getElementById('wsClass').textContent = profile.classroom;
+          document.getElementById('wsNumber').textContent = profile.studentNumber;
+        }
+
+        function readBestScore() {
+          try {
+            const raw = localStorage.getItem(sheet.SCORE_STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            return parsed && typeof parsed.score === 'number' ? parsed : null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function renderBestScore() {
+          const best = readBestScore();
+          const el = document.getElementById('wsBestScore');
+          if (!el) return;
+          el.textContent = best
+            ? best.score + ' / ' + best.total + ' คะแนน (' + best.percent + '%)'
+            : 'ยังไม่มีผลคะแนน';
+        }
+        renderBestScore();
+
+        // ปุ่มพิมพ์เอกสาร
+        const printBtn = document.getElementById('printSheetBtn');
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            window.print();
+          });
+        }
+
+        // ฟังก์ชันอ่านออกเสียงภาษามลายูด้วย Web Speech API
+        function speakMalay(text) {
+          if (!text || !('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ms-MY';
+          utter.rate = 0.88;
+          window.speechSynthesis.speak(utter);
+        }
+
+        // ส่วนที่ 1: เรนเดอร์การ์ดคำทักทายตามช่วงเวลา
+        const timeGrid = document.getElementById('timeGreetingsGrid');
+        if (timeGrid) {
+          sheet.TIME_GREETINGS.forEach(function (item) {
+            const card = document.createElement('article');
+            card.className = 'greeting-time-card';
+
+            const period = document.createElement('div');
+            period.className = 'greeting-period tabular-nums';
+            period.textContent = item.period;
+
+            const malay = document.createElement('h3');
+            malay.className = 'greeting-malay';
+            malay.textContent = item.malay;
+
+            const reading = document.createElement('p');
+            reading.className = 'greeting-reading';
+            reading.textContent = item.reading;
+
+            const thai = document.createElement('p');
+            thai.className = 'greeting-thai';
+            thai.textContent = item.thai;
+
+            const note = document.createElement('p');
+            note.className = 'greeting-note';
+            note.textContent = item.note;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'speak-btn no-print';
+            btn.textContent = 'ฟังเสียง';
+            btn.addEventListener('click', function () {
+              speakMalay(item.malay);
+            });
+
+            card.appendChild(period);
+            card.appendChild(malay);
+            card.appendChild(reading);
+            card.appendChild(thai);
+            card.appendChild(note);
+            card.appendChild(btn);
+            timeGrid.appendChild(card);
+          });
+        }
+
+        // ส่วนที่ 1: เรนเดอร์ตารางสำนวนสุภาพ
+        const phrasesBody = document.getElementById('politePhrasesBody');
+        if (phrasesBody) {
+          sheet.POLITE_PHRASES.forEach(function (item) {
+            const tr = document.createElement('tr');
+
+            const tdMs = document.createElement('td');
+            tdMs.className = 'word-malay';
+            tdMs.textContent = item.malay;
+
+            const tdRead = document.createElement('td');
+            tdRead.className = 'word-reading';
+            tdRead.textContent = item.reading;
+
+            const tdTh = document.createElement('td');
+            tdTh.className = 'word-thai';
+            tdTh.textContent = item.thai;
+
+            const tdUsage = document.createElement('td');
+            tdUsage.className = 'word-usage';
+            tdUsage.textContent = item.usage;
+
+            const tdAudio = document.createElement('td');
+            tdAudio.className = 'no-print';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'speak-btn';
+            btn.textContent = 'ฟัง';
+            btn.addEventListener('click', function () {
+              speakMalay(item.malay.replace(/\.\.\./g, ''));
+            });
+            tdAudio.appendChild(btn);
+
+            tr.appendChild(tdMs);
+            tr.appendChild(tdRead);
+            tr.appendChild(tdTh);
+            tr.appendChild(tdUsage);
+            tr.appendChild(tdAudio);
+            phrasesBody.appendChild(tr);
+          });
+        }
+
+        // ส่วนที่ 2: แบบฝึกเติมบทสนทนาโต้ตอบแบบเลือกคำตอบ
+        const selectedAnswers = {};
+        let isGraded = false;
+        const interactiveTurns = sheet.getInteractiveTurns();
+        const totalBlanks = interactiveTurns.length;
+        const scenariosContainer = document.getElementById('scenariosContainer');
+        const counterEl = document.getElementById('sheetAnsweredCounter');
+        const alertBanner = document.getElementById('sheetAlertBanner');
+        const summaryBanner = document.getElementById('sheetSummaryBanner');
+        const summaryKicker = document.getElementById('sheetSummaryKicker');
+        const summaryScore = document.getElementById('sheetSummaryScore');
+        const summaryNote = document.getElementById('sheetSummaryNote');
+
+        function updateCounter() {
+          let answered = 0;
+          interactiveTurns.forEach(function (t) {
+            if (selectedAnswers[t.blankId]) answered += 1;
+          });
+          if (counterEl) {
+            counterEl.textContent = 'ตอบแล้ว ' + answered + ' / ' + totalBlanks + ' ช่อง';
+          }
+        }
+
+        function getOptionText(turn, optId) {
+          const found = turn.options.find(function (o) {
+            return o.id === optId;
+          });
+          return found ? found.text : '';
+        }
+
+        function buildScenarioLine(turn) {
+          if (turn.isStatic) {
+            return turn.before;
+          }
+          const chosen = selectedAnswers[turn.blankId];
+          const fill = chosen ? getOptionText(turn, chosen) : '...';
+          return turn.before + fill + turn.after;
+        }
+
+        function renderScenarios(gradedResult) {
+          if (!scenariosContainer) return;
+          scenariosContainer.textContent = '';
+
+          let questionNo = 0;
+          sheet.DIALOGUE_SCENARIOS.forEach(function (scenario) {
+            const card = document.createElement('article');
+            card.className = 'scenario-card';
+            card.id = scenario.id;
+
+            const head = document.createElement('div');
+            head.className = 'scenario-head';
+
+            const headCopy = document.createElement('div');
+            const title = document.createElement('h3');
+            title.className = 'scenario-title';
+            title.textContent = scenario.title;
+            const ctx = document.createElement('p');
+            ctx.className = 'scenario-context';
+            ctx.textContent = scenario.context;
+            headCopy.appendChild(title);
+            headCopy.appendChild(ctx);
+
+            const listenBtn = document.createElement('button');
+            listenBtn.type = 'button';
+            listenBtn.className = 'speak-btn no-print';
+            listenBtn.textContent = 'ฟังบทสนทนา';
+            listenBtn.addEventListener('click', function () {
+              const fullLines = scenario.turns
+                .map(function (t) {
+                  if (t.isStatic) return t.before;
+                  const fill = selectedAnswers[t.blankId]
+                    ? getOptionText(t, selectedAnswers[t.blankId])
+                    : getOptionText(t, t.correct);
+                  return (t.before + fill + t.after).replace(/\s+/g, ' ').trim();
+                })
+                .join('. ');
+              speakMalay(fullLines);
+            });
+
+            head.appendChild(headCopy);
+            head.appendChild(listenBtn);
+            card.appendChild(head);
+
+            const turnsWrap = document.createElement('div');
+            turnsWrap.className = 'scenario-turns';
+
+            scenario.turns.forEach(function (turn) {
+              const row = document.createElement('div');
+              row.className = 'scenario-turn';
+              if (!turn.isStatic) {
+                questionNo += 1;
+                row.id = 'turn-' + turn.blankId;
+              }
+
+              const speakerCol = document.createElement('div');
+              speakerCol.className = 'speaker-name';
+              speakerCol.textContent = turn.speaker;
+              if (!turn.isStatic) {
+                const qTag = document.createElement('span');
+                qTag.className = 'turn-q-num tabular-nums';
+                qTag.textContent = 'ช่องที่ ' + questionNo;
+                speakerCol.appendChild(qTag);
+              }
+
+              const contentCol = document.createElement('div');
+              contentCol.className = 'scenario-turn-body';
+
+              const lineEl = document.createElement('p');
+              lineEl.className = 'dialogue-ms scenario-line';
+
+              if (turn.isStatic) {
+                lineEl.textContent = turn.before;
+              } else {
+                const beforeSpan = document.createElement('span');
+                beforeSpan.textContent = turn.before;
+
+                const chosenId = selectedAnswers[turn.blankId] || '';
+                const chosenText = chosenId ? getOptionText(turn, chosenId) : 'เลือกคำตอบด้านล่าง';
+                const slotSpan = document.createElement('span');
+                slotSpan.className = 'dialogue-inline-slot';
+                if (chosenId) slotSpan.classList.add('is-filled');
+                if (gradedResult && gradedResult.results[turn.blankId]) {
+                  slotSpan.classList.add(
+                    gradedResult.results[turn.blankId].isCorrect ? 'is-correct' : 'is-wrong'
+                  );
+                }
+                slotSpan.textContent = chosenText;
+
+                const afterSpan = document.createElement('span');
+                afterSpan.textContent = turn.after;
+
+                lineEl.appendChild(beforeSpan);
+                lineEl.appendChild(slotSpan);
+                lineEl.appendChild(afterSpan);
+              }
+
+              const thEl = document.createElement('p');
+              thEl.className = 'dialogue-th';
+              thEl.textContent = turn.translation;
+
+              contentCol.appendChild(lineEl);
+              contentCol.appendChild(thEl);
+
+              if (!turn.isStatic) {
+                const choicesWrap = document.createElement('div');
+                choicesWrap.className = 'dialogue-choices';
+                choicesWrap.setAttribute('role', 'group');
+                choicesWrap.setAttribute('aria-label', 'ตัวเลือกสำหรับช่องที่ ' + questionNo);
+
+                turn.options.forEach(function (opt) {
+                  const btn = document.createElement('button');
+                  btn.type = 'button';
+                  btn.className = 'dialogue-opt-btn';
+                  btn.setAttribute('aria-pressed', String(selectedAnswers[turn.blankId] === opt.id));
+
+                  if (selectedAnswers[turn.blankId] === opt.id) {
+                    btn.classList.add('is-selected');
+                  }
+                  if (gradedResult && gradedResult.results[turn.blankId]) {
+                    const res = gradedResult.results[turn.blankId];
+                    if (opt.id === res.correct) {
+                      btn.classList.add('is-correct');
+                    } else if (opt.id === res.chosen && !res.isCorrect) {
+                      btn.classList.add('is-wrong');
+                    }
+                  }
+
+                  const optMain = document.createElement('span');
+                  optMain.className = 'dialogue-opt-main';
+                  optMain.textContent = opt.text;
+
+                  const optSub = document.createElement('span');
+                  optSub.className = 'dialogue-opt-sub';
+                  optSub.textContent = opt.reading + ' · ' + opt.meaning;
+
+                  btn.appendChild(optMain);
+                  btn.appendChild(optSub);
+
+                  btn.addEventListener('click', function () {
+                    selectedAnswers[turn.blankId] = opt.id;
+                    isGraded = false;
+                    alertBanner.hidden = true;
+                    summaryBanner.hidden = true;
+                    updateCounter();
+                    renderScenarios(null);
+                  });
+
+                  choicesWrap.appendChild(btn);
+                });
+
+                contentCol.appendChild(choicesWrap);
+
+                // กล่องเฉลยและคำอธิบายหลังตรวจคำตอบ
+                if (gradedResult && gradedResult.results[turn.blankId]) {
+                  const res = gradedResult.results[turn.blankId];
+                  const fb = document.createElement('div');
+                  fb.className = 'dialogue-feedback ' + (res.isCorrect ? 'is-correct' : 'is-wrong');
+
+                  const status = document.createElement('strong');
+                  status.textContent = res.isCorrect
+                    ? 'ถูกต้อง! '
+                    : 'ยังไม่ตรง · คำตอบที่ถูกต้องคือ "' + res.correctText + '" — ';
+
+                  const exp = document.createElement('span');
+                  exp.textContent = res.explanation;
+
+                  fb.appendChild(status);
+                  fb.appendChild(exp);
+                  contentCol.appendChild(fb);
+                }
+              }
+
+              row.appendChild(speakerCol);
+              row.appendChild(contentCol);
+              turnsWrap.appendChild(row);
+            });
+
+            card.appendChild(turnsWrap);
+            scenariosContainer.appendChild(card);
+          });
+        }
+
+        function showSummary(result) {
+          summaryBanner.hidden = false;
+          summaryBanner.classList.toggle('is-passed', result.passed);
+          summaryKicker.textContent = result.passed
+            ? 'ผ่านเกณฑ์การเรียนรู้แล้ว'
+            : 'ลองทบทวนและฝึกเติมอีกครั้ง';
+          summaryScore.textContent =
+            'ได้ ' + result.score + ' / ' + result.total + ' คะแนน (' + result.percent + '%)';
+          summaryNote.textContent = result.passed
+            ? 'ยอดเยี่ยมมาก คุณเลือกใช้คำทักทายและสำนวนโต้ตอบในบทสนทนาได้เหมาะสมกับสถานการณ์'
+            : 'ดูคำอธิบายใต้แต่ละข้อที่ยังไม่ถูก แล้วลองกดทำใหม่อีกครั้งเพื่อให้ได้คะแนนอย่างน้อย 75%';
+        }
+
+        document.getElementById('checkDialoguesBtn').addEventListener('click', function () {
+          alertBanner.hidden = true;
+          const result = sheet.gradeDialogues(selectedAnswers);
+
+          if (result.missing.length > 0) {
+            alertBanner.hidden = false;
+            alertBanner.textContent =
+              'กรุณาเลือกคำตอบให้ครบทุกช่องก่อนตรวจ (ยังไม่ได้เลือกช่องที่ ' + result.missing.join(', ') + ')';
+            const firstMissingTurn = interactiveTurns[result.missing[0] - 1];
+            if (firstMissingTurn) {
+              const targetRow = document.getElementById('turn-' + firstMissingTurn.blankId);
+              if (targetRow) targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return;
+          }
+
+          isGraded = true;
+          renderScenarios(result);
+          showSummary(result);
+
+          const prevBest = readBestScore();
+          if (!prevBest || result.score > prevBest.score) {
+            try {
+              localStorage.setItem(
+                sheet.SCORE_STORAGE_KEY,
+                JSON.stringify({
+                  score: result.score,
+                  total: result.total,
+                  percent: result.percent,
+                  completedAt: new Date().toISOString()
+                })
+              );
+            } catch (e) {
+              // ข้ามกรณีไม่สามารถเขียน localStorage
+            }
+            renderBestScore();
+          }
+
+          summaryBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        document.getElementById('revealAnswersBtn').addEventListener('click', function () {
+          alertBanner.hidden = true;
+          interactiveTurns.forEach(function (t) {
+            selectedAnswers[t.blankId] = t.correct;
+          });
+          const result = sheet.gradeDialogues(selectedAnswers);
+          isGraded = true;
+          updateCounter();
+          renderScenarios(result);
+          showSummary(result);
+          summaryKicker.textContent = 'เฉลยและคำอธิบายครบทั้ง 8 ช่อง';
+          summaryNote.textContent = 'กดปุ่ม "ทำใหม่อีกครั้ง" เพื่อล้างเฉลยและฝึกเลือกคำตอบด้วยตนเอง';
+        });
+
+        document.getElementById('resetDialoguesBtn').addEventListener('click', function () {
+          Object.keys(selectedAnswers).forEach(function (k) {
+            delete selectedAnswers[k];
+          });
+          isGraded = false;
+          alertBanner.hidden = true;
+          summaryBanner.hidden = true;
+          updateCounter();
+          renderScenarios(null);
+          document.getElementById('dialogue-exercise').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        updateCounter();
+        renderScenarios(null);
+      })();
+    </script>
+  </body>
+</html>
